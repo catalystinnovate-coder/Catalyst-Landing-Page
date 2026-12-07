@@ -917,6 +917,37 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
   .email-form { flex-direction: column; }
 }
 </style>
+<style id="pillar-switcher">
+/* Build / Lead / Grow switcher. Desktop only (769px and up); phones keep the swipe cards,
+   and with scripting off all three cards stay visible. The cards are the panels, so no copy lives here. */
+:root{--pillar-surface:rgba(255,255,255,0.04);--pillar-surface-on:rgba(255,255,255,0.10);--pillar-line:rgba(255,255,255,0.12);--pillar-text:rgba(255,255,255,0.80);--pillar-text-soft:rgba(255,255,255,0.68);--pillar-focus:#ffffff;--pillar-font-display:'Bebas Neue',sans-serif;--pillar-font-label:'Barlow Condensed',sans-serif}
+@media (min-width:769px){
+  .services.pillars-on .services-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
+  .pillar-tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:12px}
+  .pillar-tab{appearance:none;flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:20px;align-items:baseline;align-content:center;text-align:left;font:inherit;color:inherit;cursor:pointer;padding:24px 28px;background:var(--pillar-surface);border:1px solid var(--pillar-line);border-left:3px solid var(--pc);border-radius:var(--r);transition:background-color .25s}
+  .pillar-tab:hover,.pillar-tab[aria-selected="true"]{background:var(--pillar-surface-on)}
+  .pillar-tab:focus-visible{outline:2px solid var(--pillar-focus);outline-offset:3px}
+  .pillar-tab .pt-num{font-family:var(--pillar-font-label);font-size:15px;font-weight:600;color:var(--pillar-text-soft)}
+  .pillar-tab .pt-name{font-family:var(--pillar-font-display);font-size:48px;line-height:1;color:var(--pc)}
+  .pillar-tab .pt-label{grid-column:2;margin-top:6px;font-family:var(--pillar-font-label);font-size:16px;font-weight:600;color:var(--pillar-text)}
+  .pillar-tab[data-i="0"],.services.pillars-on .service-card[data-i="0"]{--pc:var(--cobalt)}
+  .pillar-tab[data-i="1"],.services.pillars-on .service-card[data-i="1"]{--pc:var(--coral)}
+  .pillar-tab[data-i="2"],.services.pillars-on .service-card[data-i="2"]{--pc:var(--amber)}
+  /* all three panels share one cell, so the section never changes height */
+  .services.pillars-on .service-card{grid-column:2;grid-row:1;padding:48px 48px;border-top:3px solid var(--pc);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .2s,visibility 0s .2s}
+  .services.pillars-on .service-card.is-active{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s}
+  .services.pillars-on .service-card:hover,.services.pillars-on .service-card.is-active:hover{transform:none;box-shadow:none;background:var(--pillar-surface)}
+  .services.pillars-on .service-card:focus-visible{outline:2px solid var(--pillar-focus);outline-offset:3px}
+  .services.pillars-on .service-card .service-num,.services.pillars-on .service-card .service-name,.services.pillars-on .service-card .service-label{display:none}
+  .services.pillars-on .service-card .service-desc{font-size:19px;line-height:1.7;color:var(--pillar-text)}
+  .services.pillars-on .service-card .service-list{margin-top:32px}
+  .services.pillars-on .service-card .service-list li{font-size:16px;color:var(--pillar-text-soft);padding:12px 0}
+  .services.pillars-on .service-card .service-list li::before{background:var(--pc)}
+}
+@media (prefers-reduced-motion:reduce){
+  .pillar-tab,.services.pillars-on .service-card,.services.pillars-on .service-card.is-active{transition:none}
+}
+</style>
 </head>
 <body>
 
@@ -1895,6 +1926,72 @@ if (hamburgerBtn) hamburgerBtn.addEventListener('click', function() {
     if(active){active.classList.remove('open');active=null;}
     ov.classList.remove('active');
   });
+})();
+</script>
+<script>
+/* Build / Lead / Grow switcher: tabs are built from each card's own number, name and label. */
+(function(){
+  var section=document.querySelector('.services');
+  var grid=section&&section.querySelector('.services-grid');
+  if(!grid) return;
+  var cards=Array.prototype.slice.call(grid.querySelectorAll('.service-card'));
+  if(cards.length<2) return;
+  var title=section.querySelector('.services-title');
+  var mq=window.matchMedia('(min-width: 769px)');
+  var list=null,tabs=[];
+  function select(i,focus){
+    tabs.forEach(function(t,k){var on=k===i;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;});
+    cards.forEach(function(c,k){c.classList.toggle('is-active',k===i);});
+    if(focus) tabs[i].focus();
+  }
+  function onKey(e){
+    var i=tabs.indexOf(e.currentTarget),n=tabs.length,next=null;
+    if(e.key==='ArrowDown'||e.key==='ArrowRight') next=(i+1)%n;
+    else if(e.key==='ArrowUp'||e.key==='ArrowLeft') next=(i-1+n)%n;
+    else if(e.key==='Home') next=0;
+    else if(e.key==='End') next=n-1;
+    if(next===null) return;
+    e.preventDefault();select(next,true);
+  }
+  function enable(){
+    if(list) return;
+    list=document.createElement('div');
+    list.className='pillar-tabs';
+    list.setAttribute('role','tablist');
+    list.setAttribute('aria-orientation','vertical');
+    if(title){if(!title.id) title.id='services-title';list.setAttribute('aria-labelledby',title.id);}
+    tabs=cards.map(function(card,i){
+      var b=document.createElement('button');
+      b.type='button';b.className='pillar-tab';b.id='pillar-tab-'+i;b.setAttribute('data-i',i);
+      b.setAttribute('role','tab');b.setAttribute('aria-controls','pillar-panel-'+i);
+      ['num','name','label'].forEach(function(k){
+        var src=card.querySelector('.service-'+k),s=document.createElement('span');
+        s.className='pt-'+k;s.textContent=src?src.textContent:'';b.appendChild(s);
+      });
+      b.addEventListener('click',function(){select(i);});
+      b.addEventListener('keydown',onKey);
+      list.appendChild(b);return b;
+    });
+    cards.forEach(function(c,i){
+      c.setAttribute('data-i',i);c.id='pillar-panel-'+i;
+      c.setAttribute('role','tabpanel');c.setAttribute('aria-labelledby','pillar-tab-'+i);c.tabIndex=0;
+    });
+    grid.insertBefore(list,grid.firstChild);
+    section.classList.add('pillars-on');
+    select(0);
+  }
+  function disable(){
+    if(!list) return;
+    list.parentNode.removeChild(list);list=null;tabs=[];
+    cards.forEach(function(c){
+      c.classList.remove('is-active');
+      ['data-i','id','role','aria-labelledby','tabindex'].forEach(function(a){c.removeAttribute(a);});
+    });
+    section.classList.remove('pillars-on');
+  }
+  function sync(){if(mq.matches) enable();else disable();}
+  if(mq.addEventListener) mq.addEventListener('change',sync);else if(mq.addListener) mq.addListener(sync);
+  sync();
 })();
 </script>
 </body>
