@@ -3,13 +3,21 @@
 <head>
 
 <script>
+/* Reduced-motion preference, read once and shared by every animation below */
+var PRM = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 /* Modal functions — defined early */
-function openModal(tab) {
+function openModal(tab, service) {
   const modal = document.getElementById('contact-modal');
   const panel = document.getElementById('modal-panel');
   if (!modal || !panel) return;
   modal.style.display = 'flex';
   switchTab(tab === 'form' ? 'form' : 'cal');
+  // optional: pre-select the service area (e.g. openModal('form', 'intensive')); a later plain open clears our preset
+  const svc = modal.querySelector('select[name="service"]');
+  if (svc) {
+    if (service) { svc.value = service; svc.dataset.preset = '1'; }
+    else if (svc.dataset.preset) { svc.value = ''; delete svc.dataset.preset; }
+  }
   document.body.style.overflow = 'hidden';
   // force reflow then animate
   panel.style.transition = 'none';
@@ -153,6 +161,11 @@ function subscribeNewsletter() {
   --cobalt:#0077FE;--sky:#08C3FF;--coral:#FE7234;--amber:#FEA835;
   --cream:#FCF5EF;--white:#ffffff;--dark:#0d0d14;--mid:#f4f6f9;
   --text:#0d0d14;--muted:#6b7280;--r:16px;--r-sm:10px;--r-lg:24px;
+  /* text on dark surfaces, all AA (7:1 or better on --dark) */
+  --on-dark-1:rgba(255,255,255,0.85);--on-dark-2:rgba(255,255,255,0.68);--on-dark-3:rgba(255,255,255,0.60);
+  /* type families the page renders with, plus the brand-doc pair */
+  --font-display:'Bebas Neue',sans-serif;--font-condensed:'Barlow Condensed',sans-serif;--font-body:'Barlow',sans-serif;
+  --font-brand:'Glacial Indifference',sans-serif;--font-brand-heading:'Aburo',sans-serif;
 }
 html{scroll-behavior:smooth;background:#0E0D0D}
 body{font-family:'Barlow',sans-serif;background:#0E0D0D;color:var(--text);overflow-x:hidden;padding-top:0}
@@ -383,7 +396,7 @@ body{font-family:'Barlow',sans-serif;background:#0E0D0D;color:var(--text);overfl
 @keyframes pulse{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.12);opacity:0.7}}
 .services-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:60px;position:relative;z-index:2;}
 .services-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(44px,5vw,68px);line-height:1;color:var(--white);}
-.services-sub{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.3);max-width:300px;text-align:right;}
+.services-sub{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.1em;text-transform:uppercase;color:var(--on-dark-3);max-width:300px;text-align:right;}
 .services-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;position:relative;z-index:2;}
 .service-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.07);padding:48px 36px;border-radius:var(--r);position:relative;overflow:hidden;transition:background 0.35s,transform 0.35s,box-shadow 0.35s;cursor:default;}
 .service-card:hover{background:rgba(255,255,255,0.09);transform:translateY(-8px);}
@@ -393,17 +406,17 @@ body{font-family:'Barlow',sans-serif;background:#0E0D0D;color:var(--text);overfl
 .service-card:nth-child(1):hover{box-shadow:0 24px 60px rgba(0,119,255,0.28);}
 .service-card:nth-child(2):hover{box-shadow:0 24px 60px rgba(254,114,53,0.22);}
 .service-card:nth-child(3):hover{box-shadow:0 24px 60px rgba(254,167,53,0.22);}
-.service-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.2);margin-bottom:32px;}
+.service-num{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--on-dark-3);margin-bottom:32px;}
 .service-name{font-family:'Bebas Neue',sans-serif;font-size:56px;line-height:1;margin-bottom:12px;letter-spacing:0.01em;transition:letter-spacing 0.3s;}
 .service-card:hover .service-name{letter-spacing:0.05em;}
 .service-card:nth-child(1) .service-name{background:linear-gradient(135deg,var(--cobalt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
 .service-card:nth-child(2) .service-name{color:var(--coral);}
 .service-card:nth-child(3) .service-name{color:var(--amber);}
 .service-label{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:600;letter-spacing:0.04em;color:rgba(255,255,255,0.55);margin-bottom:20px;}
-.service-desc{font-size:14px;font-weight:300;line-height:1.7;color:rgba(255,255,255,0.38);}
+.service-desc{font-size:14px;font-weight:300;line-height:1.7;color:var(--on-dark-2);}
 .service-list{margin-top:24px;list-style:none;}
-.service-list li{font-size:13px;font-weight:300;color:rgba(255,255,255,0.28);padding:9px 0;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:10px;transition:color 0.2s;}
-.service-card:hover .service-list li{color:rgba(255,255,255,0.5);}
+.service-list li{font-size:13px;font-weight:300;color:var(--on-dark-3);padding:9px 0;border-top:1px solid rgba(255,255,255,0.05);display:flex;align-items:center;gap:10px;transition:color 0.2s;}
+.service-card:hover .service-list li{color:var(--on-dark-1);}
 .service-card:nth-child(1) .service-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:linear-gradient(135deg,var(--cobalt),var(--sky));flex-shrink:0;}
 .service-card:nth-child(2) .service-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--coral);flex-shrink:0;}
 .service-card:nth-child(3) .service-list li::before{content:'';width:5px;height:5px;border-radius:50%;background:var(--amber);flex-shrink:0;}
@@ -476,15 +489,15 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;padding-bottom:60px;border-bottom:1px solid rgba(255,255,255,0.07);margin-bottom:40px;}
 .footer-logo{font-family:'Barlow Condensed',sans-serif;font-size:20px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--white);margin-bottom:16px;}
 .footer-logo span{background:linear-gradient(90deg,var(--cobalt),var(--sky));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
-.footer-tagline{font-size:14px;font-weight:300;line-height:1.7;color:rgba(255,255,255,0.35);max-width:280px;}
-.footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.25);margin-bottom:20px;}
+.footer-tagline{font-size:14px;font-weight:300;line-height:1.7;color:var(--on-dark-3);max-width:280px;}
+.footer-col-title{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--on-dark-3);margin-bottom:20px;}
 .footer-links{list-style:none;}
 .footer-links li{margin-bottom:12px;}
-.footer-links a{font-size:14px;font-weight:300;color:rgba(255,255,255,0.45);text-decoration:none;transition:color 0.2s;}
+.footer-links a{font-size:14px;font-weight:300;color:var(--on-dark-2);text-decoration:none;transition:color 0.2s;}
 .footer-links a:hover{color:var(--cobalt)}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;}
-.footer-copy{font-size:12px;color:rgba(255,255,255,0.2);}
-.footer-geo{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.15);}
+.footer-copy{font-size:12px;color:var(--on-dark-3);}
+.footer-geo{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--on-dark-3);}
 
 /* ═══════════════════════════════
    MOBILE STYLES — max-width 768px
@@ -920,7 +933,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 <style id="pillar-switcher">
 /* Build / Lead / Grow switcher. Desktop only (769px and up); phones keep the swipe cards,
    and with scripting off all three cards stay visible. The cards are the panels, so no copy lives here. */
-:root{--pillar-surface:rgba(255,255,255,0.04);--pillar-surface-on:rgba(255,255,255,0.10);--pillar-line:rgba(255,255,255,0.12);--pillar-text:rgba(255,255,255,0.80);--pillar-text-soft:rgba(255,255,255,0.68);--pillar-focus:#ffffff;--pillar-font-display:'Bebas Neue',sans-serif;--pillar-font-label:'Barlow Condensed',sans-serif}
+:root{--pillar-surface:rgba(255,255,255,0.04);--pillar-surface-on:rgba(255,255,255,0.10);--pillar-line:rgba(255,255,255,0.12);--pillar-text:rgba(255,255,255,0.80);--pillar-text-soft:rgba(255,255,255,0.68);--pillar-focus:#ffffff;--pillar-font-display:var(--font-display);--pillar-font-label:var(--font-condensed)}
 @media (min-width:769px){
   .services.pillars-on .services-grid{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;align-items:stretch}
   .pillar-tabs{grid-column:1;grid-row:1;display:flex;flex-direction:column;gap:12px}
@@ -929,7 +942,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
   .pillar-tab:focus-visible{outline:2px solid var(--pillar-focus);outline-offset:3px}
   .pillar-tab .pt-num{font-family:var(--pillar-font-label);font-size:15px;font-weight:600;color:var(--pillar-text-soft)}
   .pillar-tab .pt-name{font-family:var(--pillar-font-display);font-size:48px;line-height:1;color:var(--pc)}
-  .pillar-tab .pt-label{grid-column:2;margin-top:6px;font-family:var(--pillar-font-label);font-size:16px;font-weight:600;color:var(--pillar-text)}
+  .pillar-tab .pt-label{grid-column:2;margin-top:8px;font-family:var(--pillar-font-label);font-size:16px;font-weight:600;color:var(--pillar-text)}
   .pillar-tab[data-i="0"],.services.pillars-on .service-card[data-i="0"]{--pc:var(--cobalt)}
   .pillar-tab[data-i="1"],.services.pillars-on .service-card[data-i="1"]{--pc:var(--coral)}
   .pillar-tab[data-i="2"],.services.pillars-on .service-card[data-i="2"]{--pc:var(--amber)}
@@ -946,6 +959,26 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 }
 @media (prefers-reduced-motion:reduce){
   .pillar-tab,.services.pillars-on .service-card,.services.pillars-on .service-card.is-active{transition:none}
+}
+</style>
+<style id="catalyst-polish">
+/* Mobile menu button: the nav pill is white, so the bars are ink in both states (the overlay sits under the nav). */
+.nav-hamburger{display:none;appearance:none;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer}
+@media (max-width:768px){
+  .nav-cta{margin-left:auto}
+  .nav-hamburger{display:flex;flex-shrink:0;margin-left:8px}
+  .site-nav .nav-hamburger span,
+  .site-nav .nav-hamburger.open span:nth-child(n){background:var(--text)}
+  .nav-hamburger:focus-visible{outline:2px solid var(--cobalt);outline-offset:2px;border-radius:50%}
+}
+/* Figures in the stats band stay aligned while they count */
+.stat-num,.stats-right h2{font-variant-numeric:tabular-nums}
+/* Reduced motion: no loops, no parallax, no smooth scroll; every state stays visible */
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:0.01ms !important;animation-iteration-count:1 !important;animation-delay:0s !important;transition-duration:0.01ms !important;transition-delay:0s !important}
+  .marquee-inner{animation:none !important}
+  .glass-strip{animation:none !important}
 }
 </style>
 </head>
@@ -1090,6 +1123,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
     </li>
   </ul>
   <a href="/#contact" onclick="openModal();return false;" class="nav-cta">Book an intro call</a>
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
 </nav>
 
 <!-- fullscreen mobile overlay -->
@@ -1102,7 +1136,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
     <li><a href="/work" onclick="closeMobileNav()">Work</a></li>
     <li><a href="/insights" onclick="closeMobileNav()">Insights</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
 </div>
 
 <!-- HERO — full bleed -->
@@ -1177,7 +1211,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 <!-- ACCENT STRIP -->
 <section class="accent-strip" id="intensive">
   <div class="accent-strip-left"><h3>The Catalyst Intensive.</h3><p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p></div>
-  <a href="#intensive" class="btn-dark">Learn More</a>
+  <a href="/#contact" onclick="openModal('form','intensive');return false;" class="btn-dark">Learn More</a>
 </section>
 
 <!-- STATS -->
@@ -1237,7 +1271,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
   <div class="work-grid">
     <div class="work-card"><div><div class="work-client">Grow Church · Organisational Design</div><div class="work-title-card">Scaling a Church from Founder-Led to Fully Structured</div><p class="work-desc">Redesigned the org structure and leadership architecture for a growing multi-site church moving through rapid expansion.</p></div><span class="work-tag">BUILD · LEAD</span></div>
     <div class="work-card"><div><div class="work-client">Connection Therapy Clinic · Growth</div><div class="work-title-card">243% Engagement Growth in 30 Days</div><p class="work-desc">Full brand repositioning, content strategy, and growth architecture for a therapy practice entering a new market.</p></div><span class="work-tag">BUILD · GROW</span></div>
-    <div class="work-card"><div><div class="work-client">FVLN · Brand Strategy</div><div class="work-title-card">Rebranding an Audit Firm Established in 1954</div><p class="work-desc">Full rebrand for an audit and accounting firm: positioning, corporate identity, website and social presence.</p></div><span class="work-tag">GROW</span></div>
+    <div class="work-card"><div><div class="work-client">New Life Church · Team Design</div><div class="work-title-card">12 People. 40+ Strong. Built to Last.</div><p class="work-desc">Scaling a worship and creative team from 12 to 40+ members while building every system, structure, and cultural framework required to sustain that growth.</p></div><span class="work-tag">BUILD · LEAD</span></div>
   </div>
 </section>
 
@@ -1470,11 +1504,11 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
     txX.fillText(curWord,cx,rect.top);
     txX.restore();
 
-    requestAnimationFrame(draw);
+    if(!PRM) requestAnimationFrame(draw);
   }
 
-  setInterval(()=>{if(mPhase==='idle'){mPhase='out';mStart=performance.now();}},2800);
-  window.addEventListener('resize',resize);
+  if(!PRM) setInterval(()=>{if(mPhase==='idle'){mPhase='out';mStart=performance.now();}},2800);
+  window.addEventListener('resize',()=>{resize();if(PRM) requestAnimationFrame(draw);});
   resize();requestAnimationFrame(draw);
 })();
 
@@ -1517,9 +1551,9 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
       ctx.fillStyle=glow;ctx.beginPath();ctx.arc(px,py,p.size*4,0,Math.PI*2);ctx.fill();
       ctx.fillStyle=p.color+alpha+')';ctx.beginPath();ctx.arc(px,py,p.size,0,Math.PI*2);ctx.fill();
     });
-    requestAnimationFrame(draw);
+    if(!PRM) requestAnimationFrame(draw);
   }
-  window.addEventListener('resize',resize);resize();draw();
+  window.addEventListener('resize',()=>{resize();if(PRM) draw();});resize();draw();
 })();
 
 /* SERVICES CANVAS */
@@ -1562,9 +1596,9 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
       ctx.save();ctx.strokeStyle=g;ctx.lineWidth=s.width;ctx.lineCap='round';
       ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
     });
-    requestAnimationFrame(draw);
+    if(!PRM) requestAnimationFrame(draw);
   }
-  window.addEventListener('resize',resize);resize();draw();
+  window.addEventListener('resize',()=>{resize();if(PRM) draw();});resize();draw();
 })();
 
 /* STAT BARS + COUNTER
@@ -1602,21 +1636,29 @@ function closeMobileNav() {
   const nav = document.getElementById('mobile-nav');
   const burger = document.getElementById('hamburger');
   if (nav) nav.classList.remove('open');
-  if (burger) burger.classList.remove('open');
+  if (burger) { burger.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); }
   document.body.style.overflow = '';
 }
 const hamburgerBtn = document.getElementById('hamburger');
-if (hamburgerBtn) hamburgerBtn.addEventListener('click', function() {
-  const overlay = document.getElementById('mobile-nav');
-  const isOpen = overlay.classList.contains('open');
-  if (isOpen) {
-    closeMobileNav();
-  } else {
-    overlay.classList.add('open');
-    this.classList.add('open');
-    document.body.style.overflow = 'hidden';
-  }
-});
+if (hamburgerBtn) {
+  hamburgerBtn.addEventListener('click', function() {
+    const overlay = document.getElementById('mobile-nav');
+    const isOpen = overlay.classList.contains('open');
+    if (isOpen) {
+      closeMobileNav();
+    } else {
+      overlay.classList.add('open');
+      this.classList.add('open');
+      this.setAttribute('aria-expanded', 'true');
+      document.body.style.overflow = 'hidden';
+    }
+  });
+  document.addEventListener('keydown', function(e) {
+    const overlay = document.getElementById('mobile-nav');
+    if (e.key === 'Escape' && overlay && overlay.classList.contains('open')) { closeMobileNav(); hamburgerBtn.focus(); }
+  });
+  window.matchMedia('(min-width: 769px)').addEventListener('change', function(e) { if (e.matches) closeMobileNav(); });
+}
 
 /* ── SERVICE CARD SWIPE DOTS ── */
 (function() {
@@ -1658,6 +1700,7 @@ if (hamburgerBtn) hamburgerBtn.addEventListener('click', function() {
 
   // subtle mouse parallax on strips
   document.querySelector('.editorial').addEventListener('mousemove', function(e) {
+    if (PRM) return;
     const rect = this.getBoundingClientRect();
     const mx = (e.clientX - rect.left) / rect.width - 0.5;
     const strips = this.querySelectorAll('.glass-strip');
@@ -1715,7 +1758,7 @@ if (hamburgerBtn) hamburgerBtn.addEventListener('click', function() {
   }
 
   window.addEventListener('scroll', () => {
-    if (!ticking) {
+    if (!ticking && !PRM) {
       requestAnimationFrame(applyHeroParallax);
       ticking = true;
     }
