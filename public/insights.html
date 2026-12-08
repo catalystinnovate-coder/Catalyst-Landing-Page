@@ -644,6 +644,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body>
 
@@ -987,7 +988,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!-- NEWSLETTER -->
-<section class="newsletter" id="contact">
+<section class="newsletter" data-nav="dark" id="contact">
   <div class="newsletter-inner">
     <div class="newsletter-tag">Stay Sharp</div>
     <h2>Thinking delivered<br>to your <span>inbox.</span></h2>
@@ -1029,9 +1030,10 @@ const articles = [
     tags: ['build','article'], service:'BUILD', format:'Article',
     author:'Carmen Naidoo', role:'Co-Founder · Growth & Brand Strategy', initials:'CN',
     date:'May 2026', read:'6 min read',
-    heroColor:'linear-gradient(135deg,#0d1a2e,#0a2040)',
-    heroOverlay:'linear-gradient(135deg,rgba(0,119,255,0.4),rgba(0,195,255,0.2))',
+    heroColor:'#006CE7',
+    heroOverlay:'transparent',
     heroText:'STRUCTURE',
+    heroInk:'#fff',
     content:`
       <p>Every founder we've worked with hits the same wall. The business has grown to a point where it genuinely can't go any further. Not because of market, not because of product, but because <strong>the founder is the bottleneck.</strong></p>
       <p>They're in every meeting. They approve every decision. They're the answer to every question. And they're exhausted, but they can't stop, because the moment they do, things fall apart.</p>
@@ -1060,9 +1062,10 @@ const articles = [
     tags: ['build','framework'], service:'BUILD', format:'Framework',
     author:'Maryke Fischer', role:'Co-Founder · Organisational Design', initials:'MF',
     date:'April 2026', read:'4 min read',
-    heroColor:'linear-gradient(135deg,#1a0808,#2a1010)',
-    heroOverlay:'linear-gradient(135deg,rgba(254,114,53,0.35),rgba(254,167,53,0.15))',
+    heroColor:'#006CE7',
+    heroOverlay:'transparent',
     heroText:'ORG',
+    heroInk:'#fff',
     content:`
       <p>Most organisations don't fail because of bad people. They fail because the structure doesn't tell people what to do, who to work with, or how to make decisions. The result is confusion, duplication, and a leadership team that spends all its time managing friction instead of creating value.</p>
       <p>This framework gives you the five layers, in order, that every growing organisation needs to get right.</p>
@@ -1088,9 +1091,10 @@ const articles = [
     tags: ['lead','thought'], service:'LEAD', format:'Thought Piece',
     author:'Maryke Fischer', role:'Co-Founder · Organisational Design', initials:'MF',
     date:'April 2026', read:'3 min read',
-    heroColor:'linear-gradient(135deg,#0c0518,#180830)',
-    heroOverlay:'linear-gradient(135deg,rgba(124,58,237,0.35),rgba(168,85,247,0.15))',
+    heroColor:'#FE7234',
+    heroOverlay:'transparent',
     heroText:'LEAD',
+    heroInk:'#0F172A',
     content:`
       <p>"Culture fit" is one of the most commonly used and most poorly understood concepts in hiring. Leaders use it to mean everything from "they seem like they'd get along with the team" to "they think the same way we do."</p>
       <p>The problem is that when "culture fit" becomes a primary hiring criterion, it often becomes a mechanism for building a team that's <strong>too similar</strong>: in background, in thinking style, in how they approach problems.</p>
@@ -1115,9 +1119,10 @@ const articles = [
     tags: ['grow','article'], service:'GROW', format:'Article',
     author:'Carmen Naidoo', role:'Co-Founder · Growth & Brand Strategy', initials:'CN',
     date:'March 2026', read:'5 min read',
-    heroColor:'linear-gradient(135deg,#061520,#0a2030)',
-    heroOverlay:'linear-gradient(135deg,rgba(0,119,255,0.35),rgba(0,195,255,0.15))',
+    heroColor:'#FEA835',
+    heroOverlay:'transparent',
     heroText:'GROW',
+    heroInk:'#0F172A',
     content:`
       <p>I've had this conversation with more founders than I can count. Business is flat. Leads have dried up. The pipeline feels thin. The instinct is always the same: we need more marketing, more content, more visibility.</p>
       <p>Sometimes that's right. More often, the problem is earlier. <strong>They're generating attention, but it's not converting, because the people they're attracting don't know if Catalyst is for them.</strong></p>
@@ -1143,9 +1148,10 @@ const articles = [
     tags: ['lead','framework'], service:'LEAD', format:'Framework',
     author:'Maryke Fischer', role:'Co-Founder · Organisational Design', initials:'MF',
     date:'March 2026', read:'5 min read',
-    heroColor:'linear-gradient(135deg,#0a0a1a,#141428)',
-    heroOverlay:'linear-gradient(135deg,rgba(124,58,237,0.3),rgba(0,119,255,0.2))',
+    heroColor:'#FE7234',
+    heroOverlay:'transparent',
     heroText:'CULTURE',
+    heroInk:'#0F172A',
     content:`
       <p>Accountability is one of the most misunderstood concepts in leadership. Most leaders think about it as something you enforce after the fact: when something goes wrong, someone is held accountable.</p>
       <p>That's not accountability. That's consequence. And while consequences matter, <strong>a team that only performs when consequences are visible is a team that needs constant supervision.</strong> That's not a team. That's a liability.</p>
@@ -1170,9 +1176,10 @@ const articles = [
     tags: ['grow','thought'], service:'GROW', format:'Thought Piece',
     author:'Carmen Naidoo', role:'Co-Founder · Growth & Brand Strategy', initials:'CN',
     date:'February 2026', read:'3 min read',
-    heroColor:'linear-gradient(135deg,#100804,#1a1008)',
-    heroOverlay:'linear-gradient(135deg,rgba(254,167,53,0.3),rgba(254,114,53,0.15))',
+    heroColor:'#FEA835',
+    heroOverlay:'transparent',
     heroText:'BRAND',
+    heroInk:'#0F172A',
     content:`
       <p>I've seen a lot of founders spend serious money and serious time on brand identity. New logo. New website. New photography. New colour palette. And then wonder why nothing changed in the market.</p>
       <p>The honest answer is almost always the same: <strong>the visual got better, but the thinking didn't change.</strong></p>
@@ -1200,6 +1207,7 @@ function openArticle(i) {
   document.getElementById('am-hero').style.background = a.heroColor;
   document.getElementById('am-hero').querySelector('div:last-child').style.background = a.heroOverlay;
   document.getElementById('am-hero-text').textContent = a.heroText;
+  document.getElementById('am-hero-text').style.color = a.heroInk;
   document.getElementById('am-meta').innerHTML = `
     <span class="meta-tag tag-${a.service.toLowerCase()}">${a.service}</span>
     <span class="meta-tag tag-${a.format.toLowerCase().replace(' ','-')}">${a.format}</span>

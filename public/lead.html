@@ -620,8 +620,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
-<body>
+<body data-p="lead">
 
 <nav class="site-nav">
   <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
@@ -792,7 +793,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <span class="dot-sm"></span>
       Services &nbsp;·&nbsp; Human Layer
     </div>
-    <h1>The structure works<br>when the people<br>leading it do.</h1>
+    <h1>The structure works when the people leading it do.</h1>
     <p class="hero-sub">LEAD is Catalyst's leadership and culture pillar. Management frameworks, leadership development, accountability systems, and culture architecture. The human layer that determines whether your business performs at its full potential.</p>
   </div>
 </section>
@@ -1002,7 +1003,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- CTA -->
-<section class="cta-section" id="contact">
+<section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center"><span class="dot-sm"></span> Get Started</div>
     <h2>Let's build the leadership layer your business needs.</h2>
@@ -1065,14 +1066,6 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   });
 })();
 
-/* ── HERO PARALLAX ── */
-(function(){
-  var w=document.querySelector('.hero-bg-word');
-  if(!w)return;
-  window.addEventListener('scroll',function(){
-    w.style.transform='translateY('+window.scrollY*0.4+'px)';
-  },{passive:true});
-})();
 
 </script>
 <!-- CONTACT MODAL -->

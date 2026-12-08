@@ -620,8 +620,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
-<body>
+<body data-p="build">
 
 <nav class="site-nav">
   <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
@@ -792,7 +793,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <span class="dot-sm"></span>
       Services &nbsp;·&nbsp; Internal Engine
     </div>
-    <h1>Build the structure<br>your business can<br>actually scale on.</h1>
+    <h1>Build the structure your business can actually scale on.</h1>
     <p class="hero-sub">BUILD is Catalyst's organisational design and operations pillar. The internal engine: org design, SOPs, financial controls, hiring frameworks, and governance. The foundation everything else runs on.</p>
   </div>
 </section>
@@ -1002,7 +1003,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- CTA -->
-<section class="cta-section" id="contact">
+<section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center"><span class="dot-sm"></span> Get Started</div>
     <h2>Let's build the structure your business needs.</h2>
@@ -1065,14 +1066,6 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   });
 })();
 
-/* ── HERO PARALLAX ── */
-(function(){
-  var w=document.querySelector('.hero-bg-word');
-  if(!w)return;
-  window.addEventListener('scroll',function(){
-    w.style.transform='translateY('+window.scrollY*0.4+'px)';
-  },{passive:true});
-})();
 
 </script>
 <!-- CONTACT MODAL -->

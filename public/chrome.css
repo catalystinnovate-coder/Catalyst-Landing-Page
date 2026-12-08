@@ -304,3 +304,9 @@ footer.site-footer::before{display:none}
 .site-footer .footer-cta:hover{background:#fff;color:var(--ink);border-color:#fff}
 .site-footer .footer-cta:active{transform:scale(.97)}
 .site-footer .footer-cta:focus-visible,.site-footer a:focus-visible,.footer-up:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* Old per-page footer rules (.footer-links flex, tiny uppercase links, dim copy) must not leak in. */
+.site-footer .footer-links{display:block;gap:0;justify-content:flex-start}
+.site-footer .footer-links a{text-transform:none;letter-spacing:normal;font-weight:300;font-size:16px;color:var(--on-dark-1)}
+.site-footer .footer-links a:hover{color:var(--white)}
+.site-footer .footer-copy{font-size:12px;color:var(--on-dark-3)}
+.site-footer .footer-logo{display:none}

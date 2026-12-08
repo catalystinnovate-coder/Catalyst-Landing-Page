@@ -617,8 +617,9 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
-<body>
+<body data-p="grow">
 
 <nav class="site-nav">
   <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
@@ -789,7 +790,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <span class="dot-sm"></span>
       Services &nbsp;·&nbsp; External Engine
     </div>
-    <h1>Position the business.<br>Build the engine.<br>Then grow.</h1>
+    <h1>Position the business. Build the engine. Then grow.</h1>
     <p class="hero-sub">GROW is Catalyst's marketing and growth strategy pillar. Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture. Built for companies that have done the internal work and are ready to move.</p>
   </div>
 </section>
@@ -992,7 +993,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- CTA -->
-<section class="cta-section" id="contact">
+<section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center"><span class="dot-sm"></span> Get Started</div>
     <h2>Let's build your growth engine.</h2>
@@ -1055,14 +1056,6 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
   });
 })();
 
-/* ── HERO PARALLAX ── */
-(function(){
-  var w=document.querySelector('.hero-bg-word');
-  if(!w)return;
-  window.addEventListener('scroll',function(){
-    w.style.transform='translateY('+window.scrollY*0.4+'px)';
-  },{passive:true});
-})();
 
 </script>
 <!-- CONTACT MODAL -->

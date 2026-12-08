@@ -720,6 +720,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
 </head>
 <body>
 
@@ -918,7 +919,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="cs-section-label">Our Approach</div>
     <p class="cs-section-p">We built the complete brand identity from scratch: positioning strategy, voice architecture, visual system, and packaging design direction. The brand was positioned above mass-market gifting but below inaccessible luxury. Every touchpoint was built around gifting as an act of love, not commerce.</p>
     <div class="cs-tags"><span class="mtag">Brand Positioning</span><span class="mtag">Voice Architecture</span><span class="mtag">Logo &amp; Visual System</span><span class="mtag">Packaging Design Direction</span><span class="mtag">Brand Guidelines</span><span class="mtag">Messaging Framework</span></div>
-    <div class="cs-svc-pill" style="background:linear-gradient(135deg,#b8860b,#c9a84c)">GROW</div>
+    <div class="cs-svc-pill" style="background:var(--amber);color:var(--ink)">GROW</div>
   </div>
 
   <!-- RESULT -->
@@ -934,7 +935,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!-- FOOTER -->
-<div class="work-footer" id="contact" style="margin-top:40px">
+<div class="work-footer" data-nav="dark" id="contact" style="margin-top:40px">
   <h2>Ready to be our<br>next <span>success story?</span></h2>
   <p>Tell us where you are. We'll tell you what we'd do first.</p>
   <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
