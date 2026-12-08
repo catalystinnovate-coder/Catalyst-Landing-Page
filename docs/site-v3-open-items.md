@@ -56,7 +56,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | value `response_time` | "aim to reply within ..." on Contact (item 15) | blank |
 | values `contact_phone`, `contact_linkedin`, `contact_instagram` | extra contact details on Contact (item 19); no city, per the no-location rule | blank |
 | values `year_grow_church`, `year_new_life` | the year shown on those case cards and pages (item 14) | blank |
-| values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | address set (60 Via Firenze, Lombardy Estate, Shere, Pretoria, Gauteng, 0081); name blank |
+| values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | address set (Pretoria, Gauteng, South Africa); name blank |
 
 ## C. What I need from you now
 1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.
