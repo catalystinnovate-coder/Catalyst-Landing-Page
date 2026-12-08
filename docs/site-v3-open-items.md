@@ -14,7 +14,7 @@ Branch: `site-v3` (not merged, live site untouched). Updated after the PDF case 
 - **Booking:** the custom `/book` page and its own form are gone. Every "Book an intro call" button (109 links) now opens the Calendly pop-up, with the pillar passed through (Build, Lead or Grow; the Build, Lead and Grow pages pass their own). Calendly loads only when someone clicks; without JavaScript the link opens Calendly directly. Until you send the Calendly link, buttons use the link that was already on the old site (`calendly.com/catalystinnovate/30min`). Bookings are Calendly's alone, so no Formspree form is involved. The old contact pop-up code is left as it is until after launch.
 - **Pillar pages trimmed** to: hero, what it is, what we deliver, industries, a short pointer, framework banner, call to action. The step, signal and Why Catalyst copy was moved, not deleted, to a new About section, "How each practice works" (one panel per pillar, linked from the pillar pages, e.g. `/about#how-grow`). Case cards, logo wall, Intensive band and Related services were removed from those pages (they live on Work, About and Services).
 - **Light Bearers and SofPulse** each have their own case page, built only from facts already on the site, hidden until permission. Other clients stay as cards.
-- **Privacy policy** is live at `/privacy` and linked from every footer, the contact form and the booking form. It names Formspree, Calendly and Vercel Web Analytics. **It is a draft: have it checked before launch.** The legal name and registered address are blank until you send them (see switches).
+- **Privacy policy** is live at `/privacy` and linked from every footer, the contact form and the contact form. It names Formspree, Calendly and Vercel Web Analytics. **It is a draft: have it checked before launch.** The legal name and registered address are blank until you send them (see switches).
 - **Editorial read-through done:** 215 straight apostrophes made curly, pillar names set as Build / Lead / Grow in running text (still capitals in labels), spelling already consistent (British). The one em dash left is inside a client quote.
 - **Homepage title:** the shorter one, now also in the share-card title.
 - **FVLN image** labelled "Mockup" wherever the card image appears.
@@ -52,7 +52,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 
 ## C. What I need from you now
 1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.
-2. **The two Formspree form IDs** (contact and newsletter), set to deliver to hello@thecatalystinnovation.com.
+2. ~~Formspree~~ Done: contact and newsletter IDs are set and both forms deliver to hello@thecatalystinnovation.com (confirmed by Carmen). Booking is Calendly only; no fallback booking form.
 3. **Turn on Web Analytics** in Vercel: project, Analytics tab, Enable. I can't switch it on from here. Until it is on, each page logs one harmless failed request for the analytics script.
 4. **Privacy policy:** legal name and registered address, and have it reviewed. Terms of use are not drafted (they need your jurisdiction and details).
 5. Everything under "Still open" below (items 1, 2, 3, 5, 9, 12 to 16, 19, 20, 24, 31 to 41). The switches above are ready for each. Two have no switch: **item 5** (the six articles stay live as they were on the old site; tell me which to pull) and **item 24** (stock licence, nothing to build).
