@@ -953,11 +953,9 @@ textarea.ct-input{height:auto;min-height:200px;padding:22px 26px;border-radius:3
 .mono-52+.mono-52{margin-left:-14px}
 .ar-by .mono{width:52px;height:52px;font-size:20px}
 .ix-author .mono{margin-right:8px;vertical-align:middle}
-.img-note{margin:10px 0 0;font-size:13px;line-height:1.4;color:#475569}
 [data-label]{position:relative}
 [data-label]::after{content:attr(data-label);position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:100px;background:rgba(15,23,42,.78);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
 
-.img-note--on-dark{color:#fff;margin-top:14px}
 
 .lg-draft{background:#EEF5FE;border:1px solid #006CE7;border-radius:12px;padding:14px 18px;margin:0 0 28px;color:#0F172A;font-size:16px;line-height:1.5}
 
