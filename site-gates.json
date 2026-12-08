@@ -22,7 +22,6 @@
   "values": {
     "calendly_url": "",
     "formspree_contact": "",
-    "formspree_booking": "",
     "formspree_newsletter": "",
 
     "response_time": "",
@@ -45,7 +44,7 @@
 
   "rewriteWhenOff": {
     "intensive": [
-      ["href=\"/intensive\"", "href=\"/book?service=intensive\""]
+      ["href=\"/intensive\"", "href=\"https://calendly.com/catalystinnovate/30min\" data-book=\"intensive\""]
     ]
   }
 }

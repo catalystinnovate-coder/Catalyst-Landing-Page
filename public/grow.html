@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/book?service=grow" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="https://calendly.com/catalystinnovate/30min" data-book="grow" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -704,7 +704,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/book?service=grow" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
+  <a href="https://calendly.com/catalystinnovate/30min" data-book="grow" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
@@ -722,7 +722,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <h1>Position the business. Build the engine. Then grow.</h1>
     <p class="hero-sub">Grow is Catalyst&#8217;s marketing and growth strategy pillar. Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture. Built for companies that have done the internal work and are ready to move.</p>
     <div class="pg-actions">
-      <a href="/book?service=grow" class="btn-primary">Book an intro call</a>
+      <a href="https://calendly.com/catalystinnovate/30min" data-book="grow" class="btn-primary">Book an intro call</a>
       <a href="/work" class="btn-outline">See it in practice</a>
     </div>
   </div>
@@ -827,7 +827,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="section-tag" style="justify-content:center"><span class="dot-sm"></span> Get Started</div>
     <h2>Let&#8217;s build your growth engine.</h2>
     <p>Start with the Organisational Readiness Audit. A focused session to assess where you are and what Grow looks like for this business.</p>
-    <a href="/book?service=grow" class="btn-primary">Take the Readiness Audit</a>
+    <a href="https://calendly.com/catalystinnovate/30min" data-book="grow" class="btn-primary">Take the Readiness Audit</a>
   </div>
 </section>
 
@@ -837,7 +837,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/book?service=grow" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="https://calendly.com/catalystinnovate/30min" data-book="grow" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
@@ -1057,5 +1057,6 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </style>
 <script src="/pages.js"></script>
 <script src="/chrome.js"></script>
+<script src="/book-popup.js" defer></script>
 </body>
 </html>

@@ -11,7 +11,7 @@ Branch: `site-v3` (not merged, live site untouched). Updated after the PDF case 
 - **No location in marketing copy.** Removed from About, the case pages, the Work page, the Grow page, quote attributions and the booking fallback. The privacy policy still names the regulators because the law asks for it.
 - **Industries across the case studies: 8** (faith and ministry, audit and accounting, personalised gifting and retail, travel, sport, fashion, education, health device). That is under 12, so the site says "8 industries" (About, Track record). While SofPulse is hidden the site says **7**, because SofPulse is the only health-device client. Grow Church, New Life and Light Bearers count as one industry (faith). "3 Continents" stays gone. Note: the pillar pages still carry a separate 9-pill "Industries we work in" list from the original site, including some with no case study (Technology Startups, Logistics & Operations). Say if you want it brought in line with the real 8.
 - **"Our work" and client quotes** stay as they are. Quotes naming Carmen are untouched.
-- **Booking:** every "Book an intro call" button (104 of them) now goes to `/book`, with the pillar preselected (`/book?service=grow`, and on the Build, Lead and Grow pages the page's own pillar). The old pop-up is no longer opened by any button; its code is left as it is until after launch.
+- **Booking:** the custom `/book` page and its own form are gone. Every "Book an intro call" button (109 links) now opens the Calendly pop-up, with the pillar passed through (Build, Lead or Grow; the Build, Lead and Grow pages pass their own). Calendly loads only when someone clicks; without JavaScript the link opens Calendly directly. Until you send the Calendly link, buttons use the link that was already on the old site (`calendly.com/catalystinnovate/30min`). Bookings are Calendly's alone, so no Formspree form is involved. The old contact pop-up code is left as it is until after launch.
 - **Pillar pages trimmed** to: hero, what it is, what we deliver, industries, a short pointer, framework banner, call to action. The step, signal and Why Catalyst copy was moved, not deleted, to a new About section, "How each practice works" (one panel per pillar, linked from the pillar pages, e.g. `/about#how-grow`). Case cards, logo wall, Intensive band and Related services were removed from those pages (they live on Work, About and Services).
 - **Light Bearers and SofPulse** each have their own case page, built only from facts already on the site, hidden until permission. Other clients stay as cards.
 - **Privacy policy** is live at `/privacy` and linked from every footer, the contact form and the booking form. It names Formspree, Calendly and Vercel Web Analytics. **It is a draft: have it checked before launch.** The legal name and registered address are blank until you send them (see switches).
@@ -42,20 +42,20 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | `newsletter-cadence` | the "one piece of thinking per month" promise | off (item 20) |
 | `intensive` | the `/intensive` page. Off: every Intensive link goes to `/book?service=intensive` | off (item 31) |
 | `analytics` | Vercel Web Analytics on the production build | on |
-| value `calendly_url` | Calendly embed on `/book` (blank: the existing request form shows) | blank |
-| values `formspree_contact`, `formspree_booking`, `formspree_newsletter` | the three form endpoints (blank: all three use the current form) | blank |
+| value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | blank |
+| values `formspree_contact`, `formspree_newsletter` | the two form endpoints (blank: both use the current form) | blank |
 | value `response_time` | "aim to reply within ..." on Contact (item 15) | blank |
 | values `contact_phone`, `contact_linkedin`, `contact_instagram` | extra contact details on Contact (item 19); no city, per the no-location rule | blank |
 | values `year_grow_church`, `year_new_life` | the year shown on those case cards and pages (item 14) | blank |
 | values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | blank |
 
 ## C. What I need from you now
-1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the page passes it as the first answer). If your question order differs, tell me.
-2. **The three Formspree form IDs** (contact, booking, newsletter), all set to deliver to info@thecatalystinnovation.com.
+1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.
+2. **The two Formspree form IDs** (contact and newsletter), set to deliver to info@thecatalystinnovation.com.
 3. **Turn on Web Analytics** in Vercel: project, Analytics tab, Enable. I can't switch it on from here. Until it is on, each page logs one harmless failed request for the analytics script.
 4. **Privacy policy:** legal name and registered address, and have it reviewed. Terms of use are not drafted (they need your jurisdiction and details).
 5. Everything under "Still open" below (items 1, 2, 3, 5, 9, 12 to 16, 19, 20, 24, 31 to 41). The switches above are ready for each. Two have no switch: **item 5** (the six articles stay live as they were on the old site; tell me which to pull) and **item 24** (stock licence, nothing to build).
-6. `/book` stays `noindex` (item 44) until Calendly hours are set.
+6. Item 44 (`/book` noindex) no longer applies: that page is removed. Your booking hours now live in Calendly.
 7. **Testing on your phone:** Vercel previews are behind Vercel login, so open the preview link while signed in to Vercel on the phone, or tell me and I'll share it differently.
 
 ## 0. Quick answers (what changed with your latest batch)

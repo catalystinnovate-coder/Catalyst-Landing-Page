@@ -9,7 +9,6 @@
     { "source": "/insights", "destination": "/insights.html" },
     { "source": "/about", "destination": "/about.html" },
     { "source": "/services", "destination": "/services.html" },
-    { "source": "/book", "destination": "/book.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/intensive", "destination": "/intensive.html" },
     { "source": "/insights/why-founders-cant-let-go", "destination": "/insights-why-founders-cant-let-go.html" },

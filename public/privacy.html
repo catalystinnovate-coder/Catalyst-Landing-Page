@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/book" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="https://calendly.com/catalystinnovate/30min" data-book="general" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/book" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
+  <a href="https://calendly.com/catalystinnovate/30min" data-book="general" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 <section class="lg-hero">
@@ -699,7 +699,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <h2>What we collect, and why</h2>
     <ul>
       <li><strong>Contact form.</strong> Your first name, last name, email address, company, what you are looking for, and your message. We use it to reply to you and to talk about working together.</li>
-      <li><strong>Booking an intro call.</strong> Your name, email address, company, what the call is about, any notes you add, and the time you choose. We use it to confirm and hold the call.</li>
+      <li><strong>Booking an intro call.</strong> Calendly collects the details you enter (such as your name, email address and the time you choose) and shares them with us so we can hold the call.</li>
       <li><strong>Newsletter.</strong> Your email address, only if you subscribe. We use it to send you our writing. You can unsubscribe at any time.</li>
       <li><strong>Website analytics.</strong> We measure how the site is used with Vercel Web Analytics: which pages are visited, where visitors came from, and the country, device and browser they use. As Vercel describes it, this does not use cookies and does not follow you across other websites. It is not used to identify you personally.</li>
     </ul>
@@ -711,15 +711,15 @@ document.addEventListener('DOMContentLoaded', function() {
     <h2>Who handles it for us</h2>
     <p>We use a small number of providers to run the site. Each handles your information only to provide its service to us.</p>
     <ul>
-      <li><strong>Formspree</strong> receives what you submit in our contact, booking-request and newsletter forms, and passes it to our inbox.</li>
-      <li><strong>Calendly</strong> runs our call scheduling. When you use the booking page, Calendly receives the details you enter and may set its own cookies. Calendly&#8217;s own privacy policy applies to that part.</li>
+      <li><strong>Formspree</strong> receives what you submit in our contact and newsletter forms, and passes it to our inbox.</li>
+      <li><strong>Calendly</strong> runs our call scheduling. It loads only when you click a button to book a call; at that point Calendly receives the details you enter and may set its own cookies. Calendly&#8217;s own privacy policy applies to that part.</li>
       <li><strong>Vercel</strong> hosts this website and provides Vercel Web Analytics.</li>
     </ul>
     <p>Some of these providers process information outside the country you are in. Where that happens, we rely on the safeguards each provider offers for such transfers.</p>
     <p>Fonts and images on this site are served from our own hosting, so loading them does not send your details to a font or image provider.</p>
 
     <h2>Cookies</h2>
-    <p>We do not set cookies ourselves. The booking page loads Calendly, which may set cookies for its own scheduling service. You can block cookies in your browser settings.</p>
+    <p>We do not set cookies ourselves. The booking pop-up loads Calendly, which may set cookies for its own scheduling service. You can block cookies in your browser settings.</p>
 
     <h2>How long we keep it</h2>
     <p>We keep your information only as long as we need it for the purpose you gave it for, and for ordinary business records. Newsletter addresses are kept until you unsubscribe. If you ask us to delete your information, we will, unless the law requires us to keep it.</p>
@@ -745,7 +745,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/book" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="https://calendly.com/catalystinnovate/30min" data-book="general" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
@@ -963,5 +963,6 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 </style>
 <script src="/pages.js"></script>
 <script src="/chrome.js"></script>
+<script src="/book-popup.js" defer></script>
 </body>
 </html>
