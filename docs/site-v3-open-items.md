@@ -1,63 +1,113 @@
 # Catalyst site v3: open items
 
-Branch: `site-v3` (not merged, live site untouched). Written after the About / Work / Insights / Book build-out.
+Branch: `site-v3` (not merged, live site untouched). Updated after the PDF case studies and founder photos came in.
 "Need from you" means I can't supply it without inventing it. "Rework" means it exists but should change.
 
-## 1. Facts to confirm (I kept your wording; I can't verify any of it)
+## 0. Quick answers (what changed with your latest batch)
 
-| Where | Claim | Question |
+- **"We work with founder-led companies."** Replaces the capacity claim on About. Done.
+- **Intensive shell** is live at `/intensive` (noindex). Layout only: every section that needs your content carries a dashed "Content to come" tag. Nothing invented. The 30/60/90 split is a placeholder layout, not a structure.
+- **New Life and Grow Church photos are stock.** Noted in section 3.
+- **Booking hours.** Still the placeholder block in `public/book.js` until you send real hours.
+- **Quotes.** Five are now on Work, lifted word for word from your PDFs (section 2). Send names and permission and I'll finalise.
+
+## 1. Facts: checked against your PDFs
+
+| Claim on site | PDF says | Status |
 |---|---|---|
-| Work cards, case pages | Grow Church: 40+ campaigns, 4+ staff hired, multi-campus | Accurate? Client OK with it being public? |
-| Work cards | FVLN: established 1954, Limpopo, full rebrand | Same |
-| Work cards | Indigo & Oak: entering a $47B market | Source for the figure? |
-| Work cards | New Life Church: team 12 to 40+, 3x growth, 1 culture handbook | Same |
-| Work cards | Dates 2023-24, 2026, 2025, 2024 | Correct years? |
-| About | Both bios (Carmen built and scaled a brand "through multiple markets"; Maryke "years inside fast-scaling businesses") | Still accurate and approved? Roles: About says "Brand Strategy & Growth" and "Operations & Leadership", homepage says "Growth & Brand Strategy" and "Organisational Design". Pick one wording |
-| About | "We sat in the seat before we built the practice" and the founder origin story | Confirm it's the story you want told |
-| About CTA | "We work with a small number of founder-led businesses at any given time" | A capacity claim. True? |
-| Work hero (removed) | The old page said "3 Continents, 6+ Industries" | I removed it because I couldn't back it. If true, give me the list and I'll put it back |
+| Grow Church: 40+ campaigns, 4+ hires, multi-campus | 40+ sermon series and campaigns; 4+ full-time staff hired in under 3 months; Witbank and Middelburg campuses | Matches |
+| FVLN: established 1954, rebrand | "A 70-year firm"; project dated **2025** | Card said 2026. **Changed to 2025.** |
+| FVLN results | "3x applications" and "68% of graduates consider brand" | These are industry statistics in the PDF, not FVLN results. I did not use them as results. Keep it that way unless you have FVLN's own numbers |
+| Indigo & Oak: $47B market | $47B is the global personalised gifting market (9.5% CAGR), not a result for the client | Card says "entering a $47B market", which is accurate. Don't phrase it as revenue. Project dated 2025 |
+| New Life: 12 to 40+, 3x, culture handbook | Matches (12 to 40+ members, 3x, Worship Team Handbook) | Matches. **Year not stated in the PDF.** Card year unverified |
+| Grow Church year (2023-24) | Not stated in the PDFs | Unverified |
 
-## 2. Content we don't have yet (never invented, so absent)
+Still open:
 
-- **Testimonials / client quotes.** Yellow Panther-style pages lean on these. Need real quotes, the person's name and role, and permission.
-- **Real results per case.** The stats above are all we have. A before/after line per case would make the cards much stronger.
-- **Team or workspace photography.** Only the two portraits exist. A photo of the two of you working would lift About and the homepage.
-- **How an engagement runs.** A short process (what happens in week 1, what the client gets, how long) and any price guidance. Nothing on the site says this yet.
-- **The Catalyst Intensive.** Currently a band that opens the booking form. It deserves a page: what's in the 90 days, who it's for, what it costs or how to qualify.
-- **More case studies and articles.** Four cases and six articles read thin on an index page. Aim for 6+ cases and 10+ articles before launch, or soften the index language.
-- **Case-study images.** Confirm the Grow Church and New Life Church photos are licensed or the client's own. FVLN is a mockup, fine if labelled as such.
-- **Client logos.** 16 shown. Confirm each client has agreed to appear. (Connection Therapy was removed at your request.)
+- **Bios and role titles.** About says "Brand Strategy & Growth" and "Operations & Leadership"; the homepage says "Growth & Brand Strategy" and "Organisational Design". Pick one wording.
+- **Founder origin story** ("We sat in the seat before we built the practice"). Confirm it is the story you want told.
+- **Whose work is it?** Several PDFs describe the work in the first person of the founder ("the Carmen Manual", "Carmen built..."), and the Grow Church leadership quotes name Carmen. If some of it was done in a role before Catalyst existed, the site should say "our work" only if that is how you want it positioned. Your call; I kept it as Catalyst work because the PDFs are Catalyst-branded.
+- **Removed claim:** the old "3 Continents, 6+ Industries". The client list does span South Africa, USA and Jamaica; if you want it back, confirm the wording.
 
-## 3. Booking (`/book`)
+## 2. Content now on the site, from your PDFs
 
-- **Availability is invented.** Mon to Fri, 09:00 to 16:00 SAST, 12 hours' notice. Give me your real hours (and any days off). One config block at the top of `public/book.js`.
-- **It sends a request, it does not book.** Calendly has no public free-slot feed. Options: (a) keep as a request form; (b) Calendly API plan so slots are real; (c) move to Cal.com. Your call.
-- **Response promise.** The confirmation says "We'll confirm by email". Decide a real turnaround and say it (e.g. "within one working day").
-- **The site's "Book an intro call" buttons still open the old pop-up**, not `/book`. Say the word and I'll point them all at `/book` with the pillar pre-selected.
-- `/book` is `noindex` until you're happy.
+- **More marketing work (Work + Grow pages):** Travel with Autism, 12K Padel, Burgin-Welch Designs, Wisdom Warehouse, SofPulse, Light Bearers. Every figure is from the PDF: 1,000+ organic followers in 90 days and 7 collaboration invitations in 60; 50+ reel concepts; 3 platforms; 30+ reels and posts; deck launched and funding secured; 7 areas of work, 2026 to present.
+- **Quotes (Work page):** Grow Church leadership (unnamed in the PDF), Enasio (12K Padel), Maridonna W (Burgin-Welch), Stephanie F (Travel with Autism), Jamie M (Wisdom Warehouse). Word for word from the PDFs.
+  - Need: permission to publish each, and the exact name and role you want shown. The Grow Church quote is attributed to "Church leadership" only.
+  - Quotes address "Carmen" by name. Fine for a founder-led site; flag if you'd rather have Catalyst-wide quotes.
+- **SofPulse:** "funding secured" is the PDF's wording. This is an investment context, so confirm the client is comfortable with it being public and that it's accurate to say.
+- **Light Bearers:** a faith-based ministry, "2026 to present". Results in the PDF are qualitative only. Confirm they're OK being named, and whether you want an AI-integration case on the site (it is a distinct selling point).
+- **Not used:** Connection Therapy Clinic. You asked for it to be removed earlier and the PDFs arrived anyway. Tell me if it should come back.
+- **Not yet built:** Light Bearers, Travel with Autism and the four marketing overviews could each get their own case page like `/work/fvln`. I'd do that once you've approved the facts above.
 
-## 4. Forms and inboxes
+## 3. Photos
 
-- Contact form, booking requests and the newsletter all post to the **same Formspree form** (`mzedajbl`). They arrive mixed in one inbox, tagged by a `source` field. Better: separate forms or at least separate email filters. Free Formspree plans also cap submissions per month.
-- **Newsletter signups only land in that inbox.** There is no mailing list behind it. Pick a tool (Mailchimp, Beehiiv, Buttondown, MailerLite) and I'll connect it. The page promises "one piece of thinking per month", so decide if you're committing to that.
+- **Founder photos (21):** four exported to `public/team-*.jpg` and used on About (a three-photo strip) and the Intensive shell (hero). Existing black-and-white portraits stay on the team cards.
+- **These are AI-generated.** For a consultancy that sells trust, that matters. I'd suggest either a small "Illustrative images" note, or replacing them with real photos when you have them. The rest of the set is unused and available.
+- **New Life Church and Grow Church case images are stock** (per you). Fine if the licence covers it; they shouldn't imply the actual congregations.
+- Case-study images: FVLN is a mockup, fine if labelled as such.
 
-## 5. Insights
+## 4. Still need from you
 
-- Confirm the six articles are real and approved: dates (e.g. "May 2026"), read times, authors, and the full text in each pop-up.
-- Articles open in a pop-up, so none has its own URL. For search and sharing, each should be its own page. Worth doing once there are more of them.
+1. **Intensive content:** who it's for, what's included, what you leave with, how the 90 days run, price or fit guidance, how many companies at a time.
+2. **Booking hours** (and days off), plus a promised response time.
+3. **Client permissions:** quotes, and each case study client's OK to be named (Light Bearers and SofPulse in particular).
+4. **Names and roles for the quotes** and the unnamed Grow Church one.
+5. **Years** for New Life and Grow Church.
+6. **Before/after results** for FVLN and Indigo & Oak in the client's own numbers, if you have them.
+7. **More articles** (coming), and confirmation that the six existing ones are real and approved.
+8. **Real photos** of the two of you, when available, to replace the AI images.
+9. **Engagement process:** a short "what happens in week one" and how long things take.
+10. **Legal basics:** privacy policy and terms (POPIA, GDPR for UK/EU visitors).
+11. **Decision on mailing list tool** for the newsletter.
+12. **A proper share image** (1200x630) to replace the black logo SVG.
 
-## 6. Site-wide gaps
+## 5. Landing to booking: what I'd add
 
-- **No privacy policy or terms page**, though forms collect names and emails. You'll want a privacy policy (POPIA, and GDPR for UK/EU visitors) before launch, plus a cookie notice if analytics is added.
-- **No analytics.** Add something light (Vercel Web Analytics, Plausible) so we can see which pages and buttons work.
-- **Social share image is the black logo SVG** on every page. Needs a proper 1200x630 image, ideally one per page.
+Ordered by effect. Most are small and use content we already have.
+
+1. **Send every "Book an intro call" button to `/book`.** Right now they open the old pop-up. One consistent path, and pre-select the pillar from the page the visitor was on (e.g. coming from `/grow` pre-selects Grow). Needs your yes.
+2. **Say who it's for in the hero.** "For founder-led companies" in the first screen so the right visitors self-select and the wrong ones leave.
+3. **Put proof beside the button, not three scrolls away.** A single quote and one number next to the booking CTA on Home, Work and the pillar pages. The quotes are now available.
+4. **"What happens on the call" on `/book`:** length, who they'll speak to, what to bring, what they leave with. Removes the fear of a sales call. No new facts needed beyond a sentence or two from you.
+5. **Real availability.** The current page sends a request; people expect to see a confirmed slot. Either Calendly's paid API or Cal.com gives instant confirmation. This is the biggest single conversion gain.
+6. **Promise a response time** and send an automatic confirmation email with the time they asked for.
+7. **Shorten the form.** Name, email, company, one line on what's going on. Everything else optional. Already close.
+8. **Case pages end with a pre-filled booking prompt** ("Want this for your company?") that carries the case study through to the form as context.
+9. **A low-commitment step for visitors not ready to book:** a short diagnostic ("Where is your company stuck: structure, leadership or growth?") that ends in an email and an invitation to book. Only worth building once Intensive content exists.
+10. **Trust strip near the form:** the logo wall (already there) plus one-line credentials, directly above the booking form.
+11. **Analytics events** on: book click, slot selected, request sent. Without them we can't see where people drop.
+12. **Separate Formspree forms** for contact, booking and newsletter, so booking requests never sit in a mixed inbox.
+
+## 6. Booking (`/book`)
+
+- **Availability is invented.** Mon to Fri, 09:00 to 16:00 SAST, 12 hours' notice. One config block at the top of `public/book.js`.
+- **It sends a request, it does not book.** See 5.5.
+- `/book` and `/intensive` are `noindex` until you're happy.
+
+## 7. Forms and inboxes
+
+- Contact form, booking requests and the newsletter all post to the **same Formspree form** (`mzedajbl`), tagged by a `source` field. Free plans cap submissions per month.
+- **Newsletter signups only land in that inbox.** No mailing list behind it. The page promises "one piece of thinking per month", so decide if you're committing to that.
+
+## 8. Insights
+
+- Confirm the six articles are real and approved: dates, read times, authors, and the full text in each pop-up.
+- Articles open in a pop-up, so none has its own URL. For search and sharing, each should be its own page once there are more.
+
+## 9. Site-wide gaps
+
+- **No privacy policy or terms page**, though forms collect names and emails.
+- **No analytics.** Vercel Web Analytics or Plausible are light options.
+- **Share image** is the black logo SVG on every page.
 - No `sitemap.xml`, `robots.txt` or canonical tags.
-- The three marketing pages share one case/article copy style, but headlines on service pages and case pages haven't had an editorial pass. Worth a read-through for tone and consistency (e.g. "Build" vs "BUILD").
+- An editorial read-through for tone and consistency (e.g. "Build" vs "BUILD") is still outstanding.
 
-## 7. Rework candidates (design)
+## 10. Rework candidates (design)
 
 - Case cards and "Introducing us" on the homepage are still peach cream. Pale blue or white would match the rest.
 - The header dropdown panels are older styling than the rest of the header.
-- Old, unused files in the repo (root `about.html` etc., `public/index.html`) are stale and confusing. Safe to delete once you agree.
-- The article pop-up on Insights and the contact pop-up are older components. They work, but are the next to restyle.
+- Old, unused files in the repo (root `about.html` etc., `public/index.html`) are stale. Safe to delete once you agree.
+- The article pop-up and the contact pop-up are older components, next to restyle.
+- Client logos on the Work page are rendered in ink; the source files are white, made for the cobalt band. If you have dark versions, send them.
 - Reduced-motion and Safari/iOS testing is by code and Chrome only. Needs a pass on a real iPhone before launch.
