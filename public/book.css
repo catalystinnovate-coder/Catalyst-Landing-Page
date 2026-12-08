@@ -161,3 +161,25 @@ html,body{background:#fff}
 }
 .bk-field input,.bk-field select,.bk-field textarea,.bk-select{background:#fff}
 .bk-faces img{border-color:#fff}
+
+/* ===== Pale blue ground with soft brand glows, so the glass has something to sit on ===== */
+html,body{background:#E4EEFC}
+.bk{position:relative;isolation:isolate;overflow:clip;
+  background:
+    radial-gradient(70rem 46rem at 88% 2%,rgba(0,108,231,.42),transparent 66%),
+    radial-gradient(54rem 40rem at -6% 46%,rgba(254,168,53,.42),transparent 66%),
+    radial-gradient(60rem 42rem at 96% 96%,rgba(254,114,52,.30),transparent 68%),
+    radial-gradient(48rem 34rem at 30% 100%,rgba(0,108,231,.22),transparent 68%),
+    #E4EEFC}
+.bk-card{background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.9);
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 50px -28px rgba(0,60,140,.28);
+  -webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5)}
+.bk{--glass:rgba(255,255,255,.62);--glass-hover:rgba(255,255,255,.9);--glass-line:rgba(0,108,231,.28)}
+.bk-day.is-today:not([aria-pressed=true]){border-color:var(--ink)}
+.bk-day:disabled{background:rgba(255,255,255,.25);border:1px dashed rgba(15,23,42,.22)}
+.bk-field input,.bk-field select,.bk-field textarea,.bk-select{background:rgba(255,255,255,.92)}
+.bk-eyebrow{color:#0058BD}
+.bk-submit:disabled{background:rgba(15,23,42,.07)}
+@media (prefers-reduced-transparency:reduce){
+  .bk-card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
