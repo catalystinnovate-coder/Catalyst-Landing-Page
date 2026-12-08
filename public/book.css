@@ -130,3 +130,34 @@
 .bk *,.bk *::before,.bk *::after{box-sizing:border-box}
 /* Glacial Indifference draws "@" too small to read; the email field uses the system font. */
 .bk-field input[type=email]{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+
+/* ===== White page, pale-blue glass buttons ===== */
+html,body{background:#fff}
+.bk-card{background:#fff}
+.bk{
+  --glass:rgba(0,108,231,.07);
+  --glass-hover:rgba(0,108,231,.12);
+  --glass-line:rgba(0,108,231,.22);
+  --glass-hi:inset 0 1px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(0,108,231,.06);
+}
+.bk-chip,.bk-day,.bk-slot,.bk-arrow{
+  background:var(--glass);
+  border:1px solid var(--glass-line);
+  box-shadow:var(--glass-hi);
+  -webkit-backdrop-filter:blur(14px) saturate(1.7);backdrop-filter:blur(14px) saturate(1.7);
+}
+.bk-chip:hover,.bk-slot:hover,.bk-day:hover:not(:disabled),.bk-arrow:hover:not(:disabled){background:var(--glass-hover);border-color:rgba(0,108,231,.5);color:var(--ink)}
+.bk-arrow:hover:not(:disabled){color:var(--ink)}
+.bk-chip[aria-pressed=true],.bk-slot[aria-pressed=true],.bk-day[aria-pressed=true]{
+  background:var(--cobalt);border-color:var(--cobalt);color:#fff;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28),inset 0 -1px 0 rgba(0,0,0,.12);
+}
+.bk-day{border-radius:14px}
+.bk-day:disabled{background:transparent;border:1px dashed rgba(15,23,42,.18);box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+.bk-day.is-today:not([aria-pressed=true]){border-color:var(--ink)}
+.bk-arrow:disabled{background:transparent;box-shadow:none}
+@media (prefers-reduced-transparency:reduce){
+  .bk-chip,.bk-day,.bk-slot,.bk-arrow{-webkit-backdrop-filter:none;backdrop-filter:none;background:#E6F0FD}
+}
+.bk-field input,.bk-field select,.bk-field textarea,.bk-select{background:#fff}
+.bk-faces img{border-color:#fff}
