@@ -310,3 +310,30 @@ footer.site-footer::before{display:none}
 .site-footer .footer-links a:hover{color:var(--white)}
 .site-footer .footer-copy{font-size:12px;color:var(--on-dark-3)}
 .site-footer .footer-logo{display:none}
+
+/* header v2: Yellow Panther-style bar. Taller frosted pill with a visible border, larger sentence-case links, outlined CTA. */
+.site-nav{background:rgba(255,253,249,.74);-webkit-backdrop-filter:blur(14px) saturate(1.5);backdrop-filter:blur(14px) saturate(1.5);border:1px solid rgba(15,23,42,.18);box-shadow:0 8px 32px rgba(15,23,42,.08)}
+.site-nav.is-scrolled{background:rgba(255,253,249,.84)}
+.site-nav[data-theme="dark"]{background:rgba(13,13,20,.62);border-color:rgba(255,255,255,.3);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.site-nav[data-theme="dark"].is-scrolled{background:rgba(13,13,20,.7)}
+.nav-cta{background:transparent;color:var(--ink,#0F172A);border:1px solid var(--ink,#0F172A);font-weight:500}
+@media (hover:hover){.nav-cta:hover{color:#fff}}
+.site-nav[data-theme="dark"] .nav-cta{color:#fff;border-color:rgba(255,255,255,.85);background:transparent}
+@media (hover:hover){.site-nav[data-theme="dark"] .nav-cta:hover{color:var(--ink,#0F172A)}}
+.site-nav[data-theme="dark"] .nav-link{opacity:1}
+.site-nav[data-theme="dark"] .nav-link.active{color:var(--cobalt-on-dark,#248afe)}
+@media (min-width:769px){
+  .site-nav{top:20px;width:calc(100% - 40px);max-width:1240px;height:78px;border-radius:100px;padding:0 12px 0 30px}
+  .nav-link{font-size:18px;letter-spacing:0;text-transform:none;opacity:1;padding:24px 16px}
+  .nav-link:hover{color:var(--cobalt)}
+  .site-nav[data-theme="dark"] .nav-link:hover{color:#fff}
+  .nav-link::after{left:16px;right:16px;bottom:21px}
+  .nav-links>.nav-indicator{height:44px;margin-top:-22px}
+  .nav-cta{height:55px;padding:0 28px 0 32px;font-size:15px;letter-spacing:.08em;margin-left:20px}
+  .nav-progress{left:48px;right:48px}
+  .dropdown{top:98px}
+}
+@media (max-width:768px){
+  .site-nav{height:60px}
+  .nav-cta{height:44px;padding:0 16px;font-size:13px;letter-spacing:.06em}
+}
