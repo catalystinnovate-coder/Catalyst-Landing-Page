@@ -104,6 +104,13 @@ Ordered by effect. Most are small and use content we already have.
 - **The three pillar pages are unchanged**, still 12 sections each. They now act as deep dives behind "Explore Build / Lead / Grow". Suggested trims, awaiting your yes: drop Industries and the Why Catalyst essay into one short block, remove the repeated case cards, logo wall and Intensive band (all of which are now on Services, Work and About), and replace the "Related services" cards with a link back to Services.
 - Step descriptions, signal descriptions and the Why Catalyst copy live only on the pillar pages. If you cut them there, that copy is lost, so tell me before I do.
 
+## 5d. Header menu (slimmed)
+
+- The header is now Services, Work, Insights, About, Contact. **Services is the only dropdown**: three rows (Build, Lead, Grow, each with one line) plus "How they work together" and "The Catalyst Intensive". Work, Insights, About and Contact are plain links to their pages.
+- The mobile menu matches: Services, Work, Insights, About, Contact (it used to list Build, Lead and Grow separately).
+- The old wide Services tray, the Work case cards, and the Insights and About pop-ups are no longer in the header. Their content still lives on `/services`, `/work`, `/insights` and `/about`. The old dropdown CSS is still in the files, unused.
+- The dropdown also opens with the keyboard (Tab onto Services).
+
 ## 6. Booking (`/book`)
 
 - **Availability is invented.** Mon to Fri, 09:00 to 16:00 SAST, 12 hours' notice. One config block at the top of `public/book.js`.

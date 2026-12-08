@@ -337,3 +337,25 @@ footer.site-footer::before{display:none}
   .site-nav{height:60px}
   .nav-cta{height:44px;padding:0 16px;font-size:13px;letter-spacing:.06em}
 }
+
+/* services menu: three rows instead of a full tray. Work, Insights, About and Contact are plain links. */
+.dropdown.dropdown-svc{position:absolute;top:calc(100% + 22px);left:50%;width:min(480px,90vw);padding:10px;border-radius:30px}
+.dropdown-svc::before{content:'';position:absolute;left:0;right:0;top:-30px;height:30px}
+.svc-row{display:grid;grid-template-columns:12px minmax(0,1fr) 16px;align-items:center;gap:18px;padding:16px 20px;border-radius:20px;text-decoration:none;color:var(--ink,#0F172A);transition:background-color .25s ease}
+.svc-row:hover{background:rgba(15,23,42,.06)}
+.svc-row:focus-visible{outline:2px solid var(--cobalt,#006CE7);outline-offset:-2px}
+.svc-dot{width:12px;height:12px;border-radius:50%;background:var(--cobalt,#006CE7)}
+.svc-row[data-p=lead] .svc-dot{background:var(--coral,#FE7234)}
+.svc-row[data-p=grow] .svc-dot{background:var(--amber,#FEA835)}
+.svc-text b{display:block;font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:32px;line-height:1;letter-spacing:.01em;text-transform:uppercase}
+.svc-text i{display:block;margin-top:5px;font-style:normal;font-size:16px;line-height:1.35;color:#475569}
+.svc-row svg{width:16px;height:16px;opacity:.45;transition:transform .3s ease,opacity .3s ease}
+.svc-row:hover svg{transform:translateX(3px);opacity:1}
+.svc-foot-links{display:flex;gap:8px;margin-top:6px;padding:8px 6px 4px;border-top:1px solid rgba(15,23,42,.12)}
+.svc-foot-links a{flex:1;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 10px;border-radius:100px;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink,#0F172A);text-decoration:none;text-align:center;transition:background-color .25s ease}
+.svc-foot-links a:hover{background:rgba(15,23,42,.06)}
+.svc-foot-links a:focus-visible{outline:2px solid var(--cobalt,#006CE7);outline-offset:-2px}
+
+.has-dropdown:focus-within .dropdown{opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto}
+.has-dropdown:focus-within .nav-chevron{transform:rotate(180deg)}
+@media (prefers-reduced-motion:reduce){.svc-row,.svc-row svg,.svc-foot-links a{transition:none}}
