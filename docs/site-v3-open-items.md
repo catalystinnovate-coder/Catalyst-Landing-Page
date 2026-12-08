@@ -128,7 +128,7 @@ Ordered by effect. Most are small and use content we already have.
 **Still open, need your call:**
 1. **526 MB of unused stock originals in `public/`** (51 images, some 27 MB each). They are already on `main` and get shipped with every deploy. No page uses them. Suggest moving them out of the repo; I have not deleted anything.
 2. **Case-study hero images are empty dark panels** (an image slot waiting for real visuals). Needs images from you.
-3. Stale files: `public/index.html` and the root `about.html`, `build.html`, `grow.html`, `lead.html`, `work.html`, `insights.html` are not what the site serves. Safe to delete once you agree.
+3. ~~Stale files~~ **Deleted on `site-v3`** (own commit, easy to revert): `public/index.html` and the root `about.html`, `build.html`, `grow.html`, `lead.html`, `work.html`, `insights.html`. The built site is byte-identical with and without them. The old React files (`App.tsx`, `components/`, `index.tsx`, `types.ts`) are also unused by the homepage; left alone for now.
 4. The contact pop-up code is copy-pasted into 20 files. Works, but any change needs 20 edits.
 5. **Not tested:** Safari, a real phone, a Lighthouse score, screen readers.
 6. The gate still warns "no empty state" (the pop-up's send form) and some off-scale radii (2 to 24px) in the older pages. Cosmetic.
