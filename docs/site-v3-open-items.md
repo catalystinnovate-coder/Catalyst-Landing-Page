@@ -66,6 +66,8 @@ Still open:
 14. **Confirm "South Africa and the United States"** as how we describe where we work (About, Track record), or give me the wording you prefer.
 15. **Images for the articles** (one per article, or a style you'd like). They currently show a pillar-coloured block with a keyword.
 16. **Approval of the six articles' final text**, including author, date and read time on each. They now have their own public URLs.
+18. **Contact details to show on `/contact`, if you want them:** a phone number, office or city, and social links (LinkedIn, Instagram). Yellow Panther shows offices and socials; I only show the email, because I won't invent the rest.
+19. **A response time** to say on the contact page (e.g. "within one working day"). It currently promises nothing.
 17. **New articles, as you write them:** text, author, date, pillar (Build, Lead or Grow) and format (Article, Thought piece or Framework).
 
 ## 5. Landing to booking: what I'd add
@@ -84,6 +86,14 @@ Ordered by effect. Most are small and use content we already have.
 10. **Trust strip near the form:** the logo wall (already there) plus one-line credentials, directly above the booking form.
 11. **Analytics events** on: book click, slot selected, request sent. Without them we can't see where people drop.
 12. **Separate Formspree forms** for contact, booking and newsletter, so booking requests never sit in a mixed inbox.
+
+## 5b. Contact page (`/contact`)
+
+- Built after Yellow Panther's "get in touch": a big question headline, a pill-field form, a swipeable row of client quotes, a large email link and a booking prompt.
+- The header's **Contact** link now goes to `/contact` on every page (it used to open the pop-up). "Book an intro call" buttons still open the pop-up, pending your decision on pointing them at `/book`.
+- The form posts to the same Formspree inbox as everything else, tagged `source=contact`. Needs its own form or an email filter (section 7).
+- The quotes row reuses the five quotes from Work, so the same permission and naming questions apply.
+- No privacy policy link next to the form, because there is no policy yet (section 9). Add one before launch.
 
 ## 6. Booking (`/book`)
 
