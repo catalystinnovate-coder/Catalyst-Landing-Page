@@ -856,7 +856,6 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 .meta-tag{font-family:var(--font-condensed);font-size:10px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;padding:5px 12px;border-radius:100px;}
 .tag-grow{background:rgba(0,119,255,0.05);color:var(--cobalt);}
 .tag-build{background:rgba(254,114,53,0.08);color:var(--ink);}
-.tag-lead{background:rgba(168,85,247,0.08);color:#7c3aed;}
 .tag-article{background:rgba(0,0,0,0.03);color:var(--muted);}
 .tag-thought{background:rgba(0,195,255,0.08);color:var(--ink);}
 .tag-framework{background:rgba(254,167,53,0.08);color:var(--ink);}
@@ -882,7 +881,6 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 }
 .article-card.grow::before{background:linear-gradient(90deg,var(--cobalt),var(--sky));}
 .article-card.build::before{background:linear-gradient(90deg,var(--coral),var(--amber));}
-.article-card.lead::before{background:linear-gradient(90deg,#7c3aed,#a855f7);}
 .article-card:hover::before{transform:scaleX(1);}
 
 .article-img{
@@ -1084,19 +1082,164 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 .hf-js .footer-mark:not(.in) .fm{transform:translateY(105%)}
 .hf-js .footer-mark.in .fm{animation:fm-rise 1s var(--ease) backwards;animation-delay:calc(var(--i) * 60ms)}
 .site-footer .footer-bottom{max-width:var(--container-max);margin:clamp(20px,3vw,36px) auto 0;padding-top:20px;border-top:1px solid rgba(255,255,255,0.12);gap:16px}
-.footer-up{display:inline-flex;align-items:center;gap:8px;font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--on-dark-1);text-decoration:none;transition:color .2s}
+.footer-up{appearance:none;background:none;border:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:var(--on-dark-1);text-decoration:none;transition:color .2s}
 .footer-up svg{width:10px;height:14px;transition:transform .35s var(--ease)}
 @media (hover:hover){.footer-up:hover{color:var(--white)}.footer-up:hover svg{transform:translateY(-3px)}}
 @media (max-width:768px){.site-footer .footer-top{grid-template-columns:1fr 1fr}.footer-lead{grid-column:1 / -1}.site-footer .footer-bottom{align-items:flex-start;text-align:left}}
 @media (max-width:768px){.nav-cta-arrow{display:none}.nav-cta{padding:10px 16px;letter-spacing:0.06em}}
 @media (prefers-reduced-motion:reduce){.site-nav{animation:none;transition:none}.site-nav.is-hidden{translate:none}.nav-link::after,.nav-cta::before,.nav-cta-arrow,.footer-mark .fm,.site-footer .footer-links a::after,.footer-up svg{transition:none}.hf-js .footer-mark:not(.in) .fm{transform:none}.hf-js .footer-mark.in .fm{animation:none}}
 </style>
+<style id="catalyst-calm">
+/* One rhythm. Four flat surfaces (white, cream, ink, cobalt), no gradients, glows, particles or glass strips.
+   Pillar colour code, used everywhere: Build = cobalt, Lead = coral, Grow = amber. Cards sit on the opposite tone of their section. */
+.s-white{background:var(--white)}
+.s-cream{background:var(--cream)}
+.s-ink{background:var(--dark)}
+.s-cobalt{background:var(--cobalt)}
+.hero-stripe,footer::before{display:none}
+.hero-eyebrow::before,.hero-eyebrow::after{background:var(--cobalt);opacity:.45}
+.services::before,.services::after,.stats-banner::before,.stats-banner::after,.accent-strip::before,.people-imgs::before,.newsletter::before,.newsletter::after,.editorial::before,.editorial::after{display:none}
+.btn-primary,.email-btn{background:var(--cobalt)}
+.btn-primary:hover{background:var(--ink);opacity:1;transform:none}
+.email-btn:hover{background:var(--ink);opacity:1}
+.btn-primary,.email-btn,.btn-white,.btn-dark{transition:background-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+.btn-primary:active,.email-btn:active,.btn-white:active,.btn-dark:active{transform:scale(0.97)}
+
+/* ribbon: quiet editorial band, hairlines instead of a colour block */
+.marquee-wrap{position:relative;background:var(--white);border-block:1px solid rgba(15,23,42,0.12);padding:18px 0}
+.marquee-inner span{color:var(--ink)}
+.marquee-inner span.dot{color:var(--cobalt)}
+.marquee-wrap::before,.marquee-wrap::after{content:'';position:absolute;top:0;bottom:0;width:clamp(32px,8vw,120px);z-index:2;pointer-events:none}
+.marquee-wrap::before{left:0;background:linear-gradient(90deg,var(--white),rgba(255,253,249,0))}
+.marquee-wrap::after{right:0;background:linear-gradient(270deg,var(--white),rgba(255,253,249,0))}
+
+/* cards: opposite tone of the section, alpha hairline, no glows */
+.work-card{background:var(--white);border:1px solid rgba(15,23,42,0.1);box-shadow:none;transition:transform .35s var(--ease),border-color .3s var(--ease)}
+.work-card::before{display:none}
+.work-card:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(15,23,42,0.28)}
+.work-card:hover .work-title-card{background:none;-webkit-text-fill-color:currentColor;color:var(--cobalt)}
+.work-tag{background:rgba(15,23,42,0.05);color:var(--ink)}
+.statement-headline em{background:none;-webkit-text-fill-color:currentColor;color:var(--cobalt)}
+.pill-blue,.pill-sky,.pill-coral,.pill-amber{background:transparent;color:var(--ink);border:1px solid rgba(15,23,42,0.18)}
+.pill:hover{transform:none;box-shadow:none;border-color:var(--cobalt)}
+
+/* services (ink) */
+.service-card:hover,.service-card:nth-child(n):hover{box-shadow:none}
+.service-card:nth-child(1) .service-name{background:none;-webkit-text-fill-color:currentColor;color:var(--cobalt-on-dark)}
+.service-card:nth-child(1) .service-list li::before{background:var(--cobalt-on-dark)}
+.services-sub{color:var(--on-dark-2)}
+
+/* intensive (cobalt) */
+.accent-strip-left h3,.accent-strip-left p{color:var(--white)}
+.accent-strip .btn-dark,.accent-strip .btn-dark:hover{background:var(--white);color:var(--ink)}
+.accent-strip .btn-dark:hover{background:var(--ink);color:var(--white)}
+.accent-strip :focus-visible{outline-color:var(--white)}
+
+/* stats (white) */
+.stat-num{background:none;-webkit-text-fill-color:var(--ink);color:var(--ink)}
+.stat-label,.stats-right p{color:var(--muted)}
+.stats-right h2{color:var(--ink)}
+.stat-bar{background:rgba(15,23,42,0.1)}
+.stat-bar-fill,.stat-bar-fill.coral{background:var(--cobalt)}
+.stats-banner .btn-white{background:var(--ink);color:var(--white);box-shadow:none}
+.stats-banner .btn-white:hover{background:var(--cobalt);box-shadow:none;transform:none}
+
+/* editorial photo: just the photo and the line */
+.editorial-text h2{text-shadow:none}
+.editorial-text p{color:var(--white)}
+
+/* people */
+.people-name-tag,.portrait-wrap:hover .people-name-tag{background:linear-gradient(transparent,rgba(15,23,42,0.78))}
+.portrait-wrap:hover{transform:translateY(-4px);box-shadow:none}
+
+/* articles: separated cards, one colour per pillar, no purple */
+.articles-grid{gap:24px;padding:0;background:none}
+.article-card{background:var(--cream);border:1px solid rgba(15,23,42,0.08);border-radius:var(--r);transition:transform .35s var(--ease),border-color .3s var(--ease)}
+.article-card:hover{transform:translateY(-4px);box-shadow:none;border-color:rgba(15,23,42,0.28)}
+.article-card.grow::before{background:var(--amber)}
+.article-card.build::before{background:var(--cobalt)}
+.article-card.lead::before{background:var(--coral)}
+.article-card:hover .article-title{background:none;-webkit-text-fill-color:currentColor;color:var(--cobalt)}
+.article-img{background:var(--dark) !important;height:170px}
+.article-img>div:not(.article-img-bg){display:none}
+.article-img-bg{opacity:1 !important}
+.article-card.build .article-img-bg{color:var(--cobalt-on-dark) !important}
+.article-card.lead .article-img-bg{color:var(--coral) !important}
+.article-card.grow .article-img-bg{color:var(--amber) !important}
+.meta-tag{background:rgba(15,23,42,0.06) !important;color:var(--ink) !important}
+
+/* newsletter (cream) */
+.newsletter{background:var(--cream)}
+.newsletter-tag{color:var(--cobalt)}
+.newsletter h2{color:var(--ink)}
+.newsletter h2 span{background:none;-webkit-text-fill-color:currentColor;color:var(--cobalt)}
+.newsletter p{color:var(--muted)}
+.email-input{background:var(--white);border-color:rgba(15,23,42,0.14);color:var(--ink)}
+.email-input::placeholder{color:var(--muted)}
+.email-input:focus{border-color:var(--cobalt)}
+
+/* closing band (cobalt, full bleed) */
+.cta-band{padding-block:var(--space-section);padding-inline:max(60px,calc((100% - var(--container-max)) / 2))}
+.cta-band-inner{display:flex;align-items:flex-end;justify-content:space-between;gap:48px}
+.cta-kicker{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:var(--white);margin-bottom:20px}
+.cta-title{font-family:var(--font-display);font-weight:400;font-size:clamp(48px,7vw,104px);line-height:0.95;color:var(--white);max-width:16ch;margin-bottom:20px}
+.cta-desc{font-size:18px;line-height:1.6;color:var(--white);max-width:34em}
+.cta-band .btn-white{flex-shrink:0;box-shadow:none}
+.cta-band .btn-white:hover{background:var(--ink);color:var(--white);box-shadow:none;transform:none}
+@media (max-width:768px){.cta-band{padding-inline:24px}.cta-band-inner{flex-direction:column;align-items:flex-start;gap:32px}}
+
+/* header: adaptive frosted glass + gliding hover pill */
+.site-nav{background:rgba(255,253,249,0.58);-webkit-backdrop-filter:blur(22px) saturate(1.8);backdrop-filter:blur(22px) saturate(1.8);box-shadow:inset 0 1px 0 rgba(255,255,255,0.7),0 0 0 1px rgba(15,23,42,0.07),0 2px 4px rgba(15,23,42,0.05),0 12px 32px rgba(15,23,42,0.1);transition:translate .5s var(--ease),background-color .35s var(--ease),box-shadow .35s var(--ease)}
+.site-nav.is-scrolled{background:rgba(255,253,249,0.7)}
+.logo-on-dark{display:none}
+.nav-links{position:relative}
+.nav-links .sep{display:none}
+.nav-link::after{display:none}
+.nav-link{transition:opacity .2s,color .35s var(--ease)}
+.nav-links>.nav-indicator{position:absolute;top:50%;left:0;height:36px;margin-top:-18px;width:var(--w,0);transform:translateX(var(--x,0));border-radius:100px;background:rgba(15,23,42,0.07);opacity:0;pointer-events:none;transition:transform .45s var(--ease),width .45s var(--ease),opacity .25s,background-color .35s}
+.nav-links>.nav-indicator.on{opacity:1}
+.site-nav[data-theme="dark"]{background:rgba(13,13,20,0.5);box-shadow:inset 0 1px 0 rgba(255,255,255,0.16),0 0 0 1px rgba(255,255,255,0.12),0 12px 32px rgba(0,0,0,0.35)}
+.site-nav[data-theme="dark"].is-scrolled{background:rgba(13,13,20,0.62)}
+.site-nav[data-theme="dark"] .logo-on-light{display:none}
+.site-nav[data-theme="dark"] .logo-on-dark{display:inline}
+.site-nav[data-theme="dark"] .nav-link{color:var(--white);opacity:0.75}
+.site-nav[data-theme="dark"] .nav-link:hover,.site-nav[data-theme="dark"] .has-dropdown.open>.nav-link{color:var(--white);opacity:1}
+.site-nav[data-theme="dark"] .nav-links>.nav-indicator{background:rgba(255,255,255,0.14)}
+.site-nav[data-theme="dark"] .nav-cta::before{background:var(--white)}
+.site-nav[data-theme="dark"] .nav-cta{transition:transform .2s var(--ease),color .3s var(--ease)}
+@media (hover:hover){.site-nav[data-theme="dark"] .nav-cta:hover{color:var(--ink)}}
+.site-nav[data-theme="dark"] .nav-progress{background:linear-gradient(90deg,var(--white),var(--cobalt-on-dark))}
+@media (max-width:768px){.site-nav[data-theme="dark"] .nav-hamburger span{background:var(--white)}.site-nav[data-theme="dark"] .nav-hamburger.open span:nth-child(n){background:var(--white)}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.site-nav{background:rgba(255,253,249,0.94)}.site-nav[data-theme="dark"]{background:rgba(13,13,20,0.94)}}
+
+/* pillar switcher: sliding bar, tinted active tab, staggered panel reveal */
+@keyframes pillar-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (min-width:769px){
+  .pillar-tab{position:relative;overflow:hidden;border-left-width:1px;border-left-color:var(--pillar-line);transition:background-color .3s var(--ease),border-color .3s var(--ease)}
+  .pillar-tab[aria-selected="true"]{border-color:color-mix(in oklab,var(--pc) 55%,transparent);border-left-color:color-mix(in oklab,var(--pc) 55%,transparent);background:color-mix(in oklab,var(--pc) 10%,transparent)}
+  .pillar-tab::before{content:'';position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:0 3px 3px 0;background:var(--pc);transform:scaleY(0);transition:transform .45s var(--ease)}
+  .pillar-tab[aria-selected="true"]::before{transform:scaleY(1)}
+  .pillar-tab:not([aria-selected="true"]):hover::before{transform:scaleY(0.4)}
+  .pillar-tab .pt-num{transition:color .3s var(--ease)}
+  .pillar-tab[aria-selected="true"] .pt-num{color:var(--pc)}
+  .pillar-tab[aria-selected="true"] .pt-name{opacity:1;transform:translateX(10px)}
+  .services.pillars-on .service-card.is-active .service-desc{animation:pillar-rise .65s var(--ease) .08s backwards}
+  .services.pillars-on .service-card.is-active .service-list li{animation:pillar-rise .65s var(--ease) backwards}
+  .services.pillars-on .service-card.is-active .service-list li:nth-child(1){animation-delay:.18s}
+  .services.pillars-on .service-card.is-active .service-list li:nth-child(2){animation-delay:.25s}
+  .services.pillars-on .service-card.is-active .service-list li:nth-child(3){animation-delay:.32s}
+  .services.pillars-on .service-card.is-active .service-list li:nth-child(4){animation-delay:.39s}
+  .services.pillars-on .service-card.is-active .service-list li:nth-child(n+5){animation-delay:.46s}
+}
+@media (prefers-reduced-motion:reduce){.nav-indicator{transition:none}.services.pillars-on .service-card.is-active .service-desc,.services.pillars-on .service-card.is-active .service-list li{animation:none}}
+</style>
 </head>
 <body>
 
 <nav class="site-nav">
-  <a href="/index.html" class="nav-logo"><img src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"></a>
+  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
   <ul class="nav-links">
+    <li class="nav-indicator" aria-hidden="true"></li>
     <li class="has-dropdown lnk-services">
       <a href="/#services" class="nav-link">Services <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-line"></span></a>
       <div class="dropdown">
@@ -1265,7 +1408,6 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
       <a href="#services" class="btn-ghost">See What We Do</a>
     </div>
   </div>
-  <div class="hero-stripe"></div>
 
 </section>
 
@@ -1277,7 +1419,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </div>
 
 <!-- FEATURED CASE STUDY -->
-<section class="work" style="padding-bottom:0;">
+<section class="work s-cream">
   <div class="work-header"><div class="section-tag">Featured Work</div><h2 class="work-title">A recent engagement.</h2></div>
   <div style="max-width:600px;">
     <div class="work-card"><div><div class="work-client">FVLN · Brand Strategy</div><div class="work-title-card">Rebranding an Audit Firm Established in 1954</div><p class="work-desc">Full rebrand for an audit and accounting firm: positioning, corporate identity, website and social presence.</p></div><span class="work-tag">GROW</span></div>
@@ -1285,7 +1427,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- STATEMENT -->
-<section class="statement">
+<section class="statement s-white">
   <div>
     <div class="section-tag">What We Believe</div>
     <h2 class="statement-headline">Structure doesn't limit people.<br><em>The absence of it does.</em></h2>
@@ -1302,8 +1444,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- SERVICES -->
-<section class="services" id="services" style="position:relative;overflow:hidden;">
-  <canvas aria-hidden="true" id="services-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+<section class="services s-ink" id="services" data-nav="dark" style="position:relative;overflow:hidden;">
   <div class="services-header" style="position:relative;z-index:2;">
     <h2 class="services-title">Three ways we<br>help your company grow.</h2>
     <p class="services-sub">Take one engagement or all three. The deeper the relationship, the more we become part of the solution.</p>
@@ -1322,14 +1463,13 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- ACCENT STRIP -->
-<section class="accent-strip" id="intensive">
+<section class="accent-strip s-cobalt" id="intensive" data-nav="dark">
   <div class="accent-strip-left"><h3>The Catalyst Intensive.</h3><p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p></div>
   <a href="/#contact" onclick="openModal('form','intensive');return false;" class="btn-dark">Learn More</a>
 </section>
 
 <!-- STATS -->
-<section class="stats-banner" style="position:relative;overflow:hidden;">
-  <canvas aria-hidden="true" id="stats-canvas" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;"></canvas>
+<section class="stats-banner s-white" style="position:relative;overflow:hidden;">
   <div class="stats-inner" style="position:relative;z-index:2;">
     <div>
       <div class="stat-block"><div class="stat-num" data-target="243">243%</div><div class="stat-label">Engagement growth · Connection Therapy Clinic</div><div class="stat-bar"><div class="stat-bar-fill" data-width="88"></div></div></div>
@@ -1344,11 +1484,10 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- EDITORIAL GLASS SECTION -->
-<section class="editorial">
+<section class="editorial" data-nav="dark">
   <div class="editorial-img-wrap">
     <img id="editorial-img" src="/team-at-work.png" width="400" height="500" alt="Catalyst team at work">
   </div>
-  <div class="editorial-glass-strips" id="glass-strips"></div>
   <div class="editorial-text">
     <h2>We accelerate<br>what's already possible.</h2>
     <p>Catalyst Innovation Solutions</p>
@@ -1356,7 +1495,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- PEOPLE -->
-<section class="people" id="about">
+<section class="people s-white" id="about">
   <div class="people-content">
     <div class="section-tag">The Partners</div>
     <h2 class="people-headline">Built by founders.<br>For founders.</h2>
@@ -1379,7 +1518,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 
 
 <!-- WORK -->
-<section class="work">
+<section class="work s-cream">
   <div class="work-header"><div class="section-tag">Selected Work</div><h2 class="work-title">What we've built.</h2></div>
   <div class="work-grid">
     <div class="work-card"><div><div class="work-client">Grow Church · Organisational Design</div><div class="work-title-card">Scaling a Church from Founder-Led to Fully Structured</div><p class="work-desc">Redesigned the org structure and leadership architecture for a growing multi-site church moving through rapid expansion.</p></div><span class="work-tag">BUILD · LEAD</span></div>
@@ -1389,7 +1528,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- THINKING -->
-<section class="work">
+<section class="work s-white">
   <div class="work-header"><div class="section-tag">Thinking</div><h2 class="work-title">Latest from the blog.</h2></div>
   <div class="articles-grid" style="margin-top:0;">
     <div class="article-card build" data-tags="build framework" onclick="window.location='/insights'">
@@ -1454,7 +1593,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- NEWSLETTER -->
-<section class="newsletter">
+<section class="newsletter s-cream">
   <div class="newsletter-inner">
     <div class="newsletter-tag">Stay Sharp</div>
     <h2>Thinking delivered<br>to your <span>inbox.</span></h2>
@@ -1467,25 +1606,30 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </section>
 
 <!-- CLOSING CTA -->
-<section class="work" style="padding-top:0;">
-  <div class="work-grid" style="grid-template-columns:1fr;">
-    <div class="work-card cta-card"><div><div class="work-client" style="color:var(--white);">Ready to build?</div><div class="work-title-card" style="color:white;-webkit-text-fill-color:white;background:none;">Start the conversation with Catalyst.</div><p class="work-desc" style="color:var(--white);">Tell us where you are. We'll tell you what we'd do first.</p></div><a href="/#contact" onclick="openModal();return false;" class="btn-white" style="align-self:flex-start;">Book an intro call</a></div>
+<section class="cta-band s-cobalt" data-nav="dark">
+  <div class="cta-band-inner">
+    <div>
+      <div class="cta-kicker">Ready to build?</div>
+      <h2 class="cta-title">Start the conversation with Catalyst.</h2>
+      <p class="cta-desc">Tell us where you are. We'll tell you what we'd do first.</p>
+    </div>
+    <a href="/#contact" onclick="openModal();return false;" class="btn-white">Book an intro call</a>
   </div>
 </section>
 
 <!-- FOOTER -->
-<footer id="contact" class="site-footer">
+<footer id="contact" class="site-footer" data-nav="dark">
   <div class="footer-top">
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
-      <p class="footer-tagline">Based in Pretoria. Working globally.</p>
+      <p class="footer-tagline">Working globally.</p>
       <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/#contact" onclick="openModal();return false;">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><span class="footer-geo">Pretoria · South Africa · Serving US · UK · AU</span><a href="#" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'});return false;">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><span class="footer-geo">South Africa · Serving US · UK · AU</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -1630,95 +1774,6 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
   resize();requestAnimationFrame(draw);
 })();
 
-/* STATS BANNER CANVAS */
-(function(){
-  const canvas=document.getElementById('stats-canvas');
-  if(!canvas) return;
-  const ctx=canvas.getContext('2d');
-  let t=0,W,H;
-  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
-  const particles=Array.from({length:55},()=>({
-    x:Math.random(),y:Math.random(),size:Math.random()*2.5+0.5,
-    speed:Math.random()*0.00018+0.00008,drift:(Math.random()-0.5)*0.00012,
-    opacity:Math.random()*0.6+0.2,
-    color:Math.random()>0.6?'rgba(0,195,255,':Math.random()>0.5?'rgba(254,167,53,':'rgba(255,255,255,',
-    phase:Math.random()*Math.PI*2,wobble:Math.random()*0.00035+0.0001,
-  }));
-  const orbs=[
-    {cx:0.15,cy:0.5,rx:0.06,ry:0.08,r:0.28,freq:{x:0.009,y:0.006},phase:{x:0,y:0},color:'rgba(0,195,255,',peak:0.18},
-    {cx:0.85,cy:0.4,rx:0.07,ry:0.09,r:0.32,freq:{x:0.007,y:0.011},phase:{x:1.5,y:2.0},color:'rgba(254,167,53,',peak:0.14},
-    {cx:0.50,cy:0.8,rx:0.09,ry:0.06,r:0.25,freq:{x:0.011,y:0.008},phase:{x:3.0,y:1.0},color:'rgba(0,119,255,',peak:0.16},
-  ];
-  function draw(){
-    ctx.clearRect(0,0,W,H);t++;
-    orbs.forEach(o=>{
-      const px=(o.cx+Math.sin(t*o.freq.x+o.phase.x)*o.rx)*W;
-      const py=(o.cy+Math.cos(t*o.freq.y+o.phase.y)*o.ry)*H;
-      const rad=o.r*Math.max(W,H);
-      const g=ctx.createRadialGradient(px,py,0,px,py,rad);
-      g.addColorStop(0,o.color+o.peak+')');g.addColorStop(1,o.color+'0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fill();
-    });
-    particles.forEach(p=>{
-      p.y-=p.speed;p.x+=Math.sin(t*p.wobble+p.phase)*p.drift;
-      if(p.y<-0.02){p.y=1.02;p.x=Math.random();}
-      const alpha=p.opacity*(0.6+0.4*Math.sin(t*0.012+p.phase));
-      const px=p.x*W,py=p.y*H;
-      const glow=ctx.createRadialGradient(px,py,0,px,py,p.size*4);
-      glow.addColorStop(0,p.color+(alpha*0.8)+')');glow.addColorStop(1,p.color+'0)');
-      ctx.fillStyle=glow;ctx.beginPath();ctx.arc(px,py,p.size*4,0,Math.PI*2);ctx.fill();
-      ctx.fillStyle=p.color+alpha+')';ctx.beginPath();ctx.arc(px,py,p.size,0,Math.PI*2);ctx.fill();
-    });
-    if(!PRM) requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',()=>{resize();if(PRM) draw();});resize();draw();
-})();
-
-/* SERVICES CANVAS */
-(function(){
-  const canvas=document.getElementById('services-canvas');
-  if(!canvas) return;
-  const ctx=canvas.getContext('2d');
-  let t=0,W,H;
-  function resize(){W=canvas.width=canvas.offsetWidth;H=canvas.height=canvas.offsetHeight;}
-  const streaks=[
-    {x:0.15,y:0.0,angle:0.35,speed:0.0003,length:0.55,width:120,color:'rgba(0,119,255,',peak:0.06,phase:0},
-    {x:0.48,y:0.0,angle:0.40,speed:0.0004,length:0.55,width:100,color:'rgba(254,114,53,',peak:0.05,phase:2.1},
-    {x:0.82,y:0.0,angle:0.30,speed:0.0002,length:0.55,width:110,color:'rgba(254,167,53,',peak:0.05,phase:4.2},
-  ];
-  const orbs=[
-    {cx:0.5,cy:0.5,rx:0.3,ry:0.2,r:0.7,freq:{x:0.004,y:0.003},phase:{x:0,y:0},color:'rgba(0,50,150,',peak:0.12},
-    {cx:0.8,cy:0.2,rx:0.15,ry:0.2,r:0.4,freq:{x:0.005,y:0.007},phase:{x:1.5,y:2.5},color:'rgba(0,100,200,',peak:0.08},
-  ];
-  function draw(){
-    ctx.clearRect(0,0,W,H);t++;
-    orbs.forEach(o=>{
-      const px=(o.cx+Math.sin(t*o.freq.x+o.phase.x)*o.rx)*W;
-      const py=(o.cy+Math.cos(t*o.freq.y+o.phase.y)*o.ry)*H;
-      const rad=o.r*Math.max(W,H);
-      const g=ctx.createRadialGradient(px,py,0,px,py,rad);
-      g.addColorStop(0,o.color+o.peak+')');g.addColorStop(1,o.color+'0)');
-      ctx.fillStyle=g;ctx.beginPath();ctx.arc(px,py,rad,0,Math.PI*2);ctx.fill();
-    });
-    streaks.forEach(s=>{
-      const progress=((t*s.speed+s.phase)%(Math.PI*2));
-      const yPos=(progress/(Math.PI*2))*1.6-0.1;
-      const xPos=s.x+Math.sin(progress*0.5)*0.04;
-      const x1=xPos*W,y1=yPos*H;
-      const len=s.length*H;
-      const x2=x1+Math.sin(s.angle)*len,y2=y1+Math.cos(s.angle)*len;
-      const opacity=0.5+0.5*Math.sin(progress*0.8);
-      const g=ctx.createLinearGradient(x1,y1,x2,y2);
-      g.addColorStop(0,s.color+'0)');g.addColorStop(0.3,s.color+(s.peak*opacity)+')');
-      g.addColorStop(0.7,s.color+(s.peak*opacity*0.6)+')');g.addColorStop(1,s.color+'0)');
-      ctx.save();ctx.strokeStyle=g;ctx.lineWidth=s.width;ctx.lineCap='round';
-      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();ctx.restore();
-    });
-    if(!PRM) requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize',()=>{resize();if(PRM) draw();});resize();draw();
-})();
-
 /* STAT BARS + COUNTER
    The HTML already holds the final values (243%, bar widths come from data-width),
    so no-JS, crawlers, reduced-motion and a failed script all show the real number.
@@ -1801,44 +1856,6 @@ if (hamburgerBtn) {
 /* portrait frag removed */
 
 /* editorial canvas removed */
-
-/* ── EDITORIAL GLASS SECTION SETUP ── */
-(function() {
-  // set image
-
-  // build glass strips
-  const container = document.getElementById('glass-strips');
-  if (!container) return;
-  const COUNT = 32;
-  for (let i = 0; i < COUNT; i++) {
-    const strip = document.createElement('div');
-    strip.className = 'glass-strip';
-    container.appendChild(strip);
-  }
-
-  // subtle mouse parallax on strips
-  document.querySelector('.editorial').addEventListener('mousemove', function(e) {
-    if (PRM) return;
-    const rect = this.getBoundingClientRect();
-    const mx = (e.clientX - rect.left) / rect.width - 0.5;
-    const strips = this.querySelectorAll('.glass-strip');
-    strips.forEach((s, i) => {
-      const offset = mx * (i % 3 === 0 ? 4 : i % 3 === 1 ? 2 : 1);
-      s.style.transform = `translateX(${offset}px)`;
-    });
-  });
-
-  document.querySelector('.editorial').addEventListener('mouseleave', function() {
-    this.querySelectorAll('.glass-strip').forEach(s => {
-      s.style.transform = 'translateX(0)';
-    });
-  });
-})();
-
-
-
-
-
 
 /* ═══════════════════════════════════════
    HERO PARALLAX
@@ -2159,11 +2176,13 @@ if (hamburgerBtn) {
 /* header: glass on scroll, hide on scroll-down, progress hairline */
 (function(){
   var nav=document.querySelector('.site-nav');if(!nav)return;
-  var burger=document.getElementById('hamburger'),lastY=window.scrollY,ticking=false;
+  var burger=document.getElementById('hamburger'),lastY=window.scrollY,ticking=false,darkEls=[].slice.call(document.querySelectorAll('[data-nav="dark"]'));
   var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   function update(){
     var y=window.scrollY,max=document.documentElement.scrollHeight-window.innerHeight;
     nav.classList.toggle('is-scrolled',y>24);
+    var dark=false;darkEls.forEach(function(el){var r=el.getBoundingClientRect();if(r.top<=48&&r.bottom>=48)dark=true;});
+    nav.setAttribute('data-theme',dark?'dark':'light');
     nav.style.setProperty('--p',max>0?Math.min(1,Math.max(0,y/max)).toFixed(4):0);
     var down=y>lastY+4,up=y<lastY-4;
     var locked=still||nav.querySelector('.has-dropdown.open')||(burger&&burger.classList.contains('open'))||nav.querySelector(':focus-visible');
@@ -2173,6 +2192,22 @@ if (hamburgerBtn) {
   }
   window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(update);}},{passive:true});
   update();
+})();
+/* header: hover indicator glides between links */
+(function(){
+  var ul=document.querySelector('.nav-links'),ind=ul&&ul.querySelector('.nav-indicator');if(!ind)return;
+  function to(li){
+    if(!ind.classList.contains('on')){ind.style.transition='none';}
+    ind.style.setProperty('--x',li.offsetLeft+'px');ind.style.setProperty('--w',li.offsetWidth+'px');
+    void ind.offsetWidth;ind.style.transition='';ind.classList.add('on');
+  }
+  [].forEach.call(ul.children,function(li){
+    if(li===ind||li.classList.contains('sep'))return;
+    li.addEventListener('mouseenter',function(){to(li);});
+    li.addEventListener('focusin',function(){to(li);});
+  });
+  ul.addEventListener('mouseleave',function(){ind.classList.remove('on');});
+  ul.addEventListener('focusout',function(e){if(!ul.contains(e.relatedTarget))ind.classList.remove('on');});
 })();
 /* footer: wordmark letters rise in once */
 (function(){
