@@ -68,9 +68,10 @@
     <header class="bk-head">
       <p class="bk-eyebrow">Intro call</p>
       <h1 class="bk-h1">Book an intro call.</h1>
-      <p class="bk-sub">Tell us where you are. We'll tell you what we'd do first.</p>
+      <p class="bk-sub">Tell us where you are. We&#8217;ll tell you what we&#8217;d do first.</p>
     </header>
 
+<!--gate:!calendly_url-->
     <div class="bk-grid">
       <div class="bk-main">
         <section class="bk-card" aria-labelledby="bk-s1">
@@ -79,7 +80,7 @@
             <button type="button" class="bk-chip" data-d="30" aria-pressed="true">30 min</button>
             <button type="button" class="bk-chip" data-d="60" aria-pressed="false">1 hr</button>
           </div>
-          <p class="bk-note">A first conversation about your structure, your people and your growth, and whether we're the right fit.</p>
+          <p class="bk-note">A first conversation about your structure, your people and your growth, and whether we&#8217;re the right fit.</p>
         </section>
 
         <section class="bk-card" aria-labelledby="bk-s2">
@@ -103,7 +104,7 @@
       <aside class="bk-side" aria-label="Your booking">
         <div class="bk-card">
           <div class="bk-host">
-            <div class="bk-faces" aria-hidden="true"><img src="/carmen-naidoo-home-bw.jpg" alt="" style="aspect-ratio:800/1000"><img src="/maryke-fischer-portrait-bw.jpg" alt="" style="aspect-ratio:800/1000"></div>
+            <div class="bk-faces" aria-hidden="true"><i class="mono mono-52">CN</i><i class="mono mono-52">MF</i></div>
             <div><p class="bk-host-n">Catalyst Innovation Solutions</p><p class="bk-host-s">Intro call with Carmen and Maryke</p></div>
           </div>
           <div id="bk-summary">
@@ -117,11 +118,12 @@
               <div class="bk-field"><label for="bk-name">Name</label><input id="bk-name" name="name" type="text" autocomplete="name" required placeholder="Your full name"></div>
               <div class="bk-field"><label for="bk-email">Email</label><input id="bk-email" name="email" type="email" autocomplete="email" required placeholder="you@company.com"></div>
               <div class="bk-field"><label for="bk-company">Company <span class="bk-sr">(optional)</span></label><input id="bk-company" name="company" type="text" autocomplete="organization" placeholder="Optional"></div>
-              <div class="bk-field"><label for="bk-service">What's it about?</label>
-                <select id="bk-service" name="service"><option value="">Choose one (optional)</option><option value="build">BUILD: Organisational Design &amp; Operations</option><option value="lead">LEAD: Leadership &amp; Culture</option><option value="grow">GROW: Marketing &amp; Growth Strategy</option><option value="intensive">The Catalyst Intensive</option><option value="unsure">Not sure yet</option></select></div>
+              <div class="bk-field"><label for="bk-service">What&#8217;s it about?</label>
+                <select id="bk-service" name="service"><option value="">Choose one (optional)</option><option value="build">Build: Organisational Design &amp; Operations</option><option value="lead">Lead: Leadership &amp; Culture</option><option value="grow">Grow: Marketing &amp; Growth Strategy</option><option value="intensive">The Catalyst Intensive</option><option value="unsure">Not sure yet</option></select></div>
               <div class="bk-field"><label for="bk-message">Anything we should know?</label><textarea id="bk-message" name="message" placeholder="Optional"></textarea></div>
               <button type="submit" class="btn-primary bk-submit" id="bk-submit" disabled>Request this time</button>
               <p class="bk-help" id="bk-help">Choose a time to continue.</p>
+              <p class="bk-help">We use these details only to confirm your call. See our <a class="bk-link" href="/privacy">privacy policy</a>.</p>
             </form>
             <p class="bk-alt">Prefer to book instantly? <a class="bk-link" href="https://calendly.com/catalystinnovate/30min" target="_blank" rel="noopener">Open our calendar</a>.</p>
           </div>
@@ -129,11 +131,29 @@
             <p class="bk-label">Request sent</p>
             <p class="bk-when" id="bk-done-when"></p>
             <p id="bk-done-detail"></p>
-            <p>Thank you. We'll confirm by email.</p>
+            <p>Thank you. We&#8217;ll confirm by email.</p>
           </div>
         </div>
       </aside>
     </div>
+<!--/gate:!calendly_url-->
+<!--gate:calendly_url-->
+    <section class="bk-cal" aria-label="Choose a time">
+      <div class="calendly-inline-widget" id="bk-cal-embed" data-url="{{calendly_url}}" style="min-width:320px;height:760px"></div>
+    </section>
+    <script>
+    (function(){
+      var el=document.getElementById('bk-cal-embed'); if(!el) return;
+      var u=el.getAttribute('data-url'), q=new URLSearchParams(location.search);
+      var names={build:'Build',lead:'Lead',grow:'Grow',intensive:'The Catalyst Intensive'};
+      var p=new URLSearchParams({hide_gdpr_banner:'1',primary_color:'006ce7',text_color:'0f172a'});
+      var svc=q.get('service'); if(svc&&names[svc]) p.set('a1',names[svc]);   /* pre-selects the first custom question on the Calendly event */
+      el.setAttribute('data-url',u+(u.indexOf('?')>-1?'&':'?')+p.toString());
+      var sc=document.createElement('script'); sc.src='https://assets.calendly.com/assets/external/widget.js'; sc.async=true; document.body.appendChild(sc);
+    })();
+    </script>
+<!--/gate:calendly_url-->
+
     <p class="bk-sr" id="bk-live" role="status" aria-live="polite"></p>
     <noscript><p class="bk-note">This page needs JavaScript. You can book on <a class="bk-link" href="https://calendly.com/catalystinnovate/30min">our calendar</a> or email <a class="bk-link" href="mailto:info@thecatalystinnovation.com">info@thecatalystinnovation.com</a>.</p></noscript>
   </div>
@@ -150,7 +170,7 @@
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <div id="nav-overlay"></div>

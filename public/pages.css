@@ -894,3 +894,67 @@ textarea.ct-input{height:auto;min-height:200px;padding:22px 26px;border-radius:3
 
 /* touch targets */
 @media (max-width:768px){.ct-mail{min-height:44px}}
+
+/* Work cards for case studies without a photo yet: a quiet ink panel carrying the client name */
+.wk-img--text{display:flex;align-items:center;justify-content:center;padding:24px;background:var(--ink,#0F172A)}
+.wk-img--text span{font-family:'Bebas Neue',sans-serif;font-size:clamp(34px,4.2vw,52px);line-height:1;letter-spacing:.02em;color:#fff;text-align:center;text-wrap:balance}
+.ct-more{display:flex;flex-wrap:wrap;gap:6px 20px;margin:18px 0 0;padding:0;list-style:none}
+.ct-more a{font-size:16px;color:inherit;text-decoration:underline;text-underline-offset:3px;min-height:44px;display:inline-flex;align-items:center}
+
+/* Legal pages */
+.lg-hero{padding:clamp(120px,14vw,176px) 0 clamp(24px,4vw,48px);background:var(--cream,#FCF5EF)}
+.lg-hero h1{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(56px,9vw,120px);line-height:.92;margin:12px 0 18px;color:var(--ink,#0F172A);text-wrap:balance}
+.lg-body{padding:clamp(24px,4vw,48px) 0 clamp(72px,9vw,128px);background:var(--cream,#FCF5EF)}
+.lg-wrap{max-width:none}
+.lg-wrap>*{max-width:760px}
+.lg-wrap h2{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:clamp(28px,3.4vw,38px);line-height:1;margin:clamp(32px,4vw,48px) 0 12px;color:var(--ink,#0F172A)}
+.lg-wrap p,.lg-wrap li{font-size:17px;line-height:1.7;color:#334155}
+.lg-wrap ul{padding-left:1.1em;margin:12px 0}
+.lg-wrap li{margin:8px 0}
+.lg-wrap a{color:var(--cobalt,#006CE7);text-decoration:underline;text-underline-offset:3px}
+
+/* About: the three practices in detail (moved from the pillar pages) */
+.ab-practice{padding:clamp(64px,8vw,112px) 0;background:var(--cream,#FCF5EF)}
+.ab-pr-list{display:grid;gap:14px;margin-top:clamp(28px,4vw,48px)}
+.ab-pr{--c:var(--cobalt,#006CE7);background:#fff;border:1.5px solid rgba(15,23,42,.1);border-radius:20px;overflow:hidden}
+.ab-pr[data-p=lead]{--c:var(--coral,#FE7234)}.ab-pr[data-p=grow]{--c:var(--amber,#FEA835)}
+.ab-pr summary{display:flex;align-items:center;gap:14px;padding:22px clamp(20px,3vw,32px);cursor:pointer;list-style:none;min-height:44px}
+.ab-pr summary::-webkit-details-marker{display:none}
+.ab-pr-dot{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.ab-pr-name{font-family:'Bebas Neue',sans-serif;font-size:clamp(30px,3.4vw,40px);line-height:1;color:var(--ink,#0F172A)}
+.ab-pr-sub{font-size:16px;color:#475569;margin-left:4px}
+.ab-pr-chev{width:14px;height:10px;margin-left:auto;color:var(--ink,#0F172A);transition:transform .25s var(--ease,ease)}
+.ab-pr[open] .ab-pr-chev{transform:rotate(180deg)}
+.ab-pr summary:focus-visible{outline:3px solid var(--cobalt,#006CE7);outline-offset:-3px;border-radius:20px}
+.ab-pr-body{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,44px);padding:6px clamp(20px,3vw,32px) clamp(24px,3vw,36px);border-top:1.5px solid rgba(15,23,42,.08)}
+.ab-pr-col h3{font-family:'Bebas Neue',sans-serif;font-weight:400;font-size:26px;line-height:1;margin:24px 0 14px;color:var(--ink,#0F172A)}
+.ab-pr-col ul,.ab-pr-col ol{list-style:none;margin:0;padding:0;display:grid;gap:16px}
+.ab-pr-col li b{display:block;font-size:17px;line-height:1.35;color:var(--ink,#0F172A);font-weight:600}
+.ab-pr-col li p,.ab-pr-col p{font-size:16px;line-height:1.65;color:#334155;margin:6px 0 0}
+.ab-pr-steps{counter-reset:s}
+.ab-pr-steps li{counter-increment:s;padding-left:38px;position:relative}
+.ab-pr-steps li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:1px;font-family:'Bebas Neue',sans-serif;font-size:22px;color:var(--c);font-variant-numeric:tabular-nums}
+.ab-pr-lede{font-weight:600;color:var(--ink,#0F172A)!important}
+.ab-pr-checks{margin-top:16px!important;gap:10px!important}
+.ab-pr-checks li{font-size:16px;line-height:1.5;color:#334155;padding-left:20px;position:relative}
+.ab-pr-checks li::before{content:"";position:absolute;left:0;top:.6em;width:8px;height:8px;border-radius:50%;background:var(--c)}
+@media (max-width:900px){.ab-pr-body{grid-template-columns:1fr}.ab-pr-sub{display:none}}
+@media (prefers-reduced-motion:reduce){.ab-pr-chev{transition:none}}
+/* pillar pages: the short pointer block */
+.pillar-more{padding:clamp(36px,5vw,64px) clamp(24px,6vw,80px);background:#FCF5EF}
+.pillar-more p{max-width:760px;margin:0 auto;font-size:18px;line-height:1.7;color:#334155;text-align:center}
+.pillar-more a{color:var(--cobalt,#006CE7);text-decoration:underline;text-underline-offset:3px}
+
+/* Initials in place of small author portraits */
+.mono{display:inline-grid;place-items:center;flex:none;border-radius:50%;background:var(--ink,#0F172A);color:#fff;font-family:'Bebas Neue',sans-serif;font-style:normal;font-weight:400;letter-spacing:.04em;line-height:1}
+.mono-104,.mono-144{width:72px;height:72px;font-size:28px}
+.mono-64{width:32px;height:32px;font-size:15px}
+.mono-52{width:52px;height:52px;font-size:20px;border:3px solid #fff}
+.mono-52+.mono-52{margin-left:-14px}
+.ar-by .mono{width:52px;height:52px;font-size:20px}
+.ix-author .mono{margin-right:8px;vertical-align:middle}
+.img-note{margin:10px 0 0;font-size:13px;line-height:1.4;color:#475569}
+[data-label]{position:relative}
+[data-label]::after{content:attr(data-label);position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:100px;background:rgba(15,23,42,.78);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}
+
+.img-note--on-dark{color:#fff;margin-top:14px}

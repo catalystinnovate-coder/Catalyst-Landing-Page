@@ -1,5 +1,5 @@
 {
-  "buildCommand": "vite build",
+  "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
     { "source": "/grow", "destination": "/grow.html" },
@@ -21,7 +21,10 @@
     { "source": "/work/grow-church", "destination": "/work-grow-church.html" },
     { "source": "/work/fvln", "destination": "/work-fvln.html" },
     { "source": "/work/indigo-oak", "destination": "/work-indigo-oak.html" },
-    { "source": "/work/new-life-church", "destination": "/work-new-life-church.html" }
+    { "source": "/work/new-life-church", "destination": "/work-new-life-church.html" },
+    { "source": "/work/sofpulse", "destination": "/work-sofpulse.html" },
+    { "source": "/work/light-bearers", "destination": "/work-light-bearers.html" },
+    { "source": "/privacy", "destination": "/privacy.html" }
   ],
   "headers": [
     {

@@ -179,13 +179,13 @@ function subscribeNewsletter() {
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Brand Strategy, Org Design and Leadership Consultants | Catalyst</title>
 <meta name="description" content="Catalyst Innovation Solutions partners with bold founders and growing companies to build the internal systems that make sustainable growth possible. Organisational design, leadership development, and growth strategy for founder-led businesses.">
-<meta property="og:title" content="Brand Strategy, Organisational Design and Leadership Consultants | Catalyst Innovation Solutions">
+<meta property="og:title" content="Brand Strategy, Org Design and Leadership Consultants | Catalyst">
 <meta property="og:description" content="Catalyst Innovation Solutions partners with bold founders and growing companies to build the internal systems that make sustainable growth possible. Organisational design, leadership development, and growth strategy for founder-led businesses.">
 <meta property="og:image" content="/logo-black.svg">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://thecatalystinnovation.com/">
 <meta name="twitter:card" content="summary">
-<meta name="twitter:title" content="Brand Strategy, Organisational Design and Leadership Consultants | Catalyst Innovation Solutions">
+<meta name="twitter:title" content="Brand Strategy, Org Design and Leadership Consultants | Catalyst">
 <meta name="twitter:description" content="Catalyst Innovation Solutions partners with bold founders and growing companies to build the internal systems that make sustainable growth possible. Organisational design, leadership development, and growth strategy for founder-led businesses.">
 <meta name="twitter:image" content="/logo-black.svg">
 
@@ -542,6 +542,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
 .footer-links a:hover{color:var(--cobalt-on-dark)}
 .footer-bottom{display:flex;justify-content:space-between;align-items:center;}
 .footer-copy{font-size:12px;color:var(--on-dark-3);}
+.footer-legal{font-size:12px;color:var(--on-dark-3);text-decoration:underline;text-underline-offset:3px;margin-left:18px;display:inline-flex;align-items:center;min-height:44px}.footer-legal:hover{color:#fff}.footer-bottom{flex-wrap:wrap}
 .footer-geo{font-family:var(--font-condensed);font-size:12px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--on-dark-3);}
 
 /* ═══════════════════════════════
@@ -972,6 +973,7 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
   .newsletter { padding: 80px 24px; }
   .email-form { flex-direction: column; }
 }
+[data-label]{position:relative}[data-label]::after{content:attr(data-label);position:absolute;left:12px;bottom:12px;padding:4px 10px;border-radius:100px;background:rgba(15,23,42,.78);color:#fff;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}.img-note{margin:10px 0 0;font-size:13px;line-height:1.4;color:#475569}
 </style>
 <style id="pillar-switcher">
 /* Build / Lead / Grow switcher. Desktop only (769px and up); phones keep the swipe cards,
@@ -1511,7 +1513,7 @@ main:focus{outline:none}
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/book" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -1526,7 +1528,7 @@ main:focus{outline:none}
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/book" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
@@ -1535,9 +1537,9 @@ main:focus{outline:none}
   <div class="hero-inner">
     <div class="hero-eyebrow">Management Consultancy</div>
     <h1 class="hero-h1"><span class="hw"><span class="hw-in" style="--i:0">Grow<span class="stop">.</span></span></span> <span class="hw"><span class="hw-in" style="--i:1">Build<span class="stop">.</span></span></span> <span class="hw"><span class="hw-in" style="--i:2">Lead<span class="stop">.</span></span></span></h1>
-    <p class="hero-sub">Most companies don't have a growth problem.<br><strong>They have a structure problem.</strong></p>
+    <p class="hero-sub">Most companies don&#8217;t have a growth problem.<br><strong>They have a structure problem.</strong></p>
     <div class="hero-actions">
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
+      <a href="/book" class="btn-primary">Book an intro call</a>
       <a href="#services" class="btn-ghost pp-btn-line">See what we do</a>
     </div>
   </div>
@@ -1549,7 +1551,7 @@ main:focus{outline:none}
     <div class="pp-head">
       <p class="pp-tag">What we do</p>
       <h2 class="pp-h2">Three ways we<br>help your company grow.</h2>
-      <p class="pp-lead">Structure doesn't limit people. The absence of it does. We start with the structure, build the people layer on top of it, then grow from there. Take one engagement or all three.</p>
+      <p class="pp-lead">Structure doesn&#8217;t limit people. The absence of it does. We start with the structure, build the people layer on top of it, then grow from there. Take one engagement or all three.</p>
     </div>
     <div class="pp-pillars">
       <article class="pp-pillar" data-p="build">
@@ -1574,7 +1576,7 @@ main:focus{outline:none}
         <div class="pp-mark"><span class="pp-mark-n">03</span><span class="pp-mark-w">Grow</span></div>
         <div class="pp-pillar-body">
           <h3 class="pp-pillar-label">Marketing &amp; Growth Strategy</h3>
-          <p>The external engine. Once the foundation is solid, we build visibility, leads, and market presence, for companies ready to amplify what's working inside.</p>
+          <p>The external engine. Once the foundation is solid, we build visibility, leads, and market presence, for companies ready to amplify what&#8217;s working inside.</p>
           <ul class="pp-list"><li>Go-to-market strategy</li><li>Brand positioning and messaging</li><li>Content and distribution systems</li><li>Growth architecture</li></ul>
           <a class="pp-link" href="/grow">Explore Grow<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
@@ -1585,7 +1587,7 @@ main:focus{outline:none}
         <h3>The Catalyst Intensive.</h3>
         <p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p>
       </div>
-      <a href="/#contact" onclick="openModal('form','intensive');return false;" class="pp-btn pp-btn-solid">Learn more</a>
+      <a href="/book?service=intensive" class="pp-btn pp-btn-solid">Learn more</a>
     </div>
   </div>
 </section>
@@ -1593,7 +1595,7 @@ main:focus{outline:none}
 <!-- WHO WE WORK WITH -->
 <section class="pp-who" aria-label="Who we work with">
   <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
-  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><!--gate:sofpulse--><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><!--/gate:sofpulse--><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><!--gate:sofpulse--><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><!--/gate:sofpulse--><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
   <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul></div></div>
 </section>
 
@@ -1614,7 +1616,7 @@ main:focus{outline:none}
         <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
       <a class="pp-case" href="/work/fvln">
-        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
+        <span class="pp-case-img" data-label="Mockup"><img src="/case-fvln.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
         <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
         <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
         <span class="pp-case-title">Established 1954. Rebuilt.</span>
@@ -1648,19 +1650,20 @@ main:focus{outline:none}
     <div class="pp-intro-copy">
       <p class="pp-tag">The partners</p>
       <h2 class="pp-h2">Built by founders.<br>For founders.</h2>
-      <p class="pp-lead">Carmen Naidoo and Maryke Fischer bring combined experience across executive leadership, organisational design, brand strategy, and operational systems. We've sat in the founder's seat. We know what it costs to build without structure.</p>
+      <p class="pp-lead">Carmen Naidoo and Maryke Fischer bring combined experience across executive leadership, organisational design, brand strategy, and operational systems. We&#8217;ve sat in the founder&#8217;s seat. We know what it costs to build without structure.</p>
       <a class="pp-btn pp-btn-line" href="/about">Meet the team<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
     </div>
     <div class="pp-people">
       <figure class="pp-person">
         <div class="pp-portrait"><img class="portrait-bw" src="/carmen-naidoo-home-bw.jpg" alt="Carmen Naidoo" loading="lazy" width="799" height="1000"><img class="portrait-colour" src="/carmen-naidoo-home.jpg" alt="" loading="lazy" width="799" height="1000"></div>
-        <figcaption><strong>Carmen Naidoo</strong><span>Co-Founder, Growth &amp; Brand Strategy</span></figcaption>
+        <figcaption><strong>Carmen Naidoo</strong><span>Co-Founder</span></figcaption>
       </figure>
       <figure class="pp-person">
         <div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer" loading="lazy" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-portrait.jpg" alt="" loading="lazy" width="800" height="1000"></div>
-        <figcaption><strong>Maryke Fischer</strong><span>Co-Founder, Organisational Design</span></figcaption>
+        <figcaption><strong>Maryke Fischer</strong><span>Co-Founder</span></figcaption>
       </figure>
     </div>
+    <p class="img-note">Illustrative images.</p>
   </div>
 </section>
 
@@ -1670,9 +1673,9 @@ main:focus{outline:none}
     <div>
       <div class="cta-kicker">Ready to build?</div>
       <h2 class="cta-title">Start the conversation with Catalyst.</h2>
-      <p class="cta-desc">Tell us where you are. We'll tell you what we'd do first.</p>
+      <p class="cta-desc">Tell us where you are. We&#8217;ll tell you what we&#8217;d do first.</p>
     </div>
-    <a href="/#contact" onclick="openModal();return false;" class="btn-white">Book an intro call</a>
+    <a href="/book" class="btn-white">Book an intro call</a>
   </div>
 </section>
 
@@ -1683,13 +1686,13 @@ main:focus{outline:none}
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="/book" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -1815,7 +1818,7 @@ if (hamburgerBtn) {
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#006CE7;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:var(--font-body);font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#006CE7;margin-bottom:6px;">Let&#8217;s Talk</div>
         <div style="font-family:var(--font-body);font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
       <button type="button" aria-label="Close" onclick="closeModal()" style="
@@ -1891,11 +1894,11 @@ if (hamburgerBtn) {
             outline:none;background:#fff;cursor:pointer;
           ">
             <option value="">Select a service area</option>
-            <option value="build">BUILD: Organisational Design & Operations</option>
-            <option value="lead">LEAD: Leadership & Culture</option>
-            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="build">Build: Organisational Design & Operations</option>
+            <option value="lead">Lead: Leadership & Culture</option>
+            <option value="grow">Grow: Marketing & Growth Strategy</option>
             <option value="intensive">The Catalyst Intensive (all three)</option>
-            <option value="unsure">Not sure yet. Let's talk.</option>
+            <option value="unsure">Not sure yet. Let&#8217;s talk.</option>
           </select>
         </div>
         <div style="margin-bottom:24px;">
@@ -1924,7 +1927,7 @@ if (hamburgerBtn) {
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
           <div style="font-family:var(--font-display);font-size:32px;color:#006CE7;margin-bottom:8px;">Message Sent.</div>
-          <div style="font-family:var(--font-body);font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+          <div style="font-family:var(--font-body);font-size:15px;color:#6b7280;">We&#8217;ll be in touch within 24 hours.</div>
         </div>
       </form>
     </div>

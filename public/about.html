@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link active">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/book" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/book" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <h1>Built by founders. <em>For founders.</em></h1>
       <p class="pp-lead">Catalyst Innovation Solutions is a management consultancy working with founder-led businesses at the point of scale, where growth stops being about hustle and starts being about structure.</p>
       <div class="pg-hero-actions">
-        <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
+        <a href="/book" class="btn-primary">Book an intro call</a>
         <a href="#team" class="pp-btn pp-btn-line">Meet the team<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -700,6 +700,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <figure class="ab-face"><div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-about-hero-bw.jpg" alt="Maryke Fischer" loading="eager" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-about-hero.jpg" alt="" loading="eager" width="800" height="1000"></div></figure>
     </div>
   </div>
+  <div class="pp-wrap"><p class="img-note">Illustrative images.</p></div>
 </section>
 
 <!-- TRACK RECORD -->
@@ -708,7 +709,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="pp-head">
       <p class="pp-tag">Track record</p>
       <h2 class="pp-h2">Numbers<br>from the work.</h2>
-      <p class="pp-lead">We work with founder-led companies in South Africa and the United States. A few results, each from a real engagement.</p>
+      <p class="pp-lead">We work with founder-led companies across <!--gate:sofpulse-->8<!--/gate:sofpulse--><!--gate:!sofpulse-->7<!--/gate:!sofpulse--> industries. A few results, each from a real engagement.</p>
     </div>
     <dl class="ab-stats">
       <div class="ab-stat"><dt>Grow Church</dt><dd><b>40+</b><span>Sermon series and campaigns directed</span></dd></div>
@@ -722,7 +723,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- ORIGIN -->
 <section class="ab-origin" data-nav="dark">
   <div class="pp-wrap ab-origin-grid">
-    <div>
+<!--gate:origin-story-->    <div>
       <p class="pp-tag">Origin story</p>
       <h2 class="ab-quote">&#8220;We sat in the seat before we built the practice.&#8221;</h2>
     </div>
@@ -731,7 +732,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <p>They founded Catalyst because they kept seeing the same pattern: brilliant founders with real momentum, stuck in the gap between where they were and where they needed to be. The gap came from missing structure, systems, and leadership clarity.</p>
       <p>Catalyst exists to close that gap with specific, integrated work that meets a business where it is.</p>
     </div>
-  
+<!--/gate:origin-story-->
     <div class="ab-room">
       <div class="ab-room-grid">
         <figure class="ab-shot"><img src="/team-carmen-whiteboard.jpg" alt="Carmen Naidoo at a whiteboard, mapping a structure with a colleague" loading="lazy" decoding="async" width="1200" height="1200"></figure>
@@ -739,6 +740,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <figure class="ab-shot"><img src="/team-carmen-meeting.jpg" alt="Carmen Naidoo listening during a meeting" loading="lazy" decoding="async" width="1200" height="1200"></figure>
         <figure class="ab-shot"><img src="/team-maryke-table.jpg" alt="Maryke Fischer working at a table with a coffee" loading="lazy" decoding="async" width="896" height="1120"></figure>
       </div>
+      <p class="img-note img-note--on-dark">Illustrative images.</p>
     </div>
 </div>
 </section>
@@ -759,30 +761,101 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </section>
 
+<!-- THE THREE PRACTICES IN DETAIL -->
+<section class="ab-practice" id="how-each-works">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">The three practices</p>
+      <h2 class="pp-h2">How each practice<br>works.</h2>
+      <p class="pp-lead">The signs it is time, the steps we follow, and why we do it the way we do.</p>
+    </div>
+    <div class="ab-pr-list">
+    <details class="ab-pr" data-p="build" id="how-build">
+      <summary><span class="ab-pr-dot" aria-hidden="true"></span><span class="ab-pr-name">Build</span><span class="ab-pr-sub">Organisational design and operations</span><svg class="ab-pr-chev" aria-hidden="true" viewBox="0 0 12 8" fill="none"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="ab-pr-body">
+        <div class="ab-pr-col">
+          <h3>Signs it is time</h3>
+          <ul class="ab-pr-signs"><li><b>Everything still goes through you</b><p>Every significant decision, every client issue, every operational call lands on your desk. The business cannot move without you. That is not leadership. That is a structure problem.</p></li><li><b>You&#8217;re scaling headcount but not output</b><p>More people. More payroll. The same, or worse, results. When adding capacity does not add performance, the system is broken. Hiring more people into a broken system makes it worse.</p></li><li><b>You don&#8217;t have real financial visibility</b><p>You know the revenue. You are less clear on the margins, the cash position in 90 days, or which parts of the business are actually profitable. That is a risk the business should not be carrying.</p></li><li><b>Your processes exist only in people&#8217;s heads</b><p>When a key person leaves, so does the knowledge. Nothing is written down. Nothing is repeatable. Every time something goes wrong, you are solving it from scratch.</p></li></ul>
+        </div>
+        <div class="ab-pr-col">
+          <h3>How Build works</h3>
+          <ol class="ab-pr-steps"><li><b>Organisational Diagnostic</b><p>Map the current state: decision-making patterns, accountability gaps, structural cracks, and founder dependencies. Know exactly what is holding the business back before designing what comes next.</p></li><li><b>Org Structure and Role Design</b><p>Design a structure that fits where the business is going, not just where it is. Clear roles, defined ownership, and team architecture that enables performance rather than managing around confusion.</p></li><li><b>Systems and Process Architecture</b><p>SOPs, workflows, approval processes, and decision frameworks. Build the operating infrastructure that lets the team move without the founder being the answer to every question.</p></li><li><b>Financial Controls and Management Reporting</b><p>Budget frameworks, cash flow models, and forward-looking management instruments. Financial visibility that supports decision-making, not just reporting after the fact.</p></li><li><b>Hiring Frameworks and Onboarding</b><p>Job architecture, competency frameworks, and interview structures. A repeatable system for bringing the right people in and integrating them without the founder carrying that load alone.</p></li><li><b>Scale Readiness and Transition Planning</b><p>Prepare for the next phase of growth before it arrives. Identify what the business will need at the next level of scale and build toward it while the current structure is still functioning.</p></li></ol>
+        </div>
+        <div class="ab-pr-col ab-pr-why">
+          <h3>Why Catalyst for Build</h3>
+          <p class="ab-pr-lede">Operations consulting built by operators.</p>
+          <p>Most operations consultants design systems from a distance. They map the current state, hand over a document, and call it done. Catalyst builds from the inside. The co-founders have personally built operational infrastructure from the ground up, in their own organisations and in the organisations they were hired to fix.</p><p>The background includes nonprofit COO leadership, corporate banking risk and compliance, and large-scale organisational transitions. That experience changes what gets built. Systems designed by people who have operated them hold differently from systems designed by people who have only advised on them.</p><p>Build is not a consulting engagement with a handover at the end. The team works with you, implements alongside you, and stays until the structure holds. The measure of success is not a framework delivered. It is a business that runs without you in every room.</p>
+          <ul class="ab-pr-checks"><li>Operational infrastructure built by people who have built it themselves</li><li>COO experience leading large-scale nonprofit and organisational transformation</li><li>Corporate banking risk and compliance background applied to business controls</li><li>Work with you and alongside you until the structure holds</li><li>People infrastructure expertise built on real hiring and team-building experience</li><li>Governance frameworks designed for the way founders actually make decisions</li></ul>
+        </div>
+      </div>
+    </details>
+    <details class="ab-pr" data-p="lead" id="how-lead">
+      <summary><span class="ab-pr-dot" aria-hidden="true"></span><span class="ab-pr-name">Lead</span><span class="ab-pr-sub">Leadership and culture</span><svg class="ab-pr-chev" aria-hidden="true" viewBox="0 0 12 8" fill="none"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="ab-pr-body">
+        <div class="ab-pr-col">
+          <h3>Signs it is time</h3>
+          <ul class="ab-pr-signs"><li><b>Your managers manage tasks, not people</b><p>They track deliverables, chase deadlines, and report status. What they are not doing is developing their team, having difficult conversations, or creating the conditions for anyone to grow. That is a management system problem.</p></li><li><b>Your culture is accidental, not designed</b><p>You can describe it in hindsight. You cannot predict it in advance or deliberately reinforce it. Values are posted on walls. Behaviours tell a different story. New people absorb what they observe, not what you intended.</p></li><li><b>Accountability is inconsistent</b><p>Some people are held to high standards. Others are not. The team notices. High performers get frustrated. Underperformance continues. Inconsistency in accountability is a tax on your best people.</p></li><li><b>You&#8217;re leading the same way you did at half the size</b><p>What worked at 10 people does not work at 30. Proximity is no longer enough. Personal relationships cannot carry the organisation. The business has scaled. The leadership approach has not kept pace.</p></li></ul>
+        </div>
+        <div class="ab-pr-col">
+          <h3>How Lead works</h3>
+          <ol class="ab-pr-steps"><li><b>Leadership and Culture Diagnostic</b><p>Assess capability gaps, cultural patterns, team dynamics, and leadership blind spots. A clear picture of what is actually happening in the human layer before designing what should happen instead.</p></li><li><b>Management Framework Design</b><p>An operating system for the management layer. How leaders run their teams, make decisions, communicate expectations, and create the conditions for performance. Built for this organisation, not copied from a template.</p></li><li><b>Leadership Development</b><p>Tailored programmes for founders and first-time managers. Practical, applied learning that addresses the specific leadership challenges this team is facing. Not a generic curriculum.</p></li><li><b>Culture Design and Activation</b><p>Values, behaviours, and embedded practices that make culture visible and self-reinforcing. The gap between stated values and lived culture is where most culture work fails. This closes that gap.</p></li><li><b>Accountability and Performance Systems</b><p>Clear expectations, structured feedback, and underperformance protocols that the whole team understands. Accountability that is systemic, not personal. Consistent, not intermittent.</p></li><li><b>Change Management and Transition Support</b><p>The human side of organisational change is where most transformations stall. Support for leaders and teams navigating significant shifts, so the change actually takes hold.</p></li></ol>
+        </div>
+        <div class="ab-pr-col ab-pr-why">
+          <h3>Why Catalyst for Lead</h3>
+          <p class="ab-pr-lede">Leadership consulting rooted in real leadership experience.</p>
+          <p>Most leadership consultants teach frameworks they have studied. Catalyst&#8217;s Lead practice is built on frameworks that have been lived. The co-founders have led organisations through high-stakes moments, built teams from scratch, and navigated the specific pressures that come with being responsible for other people&#8217;s livelihoods and direction.</p><p>The background includes building coalitions, leading large-scale culture change, and managing the human complexity of organisational transitions. There is also direct experience of the founder experience: the isolation that comes with the role, the difficulty of releasing control, the shift from doing to leading.</p><p>That understanding is the foundation of how Lead is delivered. The frameworks are practical because they were built in practice. The conversations are direct because the team knows the territory. Lead activates what Build creates and unlocks the full capacity of Grow.</p>
+          <ul class="ab-pr-checks"><li>Leadership development from leaders who have led through high-stakes moments</li><li>Experience building coalitions and leading large-scale organisational change</li><li>Genuine understanding of the founder experience: isolation, responsibility, releasing control</li><li>Culture design that works for the way the team actually operates, not just the stated ideal</li><li>Management frameworks that make leadership learnable, not just observable</li><li>First-hand experience navigating the shift from founder-led to team-led organisations</li></ul>
+        </div>
+      </div>
+    </details>
+    <details class="ab-pr" data-p="grow" id="how-grow">
+      <summary><span class="ab-pr-dot" aria-hidden="true"></span><span class="ab-pr-name">Grow</span><span class="ab-pr-sub">Marketing and growth strategy</span><svg class="ab-pr-chev" aria-hidden="true" viewBox="0 0 12 8" fill="none"><path d="M1 1.5l5 5 5-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></summary>
+      <div class="ab-pr-body">
+        <div class="ab-pr-col">
+          <h3>Signs it is time</h3>
+          <ul class="ab-pr-signs"><li><b>You&#8217;ve outgrown your original positioning</b><p>You started as one thing. The business has shifted, deepened, and expanded. Your market presence has not kept up. Clients who found you years ago understand you. New prospects don&#8217;t know if you&#8217;re for them.</p></li><li><b>You&#8217;re invisible in the markets that matter</b><p>Good work. Solid revenue. But in the rooms and conversations where your next clients are deciding, you&#8217;re not present. Referrals carry you. That&#8217;s not a growth engine.</p></li><li><b>You&#8217;re ready for international markets</b><p>The domestic model works. The infrastructure is in place. You need a go-to-market approach designed for a new context, not a version of what you did at home.</p></li><li><b>Your growth is inconsistent and hard to predict</b><p>Some periods are strong. Others aren&#8217;t. You can&#8217;t clearly explain why, and you can&#8217;t reliably replicate the good ones. That&#8217;s a system problem, not a market problem.</p></li></ul>
+        </div>
+        <div class="ab-pr-col">
+          <h3>How Grow works</h3>
+          <ol class="ab-pr-steps"><li><b>Readiness Assessment</b><p>Assess operational capacity, team alignment, and brand coherence before any strategy goes to market. Grow begins by confirming the business is ready for what comes next.</p></li><li><b>Brand Positioning and Messaging Architecture</b><p>Clarify what you stand for and build a messaging framework that holds across every channel, audience, and context. Positioning that is specific enough to attract the right clients and clear enough to repel the wrong ones.</p></li><li><b>Go-To-Market Strategy</b><p>Channel selection, audience segmentation, offer architecture, and sequenced market entry. A strategy built for the specific market, timing, and resources of this business.</p></li><li><b>Content and Distribution Systems</b><p>Integrated systems for consistent visibility and compounding presence. Content that earns attention over time rather than renting it with each campaign.</p></li><li><b>Growth Architecture and Measurement</b><p>Dashboards, feedback loops, and decision frameworks that connect activity to outcomes. A growth system the team can operate independently, not just a strategy deck.</p></li></ol>
+        </div>
+        <div class="ab-pr-col ab-pr-why">
+          <h3>Why Catalyst for Grow</h3>
+          <p class="ab-pr-lede">Growth consulting with operational depth.</p>
+          <p>Most marketing consultancies start and end at the brand. Catalyst&#8217;s Grow practice is built by people who have also built operations, managed financial risk, and led organisations through complex change. That background shapes how growth strategy gets designed.</p><p>The co-founders bring 13 years in corporate banking, fractional COO experience, and strategic leadership across large-scale organisational transitions. Few consultancies operate with this integrated model, and fewer still apply it to go-to-market work.</p><p>Grow connects to Build and Lead. A growth strategy built by the same team that can also address operational constraints and leadership capability is a different kind of engagement. The three practices reinforce each other. The results compound.</p>
+          <ul class="ab-pr-checks"><li>Growth strategy built on operational understanding, not brand thinking alone</li><li>13 years corporate banking experience informing market and risk decisions</li><li>Fractional COO experience applied to go-to-market sequencing</li><li>International market expansion across multiple sectors</li><li>One of very few consultancies with an integrated Build-Lead-Grow model</li><li>Growth architecture designed to connect to financial outcomes, not just marketing metrics</li></ul>
+        </div>
+      </div>
+    </details>
+    </div>
+  </div>
+</section>
+
 <!-- TEAM -->
 <section class="ab-team" id="team">
   <div class="pp-wrap">
     <div class="pp-head">
       <p class="pp-tag">The team</p>
       <h2 class="pp-h2">The people behind<br>the practice.</h2>
-      <p class="pp-lead">Two founders. Complementary expertise. One shared belief that founder-led businesses deserve better than generic advice.</p>
+      <p class="pp-lead">Two founders. Each a specialist across Build, Lead and Grow. One shared belief that founder-led businesses deserve better than generic advice.</p>
     </div>
     <div class="ab-team-grid">
       <article class="ab-person"><div class="pp-portrait"><img class="portrait-bw" src="/carmen-naidoo-about-card-bw.jpg" alt="Carmen Naidoo" loading="lazy" width="799" height="1000"><img class="portrait-colour" src="/carmen-naidoo-about-card.jpg" alt="" loading="lazy" width="799" height="1000"></div>
         <div class="ab-person-copy">
-          <h3>Carmen Naidoo</h3><p class="ab-role">Co-Founder, Brand Strategy &amp; Growth</p>
-          <p class="ab-bio">Carmen leads Catalyst&#8217;s Grow work: brand positioning, go-to-market strategy, and growth architecture. She built her first brand from scratch, scaled it through multiple markets, and learned firsthand that growth without a clear brand thesis is just noise. Her approach is strategic by design and diagnostic by instinct: she helps founders find the signal in the chaos and build a market position that lasts.</p>
-          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+          <h3>Carmen Naidoo</h3><p class="ab-role">Co-Founder</p>
+          <p class="ab-bio">Carmen is a specialist across Grow, Lead and Build. She is strongest in growth, and strong in leadership too. Her growth work covers brand positioning, go-to-market strategy and growth architecture. She built her first brand from scratch, scaled it through multiple markets, and learned firsthand that growth without a clear brand thesis is just noise. Her approach is strategic by design and diagnostic by instinct: she helps founders find the signal in the chaos and build a market position that lasts.</p>
+          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
         </div>
       </article>
       <article class="ab-person"><div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-about-card-bw.jpg" alt="Maryke Fischer" loading="lazy" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-about-card.jpg" alt="" loading="lazy" width="800" height="1000"></div>
         <div class="ab-person-copy">
-          <h3>Maryke Fischer</h3><p class="ab-role">Co-Founder, Operations &amp; Leadership</p>
-          <p class="ab-bio">Maryke leads Catalyst&#8217;s Build and Lead work: operational design, leadership frameworks, and culture architecture. She spent years inside fast-scaling businesses, building the internal systems that keep growth sustainable. Her work is precise and grounded: she designs the structures that allow founders to step back from the day-to-day without losing control of what matters.</p>
-          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
+          <h3>Maryke Fischer</h3><p class="ab-role">Co-Founder</p>
+          <p class="ab-bio">Maryke is a specialist across Grow, Lead and Build. She is strongest in build, and strong in leadership too. Her build work covers operational design, internal systems and the structures that keep growth sustainable. She spent years inside fast-scaling businesses, building those systems from the inside. Her work is precise and grounded: she designs the structures that allow founders to step back from the day-to-day without losing control of what matters.</p>
+          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
         </div>
       </article>
     </div>
+    <p class="img-note">Illustrative images.</p>
   </div>
 </section>
 
@@ -821,7 +894,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- pg:who -->
 <section class="pp-who" aria-label="Who we work with">
   <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
-  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><!--gate:sofpulse--><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><!--/gate:sofpulse--><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><!--gate:sofpulse--><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><!--/gate:sofpulse--><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
   <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul></div></div>
 </section>
 <section class="pg-cases" id="selected-work">
@@ -836,7 +909,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
       </a>
 <a class="pp-case" href="/work/fvln">
-        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <span class="pp-case-img" data-label="Mockup"><img src="/case-fvln.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
         <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
         <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
         <span class="pp-case-title">Established 1954. Rebuilt.</span>
@@ -859,7 +932,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="reveal">
       <h2>Ready to build something that lasts?</h2>
       <p>We work with founder-led companies. If you think we might be the right fit, let&#8217;s find out.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-cta">Book an intro call &#8594;</a>
+      <a href="/book" class="btn-cta">Book an intro call &#8594;</a>
     </div>
   </div>
 </section>
@@ -870,13 +943,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="/book" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -954,7 +1027,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let&#8217;s Talk</div>
         <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
       <button type="button" aria-label="Close" onclick="closeModal()" style="
@@ -1030,11 +1103,11 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
             outline:none;background:#fff;cursor:pointer;
           ">
             <option value="">Select a service area</option>
-            <option value="build">BUILD: Organisational Design & Operations</option>
-            <option value="lead">LEAD: Leadership & Culture</option>
-            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="build">Build: Organisational Design & Operations</option>
+            <option value="lead">Lead: Leadership & Culture</option>
+            <option value="grow">Grow: Marketing & Growth Strategy</option>
             <option value="intensive">The Catalyst Intensive (all three)</option>
-            <option value="unsure">Not sure yet. Let's talk.</option>
+            <option value="unsure">Not sure yet. Let&#8217;s talk.</option>
           </select>
         </div>
         <div style="margin-bottom:24px;">
@@ -1063,7 +1136,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
           <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:#0077FF;margin-bottom:8px;">Message Sent.</div>
-          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We&#8217;ll be in touch within 24 hours.</div>
         </div>
       </form>
     </div>

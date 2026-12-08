@@ -690,7 +690,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/book?service=grow" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -704,14 +704,14 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/book?service=grow" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
 
 <!-- HERO -->
 <section class="hero">
-  <div class="hero-bg-word">GROW</div>
+  <div class="hero-bg-word">Grow</div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="hero-inner">
@@ -720,10 +720,10 @@ document.addEventListener('DOMContentLoaded', function() {
       Services &nbsp;·&nbsp; External Engine
     </div>
     <h1>Position the business. Build the engine. Then grow.</h1>
-    <p class="hero-sub">GROW is Catalyst's marketing and growth strategy pillar. Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture. Built for companies that have done the internal work and are ready to move.</p>
+    <p class="hero-sub">Grow is Catalyst&#8217;s marketing and growth strategy pillar. Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture. Built for companies that have done the internal work and are ready to move.</p>
     <div class="pg-actions">
-      <a href="/#contact" onclick="openModal('form','grow');return false;" class="btn-primary">Book an intro call</a>
-      <a href="#in-practice" class="btn-outline">See it in practice</a>
+      <a href="/book?service=grow" class="btn-primary">Book an intro call</a>
+      <a href="/work" class="btn-outline">See it in practice</a>
     </div>
   </div>
 </section>
@@ -731,13 +731,13 @@ document.addEventListener('DOMContentLoaded', function() {
 
 <!-- WHAT IS GROW -->
 <section class="what-section">
-  <div class="section-tag"><span class="dot-sm"></span> What is GROW</div>
+  <div class="section-tag"><span class="dot-sm"></span> What is Grow</div>
   <p class="what-statement">Growth stalls when a business chases market visibility before it has the capacity to handle what it attracts.</p>
   <div class="two-col">
     <div class="col-body reveal">
-      <p>GROW is the third layer of Catalyst's methodology. It activates after BUILD has established the operational structure and LEAD has built the management layer. That sequence matters.</p>
-      <p>Marketing before infrastructure attracts demand a business cannot convert. Brand visibility without operational coherence breaks down under scrutiny. GROW is designed for businesses that have done the upstream work and are ready to move into market with confidence.</p>
-      <p>What GROW delivers is earned growth. Positioning that reflects actual capability. Go-to-market strategy built around genuine readiness. Distribution systems that compound over time. Growth architecture that connects marketing activity to measurable business outcomes.</p>
+      <p>Grow is the third layer of Catalyst&#8217;s methodology. It activates after Build has established the operational structure and Lead has built the management layer. That sequence matters.</p>
+      <p>Marketing before infrastructure attracts demand a business cannot convert. Brand visibility without operational coherence breaks down under scrutiny. Grow is designed for businesses that have done the upstream work and are ready to move into market with confidence.</p>
+      <p>What Grow delivers is earned growth. Positioning that reflects actual capability. Go-to-market strategy built around genuine readiness. Distribution systems that compound over time. Growth architecture that connects marketing activity to measurable business outcomes.</p>
     </div>
     <div class="reveal reveal-d1">
       <ul class="check-list">
@@ -753,49 +753,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- APPROACH -->
-<section class="approach-section">
-  <div class="section-tag reveal"><span class="dot-sm"></span> Our Approach</div>
-  <div role="heading" aria-level="2" class="section-h2 reveal">How GROW works.</div>
-  <div class="steps">
-    <div class="step reveal">
-      <div class="step-num">01</div>
-      <div>
-        <h3>Readiness Assessment</h3>
-        <p>Assess operational capacity, team alignment, and brand coherence before any strategy goes to market. GROW begins by confirming the business is ready for what comes next.</p>
-      </div>
-    </div>
-    <div class="step reveal reveal-d1">
-      <div class="step-num">02</div>
-      <div>
-        <h3>Brand Positioning and Messaging Architecture</h3>
-        <p>Clarify what you stand for and build a messaging framework that holds across every channel, audience, and context. Positioning that is specific enough to attract the right clients and clear enough to repel the wrong ones.</p>
-      </div>
-    </div>
-    <div class="step reveal reveal-d2">
-      <div class="step-num">03</div>
-      <div>
-        <h3>Go-To-Market Strategy</h3>
-        <p>Channel selection, audience segmentation, offer architecture, and sequenced market entry. A strategy built for the specific market, timing, and resources of this business.</p>
-      </div>
-    </div>
-    <div class="step reveal reveal-d3">
-      <div class="step-num">04</div>
-      <div>
-        <h3>Content and Distribution Systems</h3>
-        <p>Integrated systems for consistent visibility and compounding presence. Content that earns attention over time rather than renting it with each campaign.</p>
-      </div>
-    </div>
-    <div class="step reveal reveal-d4">
-      <div class="step-num">05</div>
-      <div>
-        <h3>Growth Architecture and Measurement</h3>
-        <p>Dashboards, feedback loops, and decision frameworks that connect activity to outcomes. A growth system the team can operate independently, not just a strategy deck.</p>
-      </div>
-    </div>
-  </div>
-</section>
-<div class="spectrum-bar"></div>
-
 <!-- CAPABILITIES -->
 <section class="capabilities-section">
   <div class="section-tag"><span class="dot-sm"></span> Capabilities</div>
@@ -830,32 +787,6 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- WHO IT'S FOR -->
-<section class="who-section">
-  <div class="section-tag"><span class="dot-sm"></span> Who It's For</div>
-  <div role="heading" aria-level="2" class="section-h2">Recognise any of these?</div>
-  <div class="signal-grid">
-    <div class="signal-card reveal">
-      <div class="signal-label"><span class="dot-sm"></span> Signal One</div>
-      <div class="signal-title">You've outgrown your original positioning</div>
-      <p class="signal-desc">You started as one thing. The business has shifted, deepened, and expanded. Your market presence has not kept up. Clients who found you years ago understand you. New prospects don't know if you're for them.</p>
-    </div>
-    <div class="signal-card reveal reveal-d1">
-      <div class="signal-label"><span class="dot-sm"></span> Signal Two</div>
-      <div class="signal-title">You're invisible in the markets that matter</div>
-      <p class="signal-desc">Good work. Solid revenue. But in the rooms and conversations where your next clients are deciding, you're not present. Referrals carry you. That's not a growth engine.</p>
-    </div>
-    <div class="signal-card reveal reveal-d2">
-      <div class="signal-label"><span class="dot-sm"></span> Signal Three</div>
-      <div class="signal-title">You're ready for international markets</div>
-      <p class="signal-desc">The domestic model works. The infrastructure is in place. You need a go-to-market approach designed for a new context, not a version of what you did at home.</p>
-    </div>
-    <div class="signal-card reveal reveal-d3">
-      <div class="signal-label"><span class="dot-sm"></span> Signal Four</div>
-      <div class="signal-title">Your growth is inconsistent and hard to predict</div>
-      <p class="signal-desc">Some periods are strong. Others aren't. You can't clearly explain why, and you can't reliably replicate the good ones. That's a system problem, not a market problem.</p>
-    </div>
-  </div>
-</section>
 
 <!-- INDUSTRIES -->
 <section class="industries-section">
@@ -875,118 +806,18 @@ document.addEventListener('DOMContentLoaded', function() {
 <div class="spectrum-bar"></div>
 
 <!-- WHY CATALYST -->
-<section class="why-section">
-  <div class="section-tag"><span class="dot-sm"></span> Why Catalyst</div>
-  <div role="heading" aria-level="2" class="section-h2">Growth consulting with operational depth.</div>
-  <div class="two-col">
-    <div class="why-col-body reveal">
-      <p>Most marketing consultancies start and end at the brand. Catalyst's GROW practice is built by people who have also built operations, managed financial risk, and led organisations through complex change. That background shapes how growth strategy gets designed.</p>
-      <p>The co-founders bring 13 years in corporate banking, fractional COO experience, and strategic leadership across large-scale organisational transitions. Few consultancies in South Africa operate with this integrated model, and fewer still apply it to go-to-market work.</p>
-      <p>GROW connects to BUILD and LEAD. A growth strategy built by the same team that can also address operational constraints and leadership capability is a different kind of engagement. The three practices reinforce each other. The results compound.</p>
-    </div>
-    <div class="reveal reveal-d1">
-      <ul class="check-list-right">
-        <li><span class="dot-sm"></span>Growth strategy built on operational understanding, not brand thinking alone</li>
-        <li><span class="dot-sm"></span>13 years corporate banking experience informing market and risk decisions</li>
-        <li><span class="dot-sm"></span>Fractional COO experience applied to go-to-market sequencing</li>
-        <li><span class="dot-sm"></span>International market expansion across multiple sectors</li>
-        <li><span class="dot-sm"></span>One of very few SA consultancies with an integrated BUILD-LEAD-GROW model</li>
-        <li><span class="dot-sm"></span>Growth architecture designed to connect to financial outcomes, not just marketing metrics</li>
-      </ul>
-    </div>
-  </div>
+<section class="pillar-more" aria-label="More on Grow">
+  <p>How Grow works, the signs it is time and why we do it this way are on <a href="/about#how-grow">the About page</a>. See it in practice on <a href="/work">Work</a>, or compare all three practices on <a href="/services">Services</a>.</p>
 </section>
-<div class="spectrum-bar"></div>
 
 <!-- FRAMEWORK BANNER -->
 <div class="framework-banner reveal">
-  <div class="banner-text">GROW is most powerful when it follows BUILD and LEAD. See how all three work together.</div>
+  <div class="banner-text">Grow is most powerful when it follows Build and Lead. See how all three work together.</div>
   <a href="/services#together" class="btn-outline">See the Full Framework</a>
 </div>
 
-<!-- RELATED SERVICES -->
-<!-- pg:cases -->
-<section class="pg-cases" id="in-practice">
-  <div class="pp-wrap">
-    <div class="pp-head"><p class="pp-tag">In practice</p><h2 class="pp-h2">Grow in practice.</h2></div>
-    <div class="pg-cases-grid" data-n="3">
-<a class="pp-case" href="/work/grow-church">
-        <span class="pp-case-img"><img src="/case-grow-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Grow Church</span>
-        <span class="pp-case-title">Vision Into Structure. Chaos Into Clarity.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-<a class="pp-case" href="/work/fvln">
-        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
-        <span class="pp-case-title">Established 1954. Rebuilt.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-<a class="pp-case" href="/work/indigo-oak">
-        <span class="pp-case-img"><img src="/case-indigo-oak.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Indigo &amp; Oak</span>
-        <span class="pp-case-title">Building a Brand From Nothing.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-    </div>
-    <div class="pg-cases-foot"><a class="pp-btn pp-btn-line" href="/work">View all case studies<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
-  </div>
-</section>
 
-<!-- pg:more-work -->
-<section class="wk-more" id="more-work">
-  <div class="pp-wrap">
-    <div class="pp-head"><p class="pp-tag">More marketing work</p><h2 class="pp-h2">Brands we&#8217;ve<br>helped grow.</h2></div>
-    <div class="wk-more-grid">
-<article class="wk-mini"><div class="wk-mini-top"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" loading="lazy" decoding="async" style="aspect-ratio:520/334"><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>Travel with Autism</h3><p class="wk-disc">Personal brand launch and growth strategy</p><p class="wk-scope">Built the brand, voice and content system for a neurodivergent travel advocate, starting from zero.</p><div class="wk-mini-res">1,000+ organic followers<small>in 90 days, plus 7 collaboration invitations in 60</small></div></article>
-<article class="wk-mini"><div class="wk-mini-top"><img src="/logos/12k-padel.png" alt="12K Padel" loading="lazy" decoding="async" style="aspect-ratio:520/410"><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>12K Padel</h3><p class="wk-disc">Reels and sports brand content strategy</p><p class="wk-scope">Positioned the brand as an elite, aspirational sports experience for players, fans and community.</p><div class="wk-mini-res">50+ reel concepts<small>built for Instagram</small></div></article>
-<article class="wk-mini"><div class="wk-mini-top"><img src="/logos/burgin-welch.png" alt="Burgin-Welch Designs" loading="lazy" decoding="async" style="aspect-ratio:520/96"><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>Burgin-Welch Designs</h3><p class="wk-disc">Brand storytelling and luxury resortwear strategy</p><p class="wk-scope">Content strategy, moodboards and a brand framework for a launch across Instagram, TikTok and Facebook.</p><div class="wk-mini-res">3 platforms<small>launched with one visual and narrative framework</small></div></article>
-<article class="wk-mini"><div class="wk-mini-top"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" loading="lazy" decoding="async" style="aspect-ratio:519/520"><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>Wisdom Warehouse</h3><p class="wk-disc">Reels and social strategy for a micro-school</p><p class="wk-scope">A playful, community-centred voice and visual identity for a micro-school in Miami.</p><div class="wk-mini-res">30+ reels and posts<small>with strong engagement</small></div></article>
-<article class="wk-mini"><div class="wk-mini-top"><img src="/logos/sofpulse.png" alt="SofPulse" loading="lazy" decoding="async" style="aspect-ratio:520/290"><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>SofPulse</h3><p class="wk-disc">Pitch deck, creative direction and concept visuals</p><p class="wk-scope">Restructured the investor pitch deck and built concept visuals for a pain-relief device.</p><div class="wk-mini-res">Deck launched<small>and funding secured</small></div></article>
-<article class="wk-mini"><div class="wk-mini-top"><span class="wk-disc" style="margin:0">Light Bearers</span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul></div><h3>Light Bearers</h3><p class="wk-disc">Brand, marketing and AI leadership</p><p class="wk-scope">Brand strategy through to Slack structure, hiring, onboarding and AI in the daily workflow for a faith-based ministry.</p><div class="wk-mini-res">7 areas of work<small>one brief, 2026 to present</small></div></article>
-    </div>
-  </div>
-</section>
 
-<!-- pg:who -->
-<section class="pp-who" aria-label="Who we work with">
-  <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
-  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
-  <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul></div></div>
-</section>
-<section class="related-section">
-  <div class="section-tag"><span class="dot-sm"></span> Related Services</div>
-  <p class="related-intro">GROW activates what BUILD creates and what LEAD enables.</p>
-  <div class="related-grid">
-    <a href="/build" class="related-card build reveal">
-      <div class="related-service-tag">Internal Engine</div>
-      <div class="related-service-name">BUILD</div>
-      <p class="related-service-desc">Organisational design, operational systems, financial controls, and the infrastructure a scaling business runs on.</p>
-      <div class="related-arrow">Explore BUILD &#8594;</div>
-    </a>
-    <a href="/lead" class="related-card lead reveal reveal-d1">
-      <div class="related-service-tag">Human Layer</div>
-      <div class="related-service-name">LEAD</div>
-      <p class="related-service-desc">Management frameworks, leadership development, culture architecture, and accountability systems.</p>
-      <div class="related-arrow">Explore LEAD &#8594;</div>
-    </a>
-  </div>
-</section>
-<!-- pg:intensive -->
-<section class="pg-intensive">
-  <div class="pp-wrap">
-    <div class="pp-intensive" id="intensive">
-      <div>
-        <h3>The Catalyst Intensive.</h3>
-        <p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p>
-      </div>
-      <a href="/#contact" onclick="openModal('form','intensive');return false;" class="pp-btn pp-btn-solid">Learn more</a>
-    </div>
-  </div>
-</section>
 
 <div class="spectrum-bar"></div>
 
@@ -994,9 +825,9 @@ document.addEventListener('DOMContentLoaded', function() {
 <section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="section-tag" style="justify-content:center"><span class="dot-sm"></span> Get Started</div>
-    <h2>Let's build your growth engine.</h2>
-    <p>Start with the Organisational Readiness Audit. A focused session to assess where you are and what GROW looks like for this business.</p>
-    <a href="https://calendly.com/catalystinnovate/30min" class="btn-primary" target="_blank" rel="noopener">Take the Readiness Audit</a>
+    <h2>Let&#8217;s build your growth engine.</h2>
+    <p>Start with the Organisational Readiness Audit. A focused session to assess where you are and what Grow looks like for this business.</p>
+    <a href="/book?service=grow" class="btn-primary">Take the Readiness Audit</a>
   </div>
 </section>
 
@@ -1006,13 +837,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="/book?service=grow" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -1092,7 +923,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let&#8217;s Talk</div>
         <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
       <button type="button" aria-label="Close" onclick="closeModal()" style="
@@ -1168,11 +999,11 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
             outline:none;background:#fff;cursor:pointer;
           ">
             <option value="">Select a service area</option>
-            <option value="build">BUILD: Organisational Design & Operations</option>
-            <option value="lead">LEAD: Leadership & Culture</option>
-            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="build">Build: Organisational Design & Operations</option>
+            <option value="lead">Lead: Leadership & Culture</option>
+            <option value="grow">Grow: Marketing & Growth Strategy</option>
             <option value="intensive">The Catalyst Intensive (all three)</option>
-            <option value="unsure">Not sure yet. Let's talk.</option>
+            <option value="unsure">Not sure yet. Let&#8217;s talk.</option>
           </select>
         </div>
         <div style="margin-bottom:24px;">
@@ -1201,7 +1032,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
           <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:#0077FF;margin-bottom:8px;">Message Sent.</div>
-          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We&#8217;ll be in touch within 24 hours.</div>
         </div>
       </form>
     </div>

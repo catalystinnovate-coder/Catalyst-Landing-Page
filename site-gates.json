@@ -1,0 +1,51 @@
+{
+  "_readme": "ONE FILE FOR EVERYTHING STILL WAITING ON A DECISION. Change a value, commit, push: the next build applies it. 'gates' are on/off switches (true = show). 'values' are text you supply; a value that is not empty switches its matching block on and fills in the text. Nothing here is guessed: anything off is removed from the built pages, not just hidden.",
+
+  "gates": {
+    "sofpulse": false,
+    "lightbearers": false,
+    "lightbearers-ai": false,
+
+    "quote-grow-church": false,
+    "quote-12k-padel": false,
+    "quote-burgin-welch": false,
+    "quote-travel-with-autism": false,
+    "quote-wisdom-warehouse": false,
+
+    "origin-story": false,
+    "newsletter-cadence": false,
+    "intensive": false,
+
+    "analytics": true
+  },
+
+  "values": {
+    "calendly_url": "",
+    "formspree_contact": "",
+    "formspree_booking": "",
+    "formspree_newsletter": "",
+
+    "response_time": "",
+    "contact_phone": "",
+    "contact_linkedin": "",
+    "contact_instagram": "",
+
+    "year_grow_church": "",
+    "year_new_life": "",
+
+    "legal_name": "",
+    "legal_address": ""
+  },
+
+  "filesWhenOff": {
+    "sofpulse": ["work-sofpulse.html"],
+    "lightbearers": ["work-light-bearers.html"],
+    "intensive": ["intensive.html"]
+  },
+
+  "rewriteWhenOff": {
+    "intensive": [
+      ["href=\"/intensive\"", "href=\"/book?service=intensive\""]
+    ]
+  }
+}

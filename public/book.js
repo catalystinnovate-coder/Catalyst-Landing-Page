@@ -6,8 +6,8 @@
 
   var CONFIG = {
     hostTz: 'Africa/Johannesburg',
-    hostLabel: 'SAST',
-    hostOffsetMin: 120,            // South Africa has no daylight saving: UTC+2 all year
+    hostLabel: '',
+    hostOffsetMin: 120,            // host calendar, fixed offset (no daylight saving)
     workDays: [1, 2, 3, 4, 5],     // Mon to Fri, host calendar
     startMin: 9 * 60,              // 09:00 host time
     endMin: 16 * 60,               // calls must finish by 16:00 host time
@@ -15,7 +15,7 @@
     leadHours: 12,                 // earliest bookable time from now
     horizonDays: 56,
     stripDays: 14,
-    endpoint: 'https://formspree.io/f/mzedajbl',
+    endpoint: /*form:booking*/'https://formspree.io/f/mzedajbl',
     calendly: 'https://calendly.com/catalystinnovate/30min',
     email: 'info@thecatalystinnovation.com'
   };
@@ -115,11 +115,7 @@
   }
 
   function renderTz() {
-    var off = CONFIG.hostOffsetMin - offsetMin(now, state.tz);
-    var abs = Math.abs(off), h = Math.floor(abs / 60), m = abs % 60;
-    var diff = h ? plural(h, 'hr') + (m ? ' ' + m + ' min' : '') : plural(m, 'min');
-    var rel = off === 0 ? 'the same time as you' : diff + (off > 0 ? ' ahead of you' : ' behind you');
-    els.tz.textContent = 'Times are in your time (' + state.tz.replace(/_/g, ' ') + '). We are in South Africa (' + CONFIG.hostLabel + '), ' + rel + '.';
+    els.tz.textContent = 'Times are in your time (' + state.tz.replace(/_/g, ' ') + ').';
   }
 
   function renderTimes() {
@@ -159,7 +155,7 @@
       els.when.textContent = shortDayUpper(state.slot, state.tz);
       els.lines.innerHTML = '';
       var l1 = document.createElement('div'); l1.textContent = timeLabel(state.slot, state.tz) + ' to ' + timeLabel(end, state.tz) + ' your time';
-      var l2 = document.createElement('div'); l2.innerHTML = '<span></span>'; l2.firstChild.textContent = timeLabel(state.slot, CONFIG.hostTz) + ' to ' + timeLabel(end, CONFIG.hostTz) + ' ' + CONFIG.hostLabel + (dayKey(state.slot, CONFIG.hostTz) !== dayKey(state.slot, state.tz) ? ', ' + shortDayUpper(state.slot, CONFIG.hostTz) : '');
+      var l2 = document.createElement('div'); l2.innerHTML = '<span></span>'; l2.firstChild.textContent = timeLabel(state.slot, CONFIG.hostTz) + ' to ' + timeLabel(end, CONFIG.hostTz) + (dayKey(state.slot, CONFIG.hostTz) !== dayKey(state.slot, state.tz) ? ', ' + shortDayUpper(state.slot, CONFIG.hostTz) : '');
       var l3 = document.createElement('div'); l3.innerHTML = '<span></span>'; l3.firstChild.textContent = (state.duration === 60 ? '1 hr' : '30 min') + ' intro call';
       els.lines.appendChild(l1); els.lines.appendChild(l2); els.lines.appendChild(l3);
     }
@@ -227,7 +223,7 @@
     var f = els.form;
     if (f.elements['_gotcha'] && f.elements['_gotcha'].value) return;
     var end = state.slot + state.duration * 60000;
-    var hostWhen = longDay(state.slot, CONFIG.hostTz) + ', ' + timeLabel(state.slot, CONFIG.hostTz) + ' to ' + timeLabel(end, CONFIG.hostTz) + ' ' + CONFIG.hostLabel;
+    var hostWhen = longDay(state.slot, CONFIG.hostTz) + ', ' + timeLabel(state.slot, CONFIG.hostTz) + ' to ' + timeLabel(end, CONFIG.hostTz);
     var yourWhen = longDay(state.slot, state.tz) + ', ' + timeLabel(state.slot, state.tz) + ' to ' + timeLabel(end, state.tz) + ' (' + state.tz + ')';
     var fd = new FormData();
     fd.append('name', f.elements['name'].value.trim());

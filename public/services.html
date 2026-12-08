@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/book" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/book" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
@@ -691,7 +691,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <h1>Build. Lead. <em>Grow.</em></h1>
       <p class="pp-lead">Structure doesn&#8217;t limit people. The absence of it does. We start with the structure, build the people layer on top of it, then grow from there. Take one engagement or all three.</p>
       <div class="pg-hero-actions">
-        <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
+        <a href="/book" class="btn-primary">Book an intro call</a>
         <a href="#together" class="pp-btn pp-btn-line">How the three fit together<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
@@ -715,12 +715,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <p class="sv-sum">Organisational design and operations. The internal engine: org design, SOPs, financial controls, hiring frameworks, and governance. The foundation everything else runs on.</p>
         <div class="sv-actions">
           <a class="sv-btn solid" href="/build">Explore Build<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="sv-btn" href="/#contact" onclick="openModal('form','build');return false;">Talk to us</a>
+          <a class="sv-btn" href="/book?service=build">Talk to us</a>
         </div>
       </div>
       <div class="sv-lists">
         <div><h3>What we deliver</h3><ol><li><i>01</i><span>Organisational Design</span></li><li><i>02</i><span>Operational Systems and SOPs</span></li><li><i>03</i><span>Financial Controls and Reporting</span></li><li><i>04</i><span>People Infrastructure and Hiring Frameworks</span></li><li><i>05</i><span>Governance and Decision Frameworks</span></li><li><i>06</i><span>Fractional COO Engagement</span></li></ol></div>
-        <div><h3>You might need this if</h3><ul><li><i>+</i><span>Everything still goes through you</span></li><li><i>+</i><span>You're scaling headcount but not output</span></li><li><i>+</i><span>You don't have real financial visibility</span></li><li><i>+</i><span>Your processes exist only in people's heads</span></li></ul></div>
+        <div><h3>You might need this if</h3><ul><li><i>+</i><span>Everything still goes through you</span></li><li><i>+</i><span>You&#8217;re scaling headcount but not output</span></li><li><i>+</i><span>You don&#8217;t have real financial visibility</span></li><li><i>+</i><span>Your processes exist only in people&#8217;s heads</span></li></ul></div>
       </div>
     </div>
     <div class="sv-steps-wrap"><h3>How Build works</h3><ol class="sv-steps"><li><i>01</i><span>Organisational Diagnostic</span></li><li><i>02</i><span>Org Structure and Role Design</span></li><li><i>03</i><span>Systems and Process Architecture</span></li><li><i>04</i><span>Financial Controls and Management Reporting</span></li><li><i>05</i><span>Hiring Frameworks and Onboarding</span></li><li><i>06</i><span>Scale Readiness and Transition Planning</span></li></ol></div>
@@ -736,12 +736,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <p class="sv-sum">Leadership and culture. Management frameworks, leadership development, accountability systems, and culture architecture. The human layer that determines whether your business performs at its full potential.</p>
         <div class="sv-actions">
           <a class="sv-btn solid" href="/lead">Explore Lead<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="sv-btn" href="/#contact" onclick="openModal('form','lead');return false;">Talk to us</a>
+          <a class="sv-btn" href="/book?service=lead">Talk to us</a>
         </div>
       </div>
       <div class="sv-lists">
         <div><h3>What we deliver</h3><ol><li><i>01</i><span>Management Framework Design</span></li><li><i>02</i><span>Leadership Development Programmes</span></li><li><i>03</i><span>Culture Design and Activation</span></li><li><i>04</i><span>Accountability and Performance Systems</span></li><li><i>05</i><span>Executive Advisory</span></li><li><i>06</i><span>Change Management</span></li></ol></div>
-        <div><h3>You might need this if</h3><ul><li><i>+</i><span>Your managers manage tasks, not people</span></li><li><i>+</i><span>Your culture is accidental, not designed</span></li><li><i>+</i><span>Accountability is inconsistent</span></li><li><i>+</i><span>You're leading the same way you did at half the size</span></li></ul></div>
+        <div><h3>You might need this if</h3><ul><li><i>+</i><span>Your managers manage tasks, not people</span></li><li><i>+</i><span>Your culture is accidental, not designed</span></li><li><i>+</i><span>Accountability is inconsistent</span></li><li><i>+</i><span>You&#8217;re leading the same way you did at half the size</span></li></ul></div>
       </div>
     </div>
     <div class="sv-steps-wrap"><h3>How Lead works</h3><ol class="sv-steps"><li><i>01</i><span>Leadership and Culture Diagnostic</span></li><li><i>02</i><span>Management Framework Design</span></li><li><i>03</i><span>Leadership Development</span></li><li><i>04</i><span>Culture Design and Activation</span></li><li><i>05</i><span>Accountability and Performance Systems</span></li><li><i>06</i><span>Change Management and Transition Support</span></li></ol></div>
@@ -757,12 +757,12 @@ document.addEventListener('DOMContentLoaded', function() {
         <p class="sv-sum">Marketing and growth strategy. Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture. Built for companies that have done the internal work and are ready to move.</p>
         <div class="sv-actions">
           <a class="sv-btn solid" href="/grow">Explore Grow<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          <a class="sv-btn" href="/#contact" onclick="openModal('form','grow');return false;">Talk to us</a>
+          <a class="sv-btn" href="/book?service=grow">Talk to us</a>
         </div>
       </div>
       <div class="sv-lists">
         <div><h3>What we deliver</h3><ol><li><i>01</i><span>Brand Strategy and Positioning</span></li><li><i>02</i><span>Go-To-Market Strategy</span></li><li><i>03</i><span>Stakeholder Communication</span></li><li><i>04</i><span>Content and Distribution Systems</span></li><li><i>05</i><span>Growth Architecture</span></li><li><i>06</i><span>Market Expansion Strategy</span></li></ol></div>
-        <div><h3>You might need this if</h3><ul><li><i>+</i><span>You've outgrown your original positioning</span></li><li><i>+</i><span>You're invisible in the markets that matter</span></li><li><i>+</i><span>You're ready for international markets</span></li><li><i>+</i><span>Your growth is inconsistent and hard to predict</span></li></ul></div>
+        <div><h3>You might need this if</h3><ul><li><i>+</i><span>You&#8217;ve outgrown your original positioning</span></li><li><i>+</i><span>You&#8217;re invisible in the markets that matter</span></li><li><i>+</i><span>You&#8217;re ready for international markets</span></li><li><i>+</i><span>Your growth is inconsistent and hard to predict</span></li></ul></div>
       </div>
     </div>
     <div class="sv-steps-wrap"><h3>How Grow works</h3><ol class="sv-steps five"><li><i>01</i><span>Readiness Assessment</span></li><li><i>02</i><span>Brand Positioning and Messaging Architecture</span></li><li><i>03</i><span>Go-To-Market Strategy</span></li><li><i>04</i><span>Content and Distribution Systems</span></li><li><i>05</i><span>Growth Architecture and Measurement</span></li></ol></div>
@@ -776,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="pp-tag">How they fit</p>
       <h2 class="pp-h2">How the three<br>work together.</h2>
     </div>
-    <div class="sv-flow"><article class="sv-leg" data-p="build"><div class="sv-leg-copy"><span class="sv-leg-n">01</span><h3>Fix the structure.</h3><p>BUILD is the foundation. LEAD and GROW build on what you create here.</p><span class="sv-role">Internal engine</span></div><span class="sv-leg-word" aria-hidden="true">Build</span></article><article class="sv-leg" data-p="lead"><div class="sv-leg-copy"><span class="sv-leg-n">02</span><h3>Lead better.</h3><p>LEAD activates what BUILD creates and unlocks the full potential of GROW.</p><span class="sv-role">Human layer</span></div><span class="sv-leg-word" aria-hidden="true">Lead</span></article><article class="sv-leg" data-p="grow"><div class="sv-leg-copy"><span class="sv-leg-n">03</span><h3>Grow with intention.</h3><p>GROW is most powerful when it follows BUILD and LEAD.</p><span class="sv-role">External engine</span></div><span class="sv-leg-word" aria-hidden="true">Grow</span></article></div>
+    <div class="sv-flow"><article class="sv-leg" data-p="build"><div class="sv-leg-copy"><span class="sv-leg-n">01</span><h3>Fix the structure.</h3><p>Build is the foundation. Lead and Grow build on what you create here.</p><span class="sv-role">Internal engine</span></div><span class="sv-leg-word" aria-hidden="true">Build</span></article><article class="sv-leg" data-p="lead"><div class="sv-leg-copy"><span class="sv-leg-n">02</span><h3>Lead better.</h3><p>Lead activates what Build creates and unlocks the full potential of Grow.</p><span class="sv-role">Human layer</span></div><span class="sv-leg-word" aria-hidden="true">Lead</span></article><article class="sv-leg" data-p="grow"><div class="sv-leg-copy"><span class="sv-leg-n">03</span><h3>Grow with intention.</h3><p>Grow is most powerful when it follows Build and Lead.</p><span class="sv-role">External engine</span></div><span class="sv-leg-word" aria-hidden="true">Grow</span></article></div>
     <p class="sv-order">We start with the structure, build the people layer on top of it, then grow from there. Each leg stands alone, and each is stronger with the others.</p>
   </div>
 </section>
@@ -814,7 +814,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="reveal">
       <h2>Ready to build something that lasts?</h2>
       <p>We work with founder-led companies. If you think we might be the right fit, let&#8217;s find out.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-cta">Book an intro call &#8594;</a>
+      <a href="/book" class="btn-cta">Book an intro call &#8594;</a>
     </div>
   </div>
 </section>
@@ -825,13 +825,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="/book" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -909,7 +909,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let&#8217;s Talk</div>
         <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
       <button type="button" aria-label="Close" onclick="closeModal()" style="
@@ -985,11 +985,11 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
             outline:none;background:#fff;cursor:pointer;
           ">
             <option value="">Select a service area</option>
-            <option value="build">BUILD: Organisational Design & Operations</option>
-            <option value="lead">LEAD: Leadership & Culture</option>
-            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="build">Build: Organisational Design & Operations</option>
+            <option value="lead">Lead: Leadership & Culture</option>
+            <option value="grow">Grow: Marketing & Growth Strategy</option>
             <option value="intensive">The Catalyst Intensive (all three)</option>
-            <option value="unsure">Not sure yet. Let's talk.</option>
+            <option value="unsure">Not sure yet. Let&#8217;s talk.</option>
           </select>
         </div>
         <div style="margin-bottom:24px;">
@@ -1018,7 +1018,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
           <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:#0077FF;margin-bottom:8px;">Message Sent.</div>
-          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We&#8217;ll be in touch within 24 hours.</div>
         </div>
       </form>
     </div>

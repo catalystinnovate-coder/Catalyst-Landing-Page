@@ -10,3 +10,13 @@
     io.observe(el);
   });
 })();
+
+/* About: open the practice panel named in the URL (e.g. /about#how-grow, linked from the pillar pages) */
+(function(){
+  function openFromHash(){
+    var id=location.hash.slice(1); if(!id) return;
+    var el=document.getElementById(id);
+    if(el && el.matches && el.matches('details.ab-pr')){ el.open=true; setTimeout(function(){ el.scrollIntoView({block:'start'}); },60); }
+  }
+  openFromHash(); window.addEventListener('hashchange',openFromHash);
+})();

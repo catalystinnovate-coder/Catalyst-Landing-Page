@@ -664,7 +664,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" class="nav-link">About</a></li>
     <li><a href="/contact" class="nav-link active">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <a href="/book" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
   <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
@@ -678,7 +678,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <li><a href="/about" onclick="closeMobileNav()">About</a></li>
     <li><a href="/contact">Contact</a></li>
   </ul>
-  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+  <a href="/book" onclick="closeMobileNav()" class="mobile-nav-cta">Book an intro call</a>
 </div>
 <main id="main">
 
@@ -714,7 +714,7 @@ document.addEventListener('DOMContentLoaded', function() {
         </select></div>
       <div class="ct-field full"><label for="ct-message">Tell us what&#8217;s going on <i>*</i></label><textarea class="ct-input" id="ct-message" name="message" rows="6" required placeholder="What is the biggest challenge your business is facing right now?"></textarea></div>
       <div class="ct-foot">
-        <p class="ct-consent">We&#8217;ll use your details to reply to your message.</p>
+        <p class="ct-consent">We&#8217;ll use your details to reply to your message<!--gate:response_time--> and aim to reply within {{response_time}}<!--/gate:response_time-->. See our <a href="/privacy">privacy policy</a>.</p>
         <button type="submit" class="ct-submit" id="ct-submit"><span>Send message</span><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
       <p class="ct-status" id="ct-status" role="status" aria-live="polite"></p>
@@ -728,7 +728,7 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <!-- QUOTES -->
-<section class="ct-quotes" data-nav="dark" id="client-words">
+<!--gate:quote-grow-church|quote-12k-padel|quote-burgin-welch|quote-travel-with-autism|quote-wisdom-warehouse--><section class="ct-quotes" data-nav="dark" id="client-words">
   <div class="pp-wrap">
     <div class="ct-quotes-head">
       <div><p class="pp-tag">In their words</p><h2 class="pp-h2">What clients say.</h2></div>
@@ -737,9 +737,9 @@ document.addEventListener('DOMContentLoaded', function() {
         <button type="button" class="ct-arrow" data-dir="next" aria-label="Next quote" onclick="ctScroll(1)"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
     </div>
-    <div class="ct-track" id="ct-track" tabindex="0" role="region" aria-label="Client quotes"><figure class="ct-q"><blockquote>&#8220;Carmen built something we didn&#8217;t even know we needed until we had it. The systems she put in place made our growth feel manageable for the first time.&#8221;</blockquote><figcaption><div><strong>Church leadership</strong><span>Grow Church, Witbank</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><figure class="ct-q"><blockquote>&#8220;Carmen gave us exactly the energy we wanted for 12K Padel. Her content ideas were fresh, dynamic, and positioned our event as more than just a tournament &#8212; she made it an experience.&#8221;</blockquote><figcaption><div><strong>Enasio</strong><span>Founder, 12K Padel</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><figure class="ct-q"><blockquote>&#8220;Carmen captured the essence of our brand in a way we hadn&#8217;t seen before. She brought structure, clarity, and creativity to our storytelling, and the content she created performed beyond our expectations.&#8221;</blockquote><figcaption><div><strong>Maridonna W</strong><span>Founder, Burgin-Welch Designs</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><figure class="ct-q"><blockquote>&#8220;I feel like I&#8217;ve found my voice through Carmen&#8217;s work. She doesn&#8217;t just create content, she creates community.&#8221;</blockquote><figcaption><div><strong>Stephanie F</strong><span>Founder, Travel with Autism</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><figure class="ct-q"><blockquote>&#8220;Carmen brought Wisdom Warehouse to life online. She gave our social media personality, energy, and consistency, and our community really connected with the content she created.&#8221;</blockquote><figcaption><div><strong>Jamie M</strong><span>Founder, Wisdom Warehouse Miami</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure></div>
+    <div class="ct-track" id="ct-track" tabindex="0" role="region" aria-label="Client quotes"><!--gate:quote-grow-church--><figure class="ct-q"><blockquote>&#8220;Carmen built something we didn&#8217;t even know we needed until we had it. The systems she put in place made our growth feel manageable for the first time.&#8221;</blockquote><figcaption><div><strong>Church leadership</strong><span>Grow Church</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><!--/gate:quote-grow-church--><!--gate:quote-12k-padel--><figure class="ct-q"><blockquote>&#8220;Carmen gave us exactly the energy we wanted for 12K Padel. Her content ideas were fresh, dynamic, and positioned our event as more than just a tournament &#8212; she made it an experience.&#8221;</blockquote><figcaption><div><strong>Enasio</strong><span>Founder, 12K Padel</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><!--/gate:quote-12k-padel--><!--gate:quote-burgin-welch--><figure class="ct-q"><blockquote>&#8220;Carmen captured the essence of our brand in a way we hadn&#8217;t seen before. She brought structure, clarity, and creativity to our storytelling, and the content she created performed beyond our expectations.&#8221;</blockquote><figcaption><div><strong>Maridonna W</strong><span>Founder, Burgin-Welch Designs</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><!--/gate:quote-burgin-welch--><!--gate:quote-travel-with-autism--><figure class="ct-q"><blockquote>&#8220;I feel like I&#8217;ve found my voice through Carmen&#8217;s work. She doesn&#8217;t just create content, she creates community.&#8221;</blockquote><figcaption><div><strong>Stephanie F</strong><span>Founder, Travel with Autism</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><!--/gate:quote-travel-with-autism--><!--gate:quote-wisdom-warehouse--><figure class="ct-q"><blockquote>&#8220;Carmen brought Wisdom Warehouse to life online. She gave our social media personality, energy, and consistency, and our community really connected with the content she created.&#8221;</blockquote><figcaption><div><strong>Jamie M</strong><span>Founder, Wisdom Warehouse</span></div><span class="ct-mark" aria-hidden="true">&#8221;</span></figcaption></figure><!--/gate:quote-wisdom-warehouse--></div>
   </div>
-</section>
+</section><!--/gate:quote-grow-church|quote-12k-padel|quote-burgin-welch|quote-travel-with-autism|quote-wisdom-warehouse-->
 
 <!-- REACH -->
 <section class="ct-reach" id="reach">
@@ -747,6 +747,7 @@ document.addEventListener('DOMContentLoaded', function() {
     <div>
       <p class="pp-tag">Or write to us</p>
       <a class="ct-mail" href="mailto:info@thecatalystinnovation.com">info@thecatalystinnovation.com<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <ul class="ct-more"><!--gate:contact_phone--><li><a href="tel:{{contact_phone}}">{{contact_phone}}</a></li><!--/gate:contact_phone--><!--gate:contact_linkedin--><li><a href="{{contact_linkedin}}" rel="noopener" target="_blank">LinkedIn</a></li><!--/gate:contact_linkedin--><!--gate:contact_instagram--><li><a href="{{contact_instagram}}" rel="noopener" target="_blank">Instagram</a></li><!--/gate:contact_instagram--></ul>
     </div>
     <div>
       <p class="ct-alt">Prefer to pick a time and talk it through?</p>
@@ -795,13 +796,13 @@ function ctScroll(dir){
     <div class="footer-lead">
       <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
       <p class="footer-tagline">Working globally.</p>
-      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+      <a href="/book" class="btn-primary footer-cta">Book an intro call</a>
     </div>
     <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
     <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/contact">Contact</a></li></ul></div>
   </div>
   <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
-  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><a class="footer-legal" href="/privacy">Privacy policy</a><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
 </footer>
 
 <script>
@@ -879,7 +880,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let&#8217;s Talk</div>
         <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
       <button type="button" aria-label="Close" onclick="closeModal()" style="
@@ -955,11 +956,11 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
             outline:none;background:#fff;cursor:pointer;
           ">
             <option value="">Select a service area</option>
-            <option value="build">BUILD: Organisational Design & Operations</option>
-            <option value="lead">LEAD: Leadership & Culture</option>
-            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="build">Build: Organisational Design & Operations</option>
+            <option value="lead">Lead: Leadership & Culture</option>
+            <option value="grow">Grow: Marketing & Growth Strategy</option>
             <option value="intensive">The Catalyst Intensive (all three)</option>
-            <option value="unsure">Not sure yet. Let's talk.</option>
+            <option value="unsure">Not sure yet. Let&#8217;s talk.</option>
           </select>
         </div>
         <div style="margin-bottom:24px;">
@@ -988,7 +989,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
           <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:#0077FF;margin-bottom:8px;">Message Sent.</div>
-          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We&#8217;ll be in touch within 24 hours.</div>
         </div>
       </form>
     </div>
