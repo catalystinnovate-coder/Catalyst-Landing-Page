@@ -44,6 +44,7 @@ Still open:
 ## 3. Photos
 
 - **Founder photos (21):** four exported to `public/team-*.jpg` and used on About (a three-photo strip) and the Intensive shell (hero). Existing black-and-white portraits stay on the team cards.
+- **Founder photo placement (awaiting your approval):** homepage Carmen is now a new photo looking at the camera. About page hero faces and team cards use different photos from the homepage (Carmen and Maryke), and the blue banner on About now has a fourth photo, of Maryke. Once approved, the old Carmen portrait and the unused stock originals can be deleted from the repo.
 - **These are AI-generated.** For a consultancy that sells trust, that matters. I'd suggest either a small "Illustrative images" note, or replacing them with real photos when you have them. The rest of the set is unused and available.
 - **New Life Church and Grow Church case images are stock** (per you). Fine if the licence covers it; they shouldn't imply the actual congregations.
 - Case-study images: FVLN is a mockup, fine if labelled as such.
@@ -68,6 +69,7 @@ Still open:
 16. **Approval of the six articles' final text**, including author, date and read time on each. They now have their own public URLs.
 18. **Contact details to show on `/contact`, if you want them:** a phone number, office or city, and social links (LinkedIn, Instagram). Yellow Panther shows offices and socials; I only show the email, because I won't invent the rest.
 19. **A response time** to say on the contact page (e.g. "within one working day"). It currently promises nothing.
+20. **A visual for the FVLN case study hero.** It is currently an empty dark panel waiting for an image (you said you'd provide one).
 17. **New articles, as you write them:** text, author, date, pillar (Build, Lead or Grow) and format (Article, Thought piece or Framework).
 
 ## 5. Landing to booking: what I'd add
