@@ -163,7 +163,7 @@ function subscribeNewsletter() {
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
   --cobalt:#006CE7;--cobalt-on-dark:#248afe;--sky:#08C3FF;--sky-deep:#0090CC;--ink:#0F172A;--btn-end:#007BB5;--coral:#FE7234;--amber:#FEA835;
-  --cream:#FCF5EF;--white:#fffdf9;--dark:#0d0d14;--mid:#f4f6f9;
+  --cream:#FCF5EF;--white:#fffdf9;--dark:#0d0d14;--mid:#f4f6f9;--sky-pale:#EEF5FE;--cobalt-deep:#0058BD;
   --text:#0d0d14;--muted:#686f7c;--r:16px;--r-sm:10px;--r-lg:24px;
   /* text on dark surfaces, all AA (7:1 or better on --dark) */
   --on-dark-1:rgba(255,255,255,0.85);--on-dark-2:rgba(255,255,255,0.68);--on-dark-3:rgba(255,255,255,0.60);
@@ -1272,7 +1272,8 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 @media (max-width:768px){.hero{padding-top:112px}.hero .btn-primary,.hero .btn-ghost{width:100%;max-width:300px}.hero-h1{font-size:clamp(76px,22vw,128px)}}
 
 /* work strip */
-.pp-strip{background:var(--white);padding:0 0 var(--space-section)}
+.pp-strip{background:var(--white);padding:var(--space-section) 0;border-top:1px solid var(--hair)}
+.pp-strip .pp-head{margin-bottom:clamp(28px,3.4vw,48px)}
 .pp-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(var(--pp-pad),calc((100% - var(--container-max))/2)) 6px;scroll-padding-inline:max(var(--pp-pad),calc((100% - var(--container-max))/2));overscroll-behavior-x:contain}
 .pp-rail::-webkit-scrollbar{display:none}
 .pp-case{position:relative;flex:0 0 min(84vw,420px);scroll-snap-align:start;display:flex;flex-direction:column;gap:0;padding:12px 12px 28px;background:var(--cream);border:1px solid var(--hair);border-radius:var(--r-card);text-decoration:none;color:var(--ink);transition:border-color .3s var(--ease),transform .4s var(--ease)}
@@ -1295,7 +1296,8 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 @media (max-width:560px){.pp-arrow{display:none}}
 
 /* method */
-.pp-method{background:var(--cream);padding-block:var(--space-section)}
+.pp-method{background:var(--sky-pale);padding-block:var(--space-section)}
+.pp-method .pp-tag{color:var(--cobalt-deep)}
 .pp-head{margin-bottom:var(--space-head)}
 .pp-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-grid)}
 .pp-pillar{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-card);padding:12px;transition:border-color .3s var(--ease),transform .4s var(--ease)}
@@ -1556,45 +1558,6 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
   </div>
 </section>
 
-<!-- WORK STRIP -->
-<section class="pp-strip" aria-label="Selected work">
-  <div class="pp-rail" id="pp-rail" tabindex="0" role="region" aria-label="Case studies, scroll sideways">
-      <a class="pp-case" href="/work/grow-church">
-        <span class="pp-case-img"><img src="/case-grow-church.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Grow Church</span>
-        <span class="pp-case-title">Vision Into Structure. Chaos Into Clarity.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a class="pp-case" href="/work/fvln">
-        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
-        <span class="pp-case-title">Established 1954. Rebuilt.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a class="pp-case" href="/work/indigo-oak">
-        <span class="pp-case-img"><img src="/case-indigo-oak.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
-        <span class="pp-case-client">Indigo &amp; Oak</span>
-        <span class="pp-case-title">Building a Brand From Nothing.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-      <a class="pp-case" href="/work/new-life-church">
-        <span class="pp-case-img"><img src="/case-new-life-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
-        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
-        <span class="pp-case-client">New Life Church</span>
-        <span class="pp-case-title">12 People. 40+ Strong. Built to Last.</span>
-        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
-      </a>
-  </div>
-  <div class="pp-strip-foot">
-    <button type="button" class="pp-arrow" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    <a class="pp-btn pp-btn-line" href="/work">View all case studies<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-    <button type="button" class="pp-arrow" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-</section>
-
 <!-- METHOD: BUILD / LEAD / GROW -->
 <section class="pp-method" id="services">
   <div class="pp-wrap">
@@ -1647,6 +1610,51 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
   <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
   <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="width:130px" loading="lazy" decoding="async"></li></ul></div></div>
   <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="width:160px" loading="lazy" decoding="async"></li></ul></div></div>
+</section>
+
+<!-- WORK STRIP -->
+<section class="pp-strip" aria-label="Selected work">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">Case studies</p>
+      <h2 class="pp-h2">Selected work.</h2>
+    </div>
+  </div>
+  <div class="pp-rail" id="pp-rail" tabindex="0" role="region" aria-label="Case studies, scroll sideways">
+      <a class="pp-case" href="/work/grow-church">
+        <span class="pp-case-img"><img src="/case-grow-church.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Grow Church</span>
+        <span class="pp-case-title">Vision Into Structure. Chaos Into Clarity.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/fvln">
+        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
+        <span class="pp-case-title">Established 1954. Rebuilt.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/indigo-oak">
+        <span class="pp-case-img"><img src="/case-indigo-oak.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Indigo &amp; Oak</span>
+        <span class="pp-case-title">Building a Brand From Nothing.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/new-life-church">
+        <span class="pp-case-img"><img src="/case-new-life-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
+        <span class="pp-case-client">New Life Church</span>
+        <span class="pp-case-title">12 People. 40+ Strong. Built to Last.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+  </div>
+  <div class="pp-strip-foot">
+    <button type="button" class="pp-arrow" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="pp-btn pp-btn-line" href="/work">View all case studies<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="pp-arrow" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
 </section>
 
 <!-- INTRODUCING US -->
