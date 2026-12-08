@@ -960,3 +960,28 @@ textarea.ct-input{height:auto;min-height:200px;padding:22px 26px;border-radius:3
 .img-note--on-dark{color:#fff;margin-top:14px}
 
 .lg-draft{background:#EEF5FE;border:1px solid #006CE7;border-radius:12px;padding:14px 18px;margin:0 0 28px;color:#0F172A;font-size:16px;line-height:1.5}
+
+/* ── Article: single-column reading layout, centred header, pull quotes ── */
+.ar-progress{position:fixed;inset:0 0 auto 0;height:3px;z-index:120;pointer-events:none}
+.ar-progress span{display:block;height:100%;background:var(--cobalt);transform:scaleX(0);transform-origin:0 50%}
+.ar-hero{padding-bottom:clamp(12px,1.6vw,24px)}
+.ar-head.pp-wrap{max-width:54rem;display:flex;flex-direction:column;align-items:center;text-align:center}
+.ar-head .ar-back{align-self:flex-start}
+.ar-head .ix-meta{justify-content:center}
+.ar-head .ar-title{font-size:clamp(44px,6.2vw,88px);line-height:.94;max-width:14em;margin-inline:auto;margin-top:clamp(14px,1.6vw,22px);text-wrap:balance}
+.ar-head .ar-by{justify-content:center;text-align:left;margin-top:clamp(22px,2.6vw,34px)}
+.ar-art-wrap{padding-bottom:clamp(28px,3vw,48px)}
+.ar-art{aspect-ratio:21/7}
+.ar-main{padding-top:clamp(36px,4.4vw,72px)}
+.ar-body{max-width:42rem;font-size:clamp(18px,1.35vw,21px);line-height:1.8}
+.ar-body p{margin:0 0 1.5em}
+.ar-body .ar-lede{font-size:1.28em;line-height:1.55}
+.ar-body .ar-pull{margin:clamp(36px,5vw,64px) 0;padding:clamp(20px,2.6vw,32px) 0 clamp(22px,3vw,36px);border-top:4px solid var(--bar,var(--cobalt));border-bottom:1px solid var(--hair)}
+.ar-body .ar-pull::before{content:'\201C';display:block;font-family:var(--font-display);font-size:clamp(64px,7vw,96px);line-height:.55;height:.45em;color:var(--bar,var(--cobalt));margin-bottom:10px}
+.ar-body .ar-pull p{margin:0;font-family:var(--font-display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.4vw,54px);line-height:1;letter-spacing:.01em;color:var(--ink);text-wrap:balance;overflow-wrap:break-word}
+.ar-pull[data-p=build]{--bar:var(--cobalt)}
+.ar-pull[data-p=lead]{--bar:var(--coral)}
+.ar-pull[data-p=grow]{--bar:var(--amber)}
+@media (min-width:1180px){.ar-body .ar-pull{margin-inline:-5rem}}
+.ar-author{max-width:42rem}
+.ar-author-card{background:transparent;border-width:1px 0;border-radius:0;padding-inline:0}

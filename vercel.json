@@ -2,34 +2,140 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    { "source": "/grow", "destination": "/grow.html" },
-    { "source": "/build", "destination": "/build.html" },
-    { "source": "/lead", "destination": "/lead.html" },
-    { "source": "/work", "destination": "/work.html" },
-    { "source": "/insights", "destination": "/insights.html" },
-    { "source": "/about", "destination": "/about.html" },
-    { "source": "/services", "destination": "/services.html" },
-    { "source": "/contact", "destination": "/contact.html" },
-    { "source": "/intensive", "destination": "/intensive.html" },
-    { "source": "/insights/why-founders-cant-let-go", "destination": "/insights-why-founders-cant-let-go.html" },
-    { "source": "/insights/five-layer-org-design-framework", "destination": "/insights-five-layer-org-design-framework.html" },
-    { "source": "/insights/culture-fit-is-the-wrong-thing-to-hire-for", "destination": "/insights-culture-fit-is-the-wrong-thing-to-hire-for.html" },
-    { "source": "/insights/growth-problems-are-positioning-problems", "destination": "/insights-growth-problems-are-positioning-problems.html" },
-    { "source": "/insights/the-accountability-stack", "destination": "/insights-the-accountability-stack.html" },
-    { "source": "/insights/the-brand-that-grows-with-you", "destination": "/insights-the-brand-that-grows-with-you.html" },
-    { "source": "/work/grow-church", "destination": "/work-grow-church.html" },
-    { "source": "/work/fvln", "destination": "/work-fvln.html" },
-    { "source": "/work/indigo-oak", "destination": "/work-indigo-oak.html" },
-    { "source": "/work/new-life-church", "destination": "/work-new-life-church.html" },
-    { "source": "/work/sofpulse", "destination": "/work-sofpulse.html" },
-    { "source": "/work/light-bearers", "destination": "/work-light-bearers.html" },
-    { "source": "/privacy", "destination": "/privacy.html" },
-    { "source": "/terms", "destination": "/terms.html" }
+    {
+      "source": "/grow",
+      "destination": "/grow.html"
+    },
+    {
+      "source": "/build",
+      "destination": "/build.html"
+    },
+    {
+      "source": "/lead",
+      "destination": "/lead.html"
+    },
+    {
+      "source": "/work",
+      "destination": "/work.html"
+    },
+    {
+      "source": "/insights",
+      "destination": "/insights.html"
+    },
+    {
+      "source": "/insights/the-vision-is-the-person-carrying-it",
+      "destination": "/insights-the-vision-is-the-person-carrying-it.html"
+    },
+    {
+      "source": "/insights/cultural-fit-wins-in-leadership",
+      "destination": "/insights-cultural-fit-wins-in-leadership.html"
+    },
+    {
+      "source": "/insights/when-dont-you-need-plans",
+      "destination": "/insights-when-dont-you-need-plans.html"
+    },
+    {
+      "source": "/insights/a-brand-is-what-comes-to-mind",
+      "destination": "/insights-a-brand-is-what-comes-to-mind.html"
+    },
+    {
+      "source": "/insights/great-causes-weak-execution",
+      "destination": "/insights-great-causes-weak-execution.html"
+    },
+    {
+      "source": "/insights/will-ai-take-everyones-jobs",
+      "destination": "/insights-will-ai-take-everyones-jobs.html"
+    },
+    {
+      "source": "/about",
+      "destination": "/about.html"
+    },
+    {
+      "source": "/services",
+      "destination": "/services.html"
+    },
+    {
+      "source": "/contact",
+      "destination": "/contact.html"
+    },
+    {
+      "source": "/intensive",
+      "destination": "/intensive.html"
+    },
+    {
+      "source": "/work/grow-church",
+      "destination": "/work-grow-church.html"
+    },
+    {
+      "source": "/work/fvln",
+      "destination": "/work-fvln.html"
+    },
+    {
+      "source": "/work/indigo-oak",
+      "destination": "/work-indigo-oak.html"
+    },
+    {
+      "source": "/work/new-life-church",
+      "destination": "/work-new-life-church.html"
+    },
+    {
+      "source": "/work/sofpulse",
+      "destination": "/work-sofpulse.html"
+    },
+    {
+      "source": "/work/light-bearers",
+      "destination": "/work-light-bearers.html"
+    },
+    {
+      "source": "/privacy",
+      "destination": "/privacy.html"
+    },
+    {
+      "source": "/terms",
+      "destination": "/terms.html"
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/insights/the-brand-that-grows-with-you",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/growth-problems-are-positioning-problems",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/five-layer-org-design-framework",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/why-founders-cant-let-go",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/the-accountability-stack",
+      "destination": "/insights",
+      "permanent": true
+    },
+    {
+      "source": "/insights/culture-fit-is-the-wrong-thing-to-hire-for",
+      "destination": "/insights",
+      "permanent": true
+    }
   ],
   "headers": [
     {
       "source": "/(.*).html",
-      "headers": [{ "key": "Cache-Control", "value": "no-cache" }]
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-cache"
+        }
+      ]
     }
   ]
 }

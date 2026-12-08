@@ -14,7 +14,13 @@
     "intensive": false,
     "analytics": true,
     "newsletter": false,
-    "terms-reviewed": false
+    "terms-reviewed": false,
+    "article-vision": true,
+    "article-cultural-fit": true,
+    "article-plans": true,
+    "article-brand": true,
+    "article-nonprofits": true,
+    "article-ai": true
   },
   "values": {
     "calendly_url": "https://calendly.com/catalystinnovate/30min",
@@ -38,6 +44,24 @@
     ],
     "intensive": [
       "intensive.html"
+    ],
+    "article-vision": [
+      "insights-the-vision-is-the-person-carrying-it.html"
+    ],
+    "article-cultural-fit": [
+      "insights-cultural-fit-wins-in-leadership.html"
+    ],
+    "article-plans": [
+      "insights-when-dont-you-need-plans.html"
+    ],
+    "article-brand": [
+      "insights-a-brand-is-what-comes-to-mind.html"
+    ],
+    "article-nonprofits": [
+      "insights-great-causes-weak-execution.html"
+    ],
+    "article-ai": [
+      "insights-will-ai-take-everyones-jobs.html"
     ]
   },
   "rewriteWhenOff": {
