@@ -98,10 +98,11 @@
       b.type = 'button'; b.className = 'bk-day' + (key === today ? ' is-today' : '');
       b.setAttribute('data-key', key);
       b.setAttribute('aria-pressed', String(key === state.day));
-      b.setAttribute('aria-label', full + (n ? ', ' + plural(n, 'time') + ' available' : ', closed'));
+      
       if (!n) b.disabled = true;
       b.innerHTML = '<span class="d-wd"></span><span class="d-n"></span><span class="d-s"></span>';
       b.children[0].textContent = f; b.children[1].textContent = d; b.children[2].textContent = n ? 'Open' : 'Closed';
+      var sr = document.createElement('span'); sr.className = 'bk-sr'; sr.textContent = ', ' + full + (n ? ', ' + plural(n, 'time') + ' available' : ''); b.appendChild(sr);
       frag.appendChild(b);
     }
     els.days.innerHTML = ''; els.days.appendChild(frag);

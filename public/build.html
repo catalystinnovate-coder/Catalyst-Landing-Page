@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Build: Organisational Design and Operations | Catalyst</title>
 <meta name="description" content="Organisational design, operational systems, financial controls, hiring frameworks, and fractional COO support for founder-led businesses ready to scale without breaking.">
@@ -529,10 +531,27 @@ function openModal(tab, service) {
   setTimeout(function () { panel.focus({ preventScroll: true }); }, 60);
   if (!modal.__trap) {
     modal.__trap = 1;
+    var focusables = function () {
+      return [].filter.call(modal.querySelectorAll('button,[href],input,select,textarea,iframe'), function (el) {
+        return !el.hasAttribute('data-trap') && el.type !== 'hidden' && el.tabIndex >= 0 && el.offsetParent !== null;
+      });
+    };
+    // sentinels catch focus that leaves the pop-up through the booking iframe (key events inside an iframe never reach us)
+    var sentinel = function (kind) {
+      var s = document.createElement('span');
+      s.tabIndex = 0; s.setAttribute('data-trap', kind);
+      s.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);';
+      s.addEventListener('focus', function () {
+        var f = focusables(); if (!f.length) return;
+        (kind === 'end' ? f[0] : f[f.length - 1]).focus();
+      });
+      return s;
+    };
+    modal.insertBefore(sentinel('start'), modal.firstChild);
+    modal.appendChild(sentinel('end'));
     modal.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
-      var f = [].filter.call(modal.querySelectorAll('button,[href],input,select,textarea,iframe'), function (el) { return el.type !== 'hidden' && el.tabIndex >= 0 && el.offsetParent !== null; });
-      if (!f.length) return;
+      var f = focusables(); if (!f.length) return;
       var a = f[0], z = f[f.length - 1], cur = document.activeElement;
       if (e.shiftKey && (cur === a || cur === panel)) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
@@ -648,7 +667,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav" aria-label="Main">
-  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
+  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="aspect-ratio:750.000/383.040;height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="aspect-ratio:750.000/383.040;height:48px;width:auto;"></a>
   <ul class="nav-links">
     <li class="nav-indicator" aria-hidden="true"></li>
     <li class="has-dropdown lnk-services">
@@ -675,7 +694,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
 <!-- fullscreen mobile overlay -->
-<div class="mobile-nav-overlay" id="mobile-nav">
+<div class="mobile-nav-overlay" id="mobile-nav" role="navigation" aria-label="Mobile menu">
   <div class="mobile-nav-tag">Catalyst Innovation Solutions</div>
   <ul class="mobile-nav-links">
     <li><a href="/services" onclick="closeMobileNav()">Services</a></li>
@@ -918,8 +937,8 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- pg:who -->
 <section class="pp-who" aria-label="Who we work with">
   <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
-  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="width:130px" loading="lazy" decoding="async"></li></ul></div></div>
-  <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="width:160px" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="aspect-ratio:405/520;width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="aspect-ratio:520/96;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="aspect-ratio:520/359;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="aspect-ratio:520/173;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="aspect-ratio:520/290;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="aspect-ratio:520/102;width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="aspect-ratio:520/264;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="aspect-ratio:520/334;width:130px" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="aspect-ratio:520/410;width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="aspect-ratio:520/373;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="aspect-ratio:520/155;width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="aspect-ratio:520/361;width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="aspect-ratio:520/119;width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="aspect-ratio:520/239;width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="aspect-ratio:519/520;width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="aspect-ratio:520/150;width:160px" loading="lazy" decoding="async"></li></ul></div></div>
 </section>
 <section class="related-section">
   <div class="section-tag"><span class="dot-sm"></span> Related Services</div>

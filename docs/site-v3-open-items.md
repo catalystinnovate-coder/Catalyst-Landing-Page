@@ -70,6 +70,7 @@ Still open:
 18. **Contact details to show on `/contact`, if you want them:** a phone number, office or city, and social links (LinkedIn, Instagram). Yellow Panther shows offices and socials; I only show the email, because I won't invent the rest.
 19. **A response time** to say on the contact page (e.g. "within one working day"). It currently promises nothing.
 20. **A visual for the FVLN case study hero.** It is currently an empty dark panel waiting for an image (you said you'd provide one).
+21. **A proper favicon / square brand mark** (the current one is the profile picture, unreadable at tab size).
 17. **New articles, as you write them:** text, author, date, pillar (Build, Lead or Grow) and format (Article, Thought piece or Framework).
 
 ## 5. Landing to booking: what I'd add
@@ -130,8 +131,16 @@ Ordered by effect. Most are small and use content we already have.
 2. **Case-study hero images are empty dark panels** (an image slot waiting for real visuals). Needs images from you.
 3. ~~Stale files~~ **Deleted on `site-v3`** (own commit, easy to revert): `public/index.html` and the root `about.html`, `build.html`, `grow.html`, `lead.html`, `work.html`, `insights.html`. The built site is byte-identical with and without them. The old React files (`App.tsx`, `components/`, `index.tsx`, `types.ts`) are also unused by the homepage; left alone for now.
 4. The contact pop-up code is copy-pasted into 20 files. Works, but any change needs 20 edits.
-5. **Not tested:** Safari, a real phone, a Lighthouse score, screen readers.
+5. **Now tested (second pass):** see 5f below. Still not tested: real iPhone/Android hardware, VoiceOver/NVDA with a human, and a Lighthouse run on the Vercel preview (my local server has no compression or caching, so speed scores here are pessimistic).
 6. The gate still warns "no empty state" (the pop-up's send form) and some off-scale radii (2 to 24px) in the older pages. Cosmetic.
+
+## 5f. Second test pass (Safari engine, axe, Lighthouse)
+
+- **Safari (WebKit, the real Safari engine) and iPhone emulation:** all 21 pages load with no script errors, failed requests, overflow or broken images. Hamburger, contact pop-up, Services dropdown, Services tab pill, reduced-motion all work. Safari does not Tab to links by default (Option+Tab), which is normal Safari behaviour, not a site bug.
+- **Fixed from this pass:** the contact pop-up let keyboard focus escape through the booking iframe (fixed with focus sentinels, tested in WebKit and Chromium); booking calendar day buttons failed WCAG label-in-name; the mobile menu sat outside any landmark; added a favicon and Apple icon (stand-in made from your profile picture, see list item below); reserved image sizes so images can't cause layout jumps; homepage charset tag moved to the top; generic "Learn more" link on Services renamed "See the Intensive"; `/book` removed from the sitemap (it is noindex).
+- **axe-core (WCAG 2.2 AA + best practice):** 0 violations on all 21 pages at desktop and phone widths.
+- **Lighthouse (local server):** Accessibility 100, Best Practices 100, SEO 100 on every page except `/book` (69, because it is deliberately `noindex` until you give hours; remove the noindex and add it back to the sitemap then). Performance 56 to 92.
+- **Still open, needs your yes:** desktop performance is held back by layout shift (up to 0.28 on Services) caused by the **Google-hosted fonts (Bebas Neue and Barlow Condensed) swapping in after first paint**. Proven by blocking them: shift drops to about 0. Proper fix is to host those two font files ourselves (about five small files, both free open-licence fonts), which also removes a render-blocking call to Google. Not done yet.
 
 ## 6. Booking (`/book`)
 

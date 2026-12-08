@@ -2,6 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Accountability Stack | Catalyst Insights</title>
 <meta name="description" content="Accountability comes from clarity. When people are unclear on what they own, they default to checking with you. This framework fixes that by designing accountability into the structure, not policing it after the fact.">
@@ -501,10 +503,27 @@ function openModal(tab, service) {
   setTimeout(function () { panel.focus({ preventScroll: true }); }, 60);
   if (!modal.__trap) {
     modal.__trap = 1;
+    var focusables = function () {
+      return [].filter.call(modal.querySelectorAll('button,[href],input,select,textarea,iframe'), function (el) {
+        return !el.hasAttribute('data-trap') && el.type !== 'hidden' && el.tabIndex >= 0 && el.offsetParent !== null;
+      });
+    };
+    // sentinels catch focus that leaves the pop-up through the booking iframe (key events inside an iframe never reach us)
+    var sentinel = function (kind) {
+      var s = document.createElement('span');
+      s.tabIndex = 0; s.setAttribute('data-trap', kind);
+      s.style.cssText = 'position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);';
+      s.addEventListener('focus', function () {
+        var f = focusables(); if (!f.length) return;
+        (kind === 'end' ? f[0] : f[f.length - 1]).focus();
+      });
+      return s;
+    };
+    modal.insertBefore(sentinel('start'), modal.firstChild);
+    modal.appendChild(sentinel('end'));
     modal.addEventListener('keydown', function (e) {
       if (e.key !== 'Tab') return;
-      var f = [].filter.call(modal.querySelectorAll('button,[href],input,select,textarea,iframe'), function (el) { return el.type !== 'hidden' && el.tabIndex >= 0 && el.offsetParent !== null; });
-      if (!f.length) return;
+      var f = focusables(); if (!f.length) return;
       var a = f[0], z = f[f.length - 1], cur = document.activeElement;
       if (e.shiftKey && (cur === a || cur === panel)) { e.preventDefault(); z.focus(); }
       else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
@@ -620,7 +639,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <a class="skip-link" href="#main">Skip to content</a>
 
 <nav class="site-nav" aria-label="Main">
-  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
+  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="aspect-ratio:750.000/383.040;height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="aspect-ratio:750.000/383.040;height:48px;width:auto;"></a>
   <ul class="nav-links">
     <li class="nav-indicator" aria-hidden="true"></li>
     <li class="has-dropdown lnk-services">
@@ -647,7 +666,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <span class="nav-progress" aria-hidden="true"></span>
 </nav>
 <!-- fullscreen mobile overlay -->
-<div class="mobile-nav-overlay" id="mobile-nav">
+<div class="mobile-nav-overlay" id="mobile-nav" role="navigation" aria-label="Mobile menu">
   <div class="mobile-nav-tag">Catalyst Innovation Solutions</div>
   <ul class="mobile-nav-links">
     <li><a href="/services" onclick="closeMobileNav()">Services</a></li>
