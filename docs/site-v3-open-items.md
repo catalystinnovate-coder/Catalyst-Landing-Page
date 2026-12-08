@@ -29,26 +29,34 @@ Branch: `site-v3` (not merged, live site untouched). Updated after the PDF case 
 - **Can't replace** the founders' photos on Home and About without real photos (item 40). Each group has a small "Illustrative images" note under it.
 - Not AI: the FVLN card is a mockup (labelled); New Life and Grow Church case images are stock (licence still to confirm, item 24).
 
+## A2. Latest (8 December, later)
+- **Calendly confirmed:** `https://calendly.com/catalystinnovate/30min`, event "Intro call", first question a dropdown "What's it about?" (Grow, Lead, Build, Intensive, Not sure yet). **Tested on the real Calendly page:** `?a1=Grow`, `Lead`, `Build`, `Intensive` and `Not sure yet` each fill the dropdown correctly; with no parameter it shows "Select...". Build, Lead and Grow pages send their own name, Intensive links send Intensive, everything else sends nothing. Nothing was booked in testing.
+- **Web Analytics:** Vercel's script is in all 20 built pages (`/_vercel/insights/script.js`); Vercel reports it enabled.
+- **SofPulse and Light Bearers case pages are live** (both switches on). The Light Bearers AI-integration lines stay off (item 13). The industry count on About is 8 again.
+- **Jamie M. quote (Wisdom Warehouse) is live** on Work and Contact: "Jamie M.", Founder, Wisdom Warehouse. The other four quotes are still off.
+- **Registered address** is in the privacy policy. There is still no Terms page, and the legal name is still blank.
+- Fixed: the Work page said "4 case studies" while showing six; the count is now worked out on load.
+
 ## B. Switches: `site-gates.json`
 One file controls everything still waiting on you. **Change a value, commit, push; the next build applies it.** Anything that is off is removed from the built pages (not just hidden). To review everything locally with all switches on: `npm run build && node scripts/apply-gates.mjs dist --all`.
 
 | Switch | Controls | Now |
 |---|---|---|
-| `sofpulse` | SofPulse case page, Work card, logo on the client wall, sitemap | off (permission) |
-| `lightbearers` | Light Bearers case page, Work card, sitemap | off (permission) |
+| `sofpulse` | SofPulse case page, Work card, logo on the client wall, sitemap | **on** (permission given 8 Dec) |
+| `lightbearers` | Light Bearers case page, Work card, sitemap | **on** (permission given 8 Dec) |
 | `lightbearers-ai` | the AI-integration mentions on the Light Bearers page | off (item 13) |
-| `quote-grow-church`, `quote-12k-padel`, `quote-burgin-welch`, `quote-travel-with-autism`, `quote-wisdom-warehouse` | each client quote on Work and Contact; the whole quotes section shows once any one is on | all off (items 2 and 3) |
+| `quote-grow-church`, `quote-12k-padel`, `quote-burgin-welch`, `quote-travel-with-autism`, `quote-wisdom-warehouse` | each client quote on Work and Contact; the whole quotes section shows once any one is on | Wisdom Warehouse **on** ("Jamie M.", Founder); the other four off (items 2 and 3) |
 | `origin-story` | the "We sat in the seat" text on About (the photo banner stays) | off (item 9) |
 | `newsletter` | the newsletter sign-up on Insights, and the newsletter lines in the privacy policy | **off at launch** (Formspree ID `myejzvkp` is already set) |
 | `newsletter-cadence` | the "one piece of thinking per month" promise | off (item 20) |
 | `intensive` | the `/intensive` page. Off: every Intensive link opens the Calendly pop-up instead | off (item 31) |
 | `analytics` | Vercel Web Analytics on the production build | on |
-| value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | blank |
+| value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | `https://calendly.com/catalystinnovate/30min` (confirmed) |
 | values `formspree_contact`, `formspree_newsletter` | the two form endpoints | contact `mzedajbl`, newsletter `myejzvkp` |
 | value `response_time` | "aim to reply within ..." on Contact (item 15) | blank |
 | values `contact_phone`, `contact_linkedin`, `contact_instagram` | extra contact details on Contact (item 19); no city, per the no-location rule | blank |
 | values `year_grow_church`, `year_new_life` | the year shown on those case cards and pages (item 14) | blank |
-| values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | blank |
+| values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | address set (60 Via Firenze, Lombardy Estate, Shere, Pretoria, Gauteng, 0081); name blank |
 
 ## C. What I need from you now
 1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.

@@ -2,7 +2,7 @@
    Without JavaScript the link simply opens the Calendly page. data-book carries the pillar so it can pre-fill the first question. */
 (function () {
   var loading = null;
-  var names = { build: 'Build', lead: 'Lead', grow: 'Grow', intensive: 'The Catalyst Intensive' };
+  var names = { build: 'Build', lead: 'Lead', grow: 'Grow', intensive: 'Intensive' };
   function load() {
     if (window.Calendly) return Promise.resolve();
     if (loading) return loading;

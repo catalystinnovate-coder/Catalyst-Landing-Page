@@ -1,14 +1,14 @@
 {
   "_readme": "ONE FILE FOR EVERYTHING STILL WAITING ON A DECISION. Change a value, commit, push: the next build applies it. 'gates' are on/off switches (true = show). 'values' are text you supply; a value that is not empty switches its matching block on and fills in the text. Nothing here is guessed: anything off is removed from the built pages, not just hidden.",
   "gates": {
-    "sofpulse": false,
-    "lightbearers": false,
+    "sofpulse": true,
+    "lightbearers": true,
     "lightbearers-ai": false,
     "quote-grow-church": false,
     "quote-12k-padel": false,
     "quote-burgin-welch": false,
     "quote-travel-with-autism": false,
-    "quote-wisdom-warehouse": false,
+    "quote-wisdom-warehouse": true,
     "origin-story": false,
     "newsletter-cadence": false,
     "intensive": false,
@@ -16,7 +16,7 @@
     "newsletter": false
   },
   "values": {
-    "calendly_url": "",
+    "calendly_url": "https://calendly.com/catalystinnovate/30min",
     "formspree_contact": "mzedajbl",
     "formspree_newsletter": "myejzvkp",
     "response_time": "",
@@ -26,7 +26,7 @@
     "year_grow_church": "",
     "year_new_life": "",
     "legal_name": "",
-    "legal_address": ""
+    "legal_address": "60 Via Firenze, Lombardy Estate, Shere, Pretoria, Gauteng, 0081, South Africa"
   },
   "filesWhenOff": {
     "sofpulse": [

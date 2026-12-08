@@ -786,7 +786,7 @@ document.addEventListener('DOMContentLoaded', function() {
         <button type="button" class="pg-pill" aria-pressed="false" onclick="filterWork('lead',this)">Lead</button>
         <button type="button" class="pg-pill" aria-pressed="false" onclick="filterWork('grow',this)">Grow</button>
       </div>
-      <span class="pg-count" id="work-count" role="status" aria-live="polite">4 case studies</span>
+      <span class="pg-count" id="work-count" role="status" aria-live="polite"></span>
     </div>
     <div class="wk-grid" id="cases-list" style="margin-top:clamp(24px,3vw,40px)">
 <a class="wk-card" href="/work/grow-church" data-tags="build lead grow"><div class="wk-img"><img src="/case-grow-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></div><div class="wk-body"><div class="wk-meta"><span class="wk-num">01<!--gate:year_grow_church--> / {{year_grow_church}}<!--/gate:year_grow_church--></span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul></div><p class="wk-client">Grow Church</p><h2 class="wk-title">Vision Into Structure. Chaos Into Clarity.</h2><p class="wk-desc">End-to-end church transformation, from creative direction and communications strategy to organisational design and team scaling across multiple campuses.</p><div class="wk-stats"><div class="wk-stat"><b>40+</b><span>Campaigns Led</span></div><div class="wk-stat"><b>4+</b><span>Staff Hired</span></div><div class="wk-stat"><b>Multi</b><span>Campus Model</span></div></div><div class="wk-foot"><span>View case study</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
@@ -822,7 +822,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <!--gate:quote-12k-padel--><figure class="pg-quote"><blockquote>&#8220;Carmen gave us exactly the energy we wanted for 12K Padel. Her content ideas were fresh, dynamic, and positioned our event as more than just a tournament &#8212; she made it an experience.&#8221;</blockquote><figcaption><strong>Enasio</strong><span>Founder, 12K Padel</span></figcaption></figure><!--/gate:quote-12k-padel-->
       <!--gate:quote-burgin-welch--><figure class="pg-quote"><blockquote>&#8220;Carmen captured the essence of our brand in a way we hadn&#8217;t seen before. She brought structure, clarity, and creativity to our storytelling, and the content she created performed beyond our expectations.&#8221;</blockquote><figcaption><strong>Maridonna W</strong><span>Founder, Burgin-Welch Designs</span></figcaption></figure><!--/gate:quote-burgin-welch-->
       <!--gate:quote-travel-with-autism--><figure class="pg-quote"><blockquote>&#8220;I feel like I&#8217;ve found my voice through Carmen&#8217;s work. She doesn&#8217;t just create content, she creates community.&#8221;</blockquote><figcaption><strong>Stephanie F</strong><span>Founder, Travel with Autism</span></figcaption></figure><!--/gate:quote-travel-with-autism-->
-      <!--gate:quote-wisdom-warehouse--><figure class="pg-quote"><blockquote>&#8220;Carmen brought Wisdom Warehouse to life online. She gave our social media personality, energy, and consistency, and our community really connected with the content she created.&#8221;</blockquote><figcaption><strong>Jamie M</strong><span>Founder, Wisdom Warehouse</span></figcaption></figure><!--/gate:quote-wisdom-warehouse-->
+      <!--gate:quote-wisdom-warehouse--><figure class="pg-quote"><blockquote>&#8220;Carmen brought Wisdom Warehouse to life online. She gave our social media personality, energy, and consistency, and our community really connected with the content she created.&#8221;</blockquote><figcaption><strong>Jamie M.</strong><span>Founder, Wisdom Warehouse</span></figcaption></figure><!--/gate:quote-wisdom-warehouse-->
     </div>
   </div>
 </section><!--/gate:quote-grow-church|quote-12k-padel|quote-burgin-welch|quote-travel-with-autism|quote-wisdom-warehouse-->
@@ -879,6 +879,8 @@ function filterWork(tag,btn){
   document.getElementById('work-count').textContent=n+' case stud'+(n===1?'y':'ies');
   document.getElementById('work-empty').hidden=n>0;
 }
+
+filterWork('all',document.querySelector('.pg-pill[aria-pressed="true"]'));
 
 /* ── WORK PAGE HERO CANVAS ── */
 (function(){
