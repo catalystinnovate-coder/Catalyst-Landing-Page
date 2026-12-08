@@ -474,12 +474,18 @@ footer{
 </style>
 <script>
 /* Modal functions — defined early */
-function openModal(tab) {
+function openModal(tab, service) {
   const modal = document.getElementById('contact-modal');
   const panel = document.getElementById('modal-panel');
   if (!modal || !panel) return;
   modal.style.display = 'flex';
   switchTab(tab === 'form' ? 'form' : 'cal');
+  // optional: pre-select the service area (e.g. openModal('form', 'intensive')); a later plain open clears our preset
+  const svc = modal.querySelector('select[name="service"]');
+  if (svc) {
+    if (service) { svc.value = service; svc.dataset.preset = '1'; }
+    else if (svc.dataset.preset) { svc.value = ''; delete svc.dataset.preset; }
+  }
   document.body.style.overflow = 'hidden';
   // force reflow then animate
   panel.style.transition = 'none';
@@ -892,6 +898,12 @@ document.addEventListener('DOMContentLoaded', function() {
 </section>
 
 <!-- CTA -->
+<!-- pg:who -->
+<section class="pp-who" aria-label="Who we work with">
+  <div class="pp-wrap"><h2 class="pp-h3">Who we work with</h2></div>
+  <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="width:130px" loading="lazy" decoding="async"></li></ul></div></div>
+  <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="width:160px" loading="lazy" decoding="async"></li></ul></div></div>
+</section>
 <section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="reveal">
@@ -1123,6 +1135,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 @keyframes spin { to { transform:rotate(360deg); } }
 #contact-modal.open { display:flex; }
 </style>
+<script src="/pages.js"></script>
 <script src="/chrome.js"></script>
 </body>
 </html>

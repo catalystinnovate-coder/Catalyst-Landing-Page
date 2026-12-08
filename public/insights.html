@@ -527,12 +527,18 @@ body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--text);o
 </style>
 <script>
 /* Modal functions — defined early */
-function openModal(tab) {
+function openModal(tab, service) {
   const modal = document.getElementById('contact-modal');
   const panel = document.getElementById('modal-panel');
   if (!modal || !panel) return;
   modal.style.display = 'flex';
   switchTab(tab === 'form' ? 'form' : 'cal');
+  // optional: pre-select the service area (e.g. openModal('form', 'intensive')); a later plain open clears our preset
+  const svc = modal.querySelector('select[name="service"]');
+  if (svc) {
+    if (service) { svc.value = service; svc.dataset.preset = '1'; }
+    else if (svc.dataset.preset) { svc.value = ''; delete svc.dataset.preset; }
+  }
   document.body.style.overflow = 'hidden';
   // force reflow then animate
   panel.style.transition = 'none';
@@ -988,6 +994,32 @@ document.addEventListener('DOMContentLoaded', function() {
 </div>
 
 <!-- NEWSLETTER -->
+<!-- pg:three -->
+<section class="pg-three">
+  <div class="pp-wrap">
+    <div class="pp-head"><p class="pp-tag">The three ways</p><h2 class="pp-h2">Where to start.</h2></div>
+    <div class="related-grid pg-three-grid">
+      <a href="/build" class="related-card build">
+        <div class="related-service-tag">Internal Engine</div>
+        <div class="related-service-name">BUILD</div>
+        <p class="related-service-desc">Structure, systems, financial controls, and the operational infrastructure that lets a business scale without breaking.</p>
+        <div class="related-arrow">Explore BUILD &#8594;</div>
+      </a>
+      <a href="/lead" class="related-card lead">
+        <div class="related-service-tag">Human Layer</div>
+        <div class="related-service-name">LEAD</div>
+        <p class="related-service-desc">Management frameworks, leadership development, culture architecture, and accountability systems for the people running your structure.</p>
+        <div class="related-arrow">Explore LEAD &#8594;</div>
+      </a>
+      <a href="/grow" class="related-card grow">
+        <div class="related-service-tag">External Engine</div>
+        <div class="related-service-name">GROW</div>
+        <p class="related-service-desc">Brand positioning, go-to-market strategy, and growth architecture for businesses ready to move with intention.</p>
+        <div class="related-arrow">Explore GROW &#8594;</div>
+      </a>
+    </div>
+  </div>
+</section>
 <section class="newsletter" data-nav="dark" id="contact">
   <div class="newsletter-inner">
     <div class="newsletter-tag">Stay Sharp</div>
@@ -1503,6 +1535,7 @@ function subscribeNewsletter() {
 @keyframes spin { to { transform:rotate(360deg); } }
 #contact-modal.open { display:flex; }
 </style>
+<script src="/pages.js"></script>
 <script src="/chrome.js"></script>
 </body>
 </html>
