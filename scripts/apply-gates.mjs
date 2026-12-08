@@ -82,6 +82,12 @@ for (const file of walk(dir)) {
     s = s.replace('</body>', ANALYTICS + '</body>');
   }
 
+  // 5b. Metricool tracking pixel (set values.metricool to the hash; empty = off). Production build only.
+  const mhash = (values.metricool || '').trim();
+  if (!NO_ANALYTICS && mhash && /^[a-f0-9]+$/i.test(mhash) && file.endsWith('.html') && !s.includes('tracker.metricool.com')) {
+    s = s.replace('</body>', `<img src="https://tracker.metricool.com/c3po.jpg?hash=${mhash}" alt="" width="1" height="1" aria-hidden="true" style="position:absolute;width:1px;height:1px;border:0;opacity:0;pointer-events:none">\n</body>`);
+  }
+
   if (s !== before) fs.writeFileSync(file, s);
 }
 

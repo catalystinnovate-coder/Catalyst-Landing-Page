@@ -5,9 +5,9 @@
     "lightbearers": true,
     "lightbearers-ai": false,
     "quote-grow-church": false,
-    "quote-12k-padel": false,
-    "quote-burgin-welch": false,
-    "quote-travel-with-autism": false,
+    "quote-12k-padel": true,
+    "quote-burgin-welch": true,
+    "quote-travel-with-autism": true,
     "quote-wisdom-warehouse": true,
     "origin-story": false,
     "newsletter-cadence": false,
@@ -33,7 +33,8 @@
     "year_grow_church": "",
     "year_new_life": "",
     "legal_name": "Catalyst Innovation Solutions",
-    "legal_address": "Pretoria, Gauteng, South Africa"
+    "legal_address": "Pretoria, Gauteng, South Africa",
+    "metricool": "385383c594ce7fec46931e760f395b5"
   },
   "filesWhenOff": {
     "sofpulse": [

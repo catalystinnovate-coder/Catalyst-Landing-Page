@@ -249,3 +249,8 @@ Ordered by effect. Most are small and use content we already have.
 - The article pop-up and the contact pop-up are older components, next to restyle.
 - Client logos on the Work page are rendered in ink; the source files are white, made for the cobalt band. If you have dark versions, send them.
 - Reduced-motion and Safari/iOS testing is by code and Chrome only. Needs a pass on a real iPhone before launch.
+
+
+## Update 9 Dec 2026
+- Quotes ON: Enasio (Founder, 12K Padel), Maridonna W (Founder and CEO, Burgin-Welch Designs), Stephanie F (Founder and CEO, Travel with Autism). Grow Church "Church leadership" stays removed (user's earlier decision).
+- Metricool tracking pixel added to every page via `values.metricool` in site-gates.json (empty = off). Privacy policy lists Metricool (gated on the same value).
