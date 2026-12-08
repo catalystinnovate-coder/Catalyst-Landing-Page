@@ -617,7 +617,7 @@ async function submitForm(e) {
     success.style.display = 'block';
     form.reset();
   } catch (ex) {
-    err.textContent = 'Something went wrong sending your message. Please email info@thecatalystinnovation.com directly.';
+    err.textContent = 'Something went wrong sending your message. Please email hello@thecatalystinnovation.com directly.';
     err.style.display = 'block';
     btn.disabled = false;
     btn.textContent = label;
@@ -694,24 +694,24 @@ document.addEventListener('DOMContentLoaded', function() {
 
     <h2>Who we are</h2>
     <p>This website is run by Catalyst Innovation Solutions (&#8220;Catalyst&#8221;, &#8220;we&#8221;, &#8220;us&#8221;). We are the party responsible for the personal information described below.<!--gate:legal_name--> Our registered name is {{legal_name}}.<!--/gate:legal_name--><!--gate:legal_address--> Our registered address is {{legal_address}}.<!--/gate:legal_address--></p>
-    <p>You can reach us about anything in this policy at <a href="mailto:info@thecatalystinnovation.com">info@thecatalystinnovation.com</a>.</p>
+    <p>You can reach us about anything in this policy at <a href="mailto:hello@thecatalystinnovation.com">hello@thecatalystinnovation.com</a>.</p>
 
     <h2>What we collect, and why</h2>
     <ul>
       <li><strong>Contact form.</strong> Your first name, last name, email address, company, what you are looking for, and your message. We use it to reply to you and to talk about working together.</li>
       <li><strong>Booking an intro call.</strong> Calendly collects the details you enter (such as your name, email address and the time you choose) and shares them with us so we can hold the call.</li>
-      <li><strong>Newsletter.</strong> Your email address, only if you subscribe. We use it to send you our writing. You can unsubscribe at any time.</li>
-      <li><strong>Website analytics.</strong> We measure how the site is used with Vercel Web Analytics: which pages are visited, where visitors came from, and the country, device and browser they use. As Vercel describes it, this does not use cookies and does not follow you across other websites. It is not used to identify you personally.</li>
+<!--gate:newsletter-->      <li><strong>Newsletter.</strong> Your email address, only if you subscribe. We use it to send you our writing. You can unsubscribe at any time.</li>
+<!--/gate:newsletter-->      <li><strong>Website analytics.</strong> We measure how the site is used with Vercel Web Analytics: which pages are visited, where visitors came from, and the country, device and browser they use. As Vercel describes it, this does not use cookies and does not follow you across other websites. It is not used to identify you personally.</li>
     </ul>
     <p>We do not sell your information and we do not use it for automated decisions about you.</p>
 
     <h2>On what basis we use it</h2>
-    <p>Where the law asks for a basis: we answer your enquiry and arrange calls you ask for because you have asked us to (taking steps at your request, before a possible agreement). We send the newsletter because you subscribed (your consent). We measure site use to keep the site working well and to understand what is useful (our legitimate interest in running a good website).</p>
+    <p>Where the law asks for a basis: we answer your enquiry and arrange calls you ask for because you have asked us to (taking steps at your request, before a possible agreement).<!--gate:newsletter--> We send the newsletter because you subscribed (your consent).<!--/gate:newsletter--> We measure site use to keep the site working well and to understand what is useful (our legitimate interest in running a good website).</p>
 
     <h2>Who handles it for us</h2>
     <p>We use a small number of providers to run the site. Each handles your information only to provide its service to us.</p>
     <ul>
-      <li><strong>Formspree</strong> receives what you submit in our contact and newsletter forms, and passes it to our inbox.</li>
+      <li><strong>Formspree</strong> receives what you submit in our contact form<!--gate:newsletter--> and newsletter form<!--/gate:newsletter-->, and passes it to our inbox.</li>
       <li><strong>Calendly</strong> runs our call scheduling. It loads only when you click a button to book a call; at that point Calendly receives the details you enter and may set its own cookies. Calendly&#8217;s own privacy policy applies to that part.</li>
       <li><strong>Vercel</strong> hosts this website and provides Vercel Web Analytics.</li>
     </ul>
@@ -722,13 +722,13 @@ document.addEventListener('DOMContentLoaded', function() {
     <p>We do not set cookies ourselves. The booking pop-up loads Calendly, which may set cookies for its own scheduling service. You can block cookies in your browser settings.</p>
 
     <h2>How long we keep it</h2>
-    <p>We keep your information only as long as we need it for the purpose you gave it for, and for ordinary business records. Newsletter addresses are kept until you unsubscribe. If you ask us to delete your information, we will, unless the law requires us to keep it.</p>
+    <p>We keep your information only as long as we need it for the purpose you gave it for, and for ordinary business records.<!--gate:newsletter--> Newsletter addresses are kept until you unsubscribe.<!--/gate:newsletter--> If you ask us to delete your information, we will, unless the law requires us to keep it.</p>
 
     <h2>Keeping it safe</h2>
     <p>We take reasonable steps to protect your information, including limiting who can see form submissions and relying on providers that secure their services. No method of sending information over the internet is completely secure, so we cannot promise absolute security.</p>
 
     <h2>Your rights</h2>
-    <p>Depending on where you live, you can ask us to tell you what we hold about you, correct it, delete it, limit or stop how we use it, or give you a copy. You can withdraw consent at any time, for example by unsubscribing. To do any of this, email <a href="mailto:info@thecatalystinnovation.com">info@thecatalystinnovation.com</a>. We will reply as soon as we reasonably can.</p>
+    <p>Depending on where you live, you can ask us to tell you what we hold about you, correct it, delete it, limit or stop how we use it, or give you a copy. You can withdraw consent at any time, for example by unsubscribing. To do any of this, email <a href="mailto:hello@thecatalystinnovation.com">hello@thecatalystinnovation.com</a>. We will reply as soon as we reasonably can.</p>
     <p>If you are not happy with how we have handled your information, you can complain to the data protection authority where you live. In South Africa that is the Information Regulator. In the UK it is the Information Commissioner&#8217;s Office. In the European Union it is your national data protection authority.</p>
 
     <h2>Children</h2>
@@ -932,8 +932,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           Send Message
         </button>
         <div style="text-align:center;margin-top:14px;">
-          <a href="mailto:info@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
-            Or email us directly at info@thecatalystinnovation.com
+          <a href="mailto:hello@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
+            Or email us directly at hello@thecatalystinnovation.com
           </a>
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">

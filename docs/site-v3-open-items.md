@@ -39,11 +39,12 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | `lightbearers-ai` | the AI-integration mentions on the Light Bearers page | off (item 13) |
 | `quote-grow-church`, `quote-12k-padel`, `quote-burgin-welch`, `quote-travel-with-autism`, `quote-wisdom-warehouse` | each client quote on Work and Contact; the whole quotes section shows once any one is on | all off (items 2 and 3) |
 | `origin-story` | the "We sat in the seat" text on About (the photo banner stays) | off (item 9) |
+| `newsletter` | the newsletter sign-up on Insights, and the newsletter lines in the privacy policy | **off at launch** (Formspree ID `myejzvkp` is already set) |
 | `newsletter-cadence` | the "one piece of thinking per month" promise | off (item 20) |
 | `intensive` | the `/intensive` page. Off: every Intensive link opens the Calendly pop-up instead | off (item 31) |
 | `analytics` | Vercel Web Analytics on the production build | on |
 | value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | blank |
-| values `formspree_contact`, `formspree_newsletter` | the two form endpoints (blank: both use the current form) | blank |
+| values `formspree_contact`, `formspree_newsletter` | the two form endpoints | contact `mzedajbl`, newsletter `myejzvkp` |
 | value `response_time` | "aim to reply within ..." on Contact (item 15) | blank |
 | values `contact_phone`, `contact_linkedin`, `contact_instagram` | extra contact details on Contact (item 19); no city, per the no-location rule | blank |
 | values `year_grow_church`, `year_new_life` | the year shown on those case cards and pages (item 14) | blank |
@@ -51,7 +52,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 
 ## C. What I need from you now
 1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.
-2. **The two Formspree form IDs** (contact and newsletter), set to deliver to info@thecatalystinnovation.com.
+2. **The two Formspree form IDs** (contact and newsletter), set to deliver to hello@thecatalystinnovation.com.
 3. **Turn on Web Analytics** in Vercel: project, Analytics tab, Enable. I can't switch it on from here. Until it is on, each page logs one harmless failed request for the analytics script.
 4. **Privacy policy:** legal name and registered address, and have it reviewed. Terms of use are not drafted (they need your jurisdiction and details).
 5. Everything under "Still open" below (items 1, 2, 3, 5, 9, 12 to 16, 19, 20, 24, 31 to 41). The switches above are ready for each. Two have no switch: **item 5** (the six articles stay live as they were on the old site; tell me which to pull) and **item 24** (stock licence, nothing to build).

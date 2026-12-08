@@ -150,7 +150,7 @@ async function submitForm(e) {
     success.style.display = 'block';
     form.reset();
   } catch (ex) {
-    err.textContent = 'Something went wrong sending your message. Please email info@thecatalystinnovation.com directly.';
+    err.textContent = 'Something went wrong sending your message. Please email hello@thecatalystinnovation.com directly.';
     err.style.display = 'block';
     btn.disabled = false;
     btn.textContent = label;
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', function() {
 function subscribeNewsletter() {
   const email = document.getElementById('nl-email').value;
   if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-  window.location.href = `mailto:info@thecatalystinnovation.com?subject=Newsletter Subscription&body=Please add me to the Catalyst Insights newsletter.%0A%0AEmail: ${email}`;
+  window.location.href = `mailto:hello@thecatalystinnovation.com?subject=Newsletter Subscription&body=Please add me to the Catalyst Insights newsletter.%0A%0AEmail: ${email}`;
 }
 </script>
 
@@ -1921,8 +1921,8 @@ if (hamburgerBtn) {
           Send Message
         </button>
         <div style="text-align:center;margin-top:14px;">
-          <a href="mailto:info@thecatalystinnovation.com" style="font-family:var(--font-body);font-size:13px;color:#9ca3af;text-decoration:none;">
-            Or email us directly at info@thecatalystinnovation.com
+          <a href="mailto:hello@thecatalystinnovation.com" style="font-family:var(--font-body);font-size:13px;color:#9ca3af;text-decoration:none;">
+            Or email us directly at hello@thecatalystinnovation.com
           </a>
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">

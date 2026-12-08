@@ -618,7 +618,7 @@ async function submitForm(e) {
     success.style.display = 'block';
     form.reset();
   } catch (ex) {
-    err.textContent = 'Something went wrong sending your message. Please email info@thecatalystinnovation.com directly.';
+    err.textContent = 'Something went wrong sending your message. Please email hello@thecatalystinnovation.com directly.';
     err.style.display = 'block';
     btn.disabled = false;
     btn.textContent = label;
@@ -746,7 +746,7 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="pp-wrap ct-reach-grid">
     <div>
       <p class="pp-tag">Or write to us</p>
-      <a class="ct-mail" href="mailto:info@thecatalystinnovation.com">info@thecatalystinnovation.com<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="ct-mail" href="mailto:hello@thecatalystinnovation.com">hello@thecatalystinnovation.com<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       <ul class="ct-more"><!--gate:contact_phone--><li><a href="tel:{{contact_phone}}">{{contact_phone}}</a></li><!--/gate:contact_phone--><!--gate:contact_linkedin--><li><a href="{{contact_linkedin}}" rel="noopener" target="_blank">LinkedIn</a></li><!--/gate:contact_linkedin--><!--gate:contact_instagram--><li><a href="{{contact_instagram}}" rel="noopener" target="_blank">Instagram</a></li><!--/gate:contact_instagram--></ul>
     </div>
     <div>
@@ -775,7 +775,7 @@ function ctSubmit(ev){
   fetch(f.action,{method:'POST',body:fd,headers:{Accept:'application/json'}})
     .then(function(r){ if(!r.ok) throw new Error('status '+r.status);
       f.hidden=true; var d=document.getElementById('ct-done'); d.hidden=false; d.focus(); f.reset(); })
-    .catch(function(){ st.textContent='That did not send. Please email info@thecatalystinnovation.com and we will pick it up from there.'; st.classList.add('err'); })
+    .catch(function(){ st.textContent='That did not send. Please email hello@thecatalystinnovation.com and we will pick it up from there.'; st.classList.add('err'); })
     .then(function(){ btn.disabled=false; btn.querySelector('span').textContent=label; });
 }
 function ctScroll(dir){
@@ -983,8 +983,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           Send Message
         </button>
         <div style="text-align:center;margin-top:14px;">
-          <a href="mailto:info@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
-            Or email us directly at info@thecatalystinnovation.com
+          <a href="mailto:hello@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
+            Or email us directly at hello@thecatalystinnovation.com
           </a>
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">

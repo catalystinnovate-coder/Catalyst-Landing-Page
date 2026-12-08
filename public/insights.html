@@ -618,7 +618,7 @@ async function submitForm(e) {
     success.style.display = 'block';
     form.reset();
   } catch (ex) {
-    err.textContent = 'Something went wrong sending your message. Please email info@thecatalystinnovation.com directly.';
+    err.textContent = 'Something went wrong sending your message. Please email hello@thecatalystinnovation.com directly.';
     err.style.display = 'block';
     btn.disabled = false;
     btn.textContent = label;
@@ -724,7 +724,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </section>
 
-<section class="ix-news" id="newsletter">
+<!--gate:newsletter--><section class="ix-news" id="newsletter">
   <div class="pp-wrap ix-news-grid">
     <div>
       <p class="pp-tag">Stay sharp</p>
@@ -740,7 +740,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
     </div>
   </div>
-</section>
+</section><!--/gate:newsletter-->
 
 <section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
@@ -945,8 +945,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           Send Message
         </button>
         <div style="text-align:center;margin-top:14px;">
-          <a href="mailto:info@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
-            Or email us directly at info@thecatalystinnovation.com
+          <a href="mailto:hello@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
+            Or email us directly at hello@thecatalystinnovation.com
           </a>
         </div>
         <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
@@ -995,7 +995,7 @@ function subscribeNewsletter() {
   btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending';
   fetch(/*form:newsletter*/'https://formspree.io/f/mzedajbl', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
     .then(function(r){ if (!r.ok) throw new Error('status ' + r.status); status.textContent = 'Thank you. You are on the list.'; input.value = ''; })
-    .catch(function(){ status.textContent = 'That did not send. Please email info@thecatalystinnovation.com and we will add you.'; status.classList.add('err'); })
+    .catch(function(){ status.textContent = 'That did not send. Please email hello@thecatalystinnovation.com and we will add you.'; status.classList.add('err'); })
     .then(function(){ btn.disabled = false; btn.textContent = label; });
 }
 </script>
