@@ -35,6 +35,9 @@ Branch: `site-v3` (not merged, live site untouched). Updated after the PDF case 
 - **SofPulse and Light Bearers case pages are live** (both switches on). The Light Bearers AI-integration lines stay off (item 13). The industry count on About is 8 again.
 - **Jamie M. quote (Wisdom Warehouse) is live** on Work and Contact: "Jamie M.", Founder, Wisdom Warehouse. The other four quotes are still off.
 - **Registered address** is in the privacy policy. There is still no Terms page, and the legal name is still blank.
+- **Terms of use drafted** at `/terms`, linked in every footer beside the privacy policy. Covers: what the site is (information, not advice), no guarantee of results, intellectual property, limits of liability, third-party services (Calendly, Formspree, LinkedIn, Instagram), how we contact people who enquire, and governing law (South Africa, courts of Gauteng). It carries a visible "Draft, pending review by a lawyer" notice. **When a lawyer has approved it, set `"terms-reviewed": true` in `site-gates.json` and the notice disappears.** The privacy policy has no such notice yet.
+- **Legal name** set to Catalyst Innovation Solutions. **Registered address** shows as "Pretoria, Gauteng, South Africa" only.
+- **Quotes:** Jamie M. (Founder) live. Held off, roles recorded and ready: Enasio (Founder, 12K Padel), Maridonna W (Founder and CEO, Burgin-Welch Designs), Stephanie F (Founder and CEO, Travel with Autism). Grow Church leadership stays removed.
 - Fixed: the Work page said "4 case studies" while showing six; the count is now worked out on load.
 
 ## B. Switches: `site-gates.json`
@@ -49,6 +52,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | `origin-story` | the "We sat in the seat" text on About (the photo banner stays) | off (item 9) |
 | `newsletter` | the newsletter sign-up on Insights, and the newsletter lines in the privacy policy | **off at launch** (Formspree ID `myejzvkp` is already set) |
 | `newsletter-cadence` | the "one piece of thinking per month" promise | off (item 20) |
+| `terms-reviewed` | removes the "draft, pending lawyer review" notice on `/terms` | off (set on after lawyer review) |
 | `intensive` | the `/intensive` page. Off: every Intensive link opens the Calendly pop-up instead | off (item 31) |
 | `analytics` | Vercel Web Analytics on the production build | on |
 | value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | `https://calendly.com/catalystinnovate/30min` (confirmed) |
@@ -56,7 +60,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | value `response_time` | "aim to reply within ..." on Contact (item 15) | blank |
 | values `contact_phone`, `contact_linkedin`, `contact_instagram` | extra contact details on Contact (item 19); no city, per the no-location rule | blank |
 | values `year_grow_church`, `year_new_life` | the year shown on those case cards and pages (item 14) | blank |
-| values `legal_name`, `legal_address` | registered details in the privacy policy (item 1) | address set (Pretoria, Gauteng, South Africa); name blank |
+| values `legal_name`, `legal_address` | registered details in the privacy policy and terms | name Catalyst Innovation Solutions; address Pretoria, Gauteng, South Africa |
 
 ## C. What I need from you now
 1. **Calendly link.** On the event, add a first custom question called "What's it about?" so the pillar preselection fills it (the pop-up passes it as the first answer). If your question order differs, tell me.

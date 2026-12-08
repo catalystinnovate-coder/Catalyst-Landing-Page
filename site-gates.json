@@ -13,7 +13,8 @@
     "newsletter-cadence": false,
     "intensive": false,
     "analytics": true,
-    "newsletter": false
+    "newsletter": false,
+    "terms-reviewed": false
   },
   "values": {
     "calendly_url": "https://calendly.com/catalystinnovate/30min",
@@ -25,7 +26,7 @@
     "contact_instagram": "",
     "year_grow_church": "",
     "year_new_life": "",
-    "legal_name": "",
+    "legal_name": "Catalyst Innovation Solutions",
     "legal_address": "Pretoria, Gauteng, South Africa"
   },
   "filesWhenOff": {

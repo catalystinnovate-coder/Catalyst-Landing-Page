@@ -23,7 +23,8 @@
     { "source": "/work/new-life-church", "destination": "/work-new-life-church.html" },
     { "source": "/work/sofpulse", "destination": "/work-sofpulse.html" },
     { "source": "/work/light-bearers", "destination": "/work-light-bearers.html" },
-    { "source": "/privacy", "destination": "/privacy.html" }
+    { "source": "/privacy", "destination": "/privacy.html" },
+    { "source": "/terms", "destination": "/terms.html" }
   ],
   "headers": [
     {
