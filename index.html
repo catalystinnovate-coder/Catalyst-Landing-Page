@@ -353,16 +353,13 @@ body{font-family:var(--font-body);background:#0E0D0D;color:var(--text);overflow-
 
 /* HERO — full bleed centred */
 .hero{min-height:100svh;position:relative;overflow:hidden;background:var(--white);display:flex;flex-direction:column;align-items:center;justify-content:center;}
-#hero-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1;}
-#hero-txt{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;}
 .hero-inner{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;padding:0 40px;}
 .hero-eyebrow{font-family:var(--font-condensed);font-size:11px;font-weight:600;letter-spacing:0.3em;text-transform:uppercase;color:var(--cobalt);margin-bottom:32px;display:flex;align-items:center;justify-content:center;gap:16px;}
 .hero-eyebrow::before,.hero-eyebrow::after{content:'';width:48px;height:1px;background:linear-gradient(90deg,transparent,var(--cobalt));}
 .hero-eyebrow::after{background:linear-gradient(90deg,var(--cobalt),transparent);}
 /* the h1 only wraps the hidden sizing span: no UA heading size, weight or margin */
-.hero-h1{margin:0;padding:0;font:inherit;letter-spacing:inherit;}
+/* hero headline: see #catalyst-hero */
 .sr-only{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-#word-ghost{font-family:var(--font-display);font-size:clamp(100px,16vw,240px);line-height:0.9;letter-spacing:0.02em;color:transparent;visibility:hidden;display:block;white-space:nowrap;}
 .hero-sub{font-size:18px;font-weight:300;line-height:1.7;color:var(--muted);max-width:560px;margin-top:40px;margin-bottom:44px;text-align:center;}
 .hero-sub strong{color:var(--text);font-weight:500}
 .hero-actions{display:flex;gap:16px;align-items:center;justify-content:center;flex-wrap:wrap;}
@@ -623,10 +620,6 @@ footer::before{content:'';display:block;height:4px;background:linear-gradient(90
   .hero-inner { padding: 0 24px; }
   .hero-eyebrow { font-size: 9px; letter-spacing: 0.2em; margin-bottom: 20px; gap: 10px; }
   .hero-eyebrow::before, .hero-eyebrow::after { width: 28px; }
-  #word-ghost {
-    font-size: clamp(80px, 22vw, 120px);
-    white-space: nowrap;
-  }
   .hero-sub {
     font-size: 15px; margin-top: 24px; margin-bottom: 32px;
     max-width: 100%;
@@ -1145,6 +1138,8 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 .stats-banner .btn-white:hover{background:var(--cobalt);box-shadow:none;transform:none}
 
 /* editorial photo: just the photo and the line */
+.editorial-img-wrap img{filter:grayscale(100%)}
+.editorial-img-wrap::after{content:'';position:absolute;inset:0;background:rgba(13,13,20,0.62)}
 .editorial-text h2{text-shadow:none}
 .editorial-text p{color:var(--white)}
 
@@ -1232,6 +1227,20 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
   .services.pillars-on .service-card.is-active .service-list li:nth-child(n+5){animation-delay:.46s}
 }
 @media (prefers-reduced-motion:reduce){.nav-indicator{transition:none}.services.pillars-on .service-card.is-active .service-desc,.services.pillars-on .service-card.is-active .service-list li{animation:none}}
+</style>
+<style id="catalyst-hero">
+/* Hero: flat white, one crisp Bebas headline. Words rise in once; nothing loops. */
+.hero{background:var(--white)}
+.hero-h1{display:flex;flex-wrap:wrap;justify-content:center;column-gap:0.2em;margin:0;font-family:var(--font-display);font-weight:400;font-size:clamp(72px,13vw,208px);line-height:0.9;letter-spacing:0.01em;text-transform:uppercase;color:var(--ink)}
+.hw{display:inline-block;overflow:hidden;padding-bottom:0.06em}
+.hw-in{display:inline-block;animation:hw-rise 1s var(--ease) backwards;animation-delay:calc(150ms + var(--i) * 90ms)}
+.hw .stop{color:var(--cobalt)}
+.hero-eyebrow{animation:hero-fade .8s var(--ease) backwards}
+.hero-sub{animation:hero-fade .8s var(--ease) .5s backwards}
+.hero-actions{animation:hero-fade .8s var(--ease) .62s backwards}
+@keyframes hw-rise{from{transform:translateY(105%)}to{transform:none}}
+@keyframes hero-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@media (max-width:768px){.hero-h1{flex-direction:column;align-items:center;font-size:clamp(84px,26vw,150px)}}
 </style>
 </head>
 <body>
@@ -1397,18 +1406,15 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 
 <!-- HERO — full bleed -->
 <section class="hero">
-  <canvas aria-hidden="true" id="hero-bg"></canvas>
-  <canvas aria-hidden="true" id="hero-txt"></canvas>
   <div class="hero-inner">
     <div class="hero-eyebrow">Management Consultancy</div>
-    <h1 class="hero-h1"><span id="word-ghost" aria-hidden="true">GROW</span><span class="sr-only">Grow. Build. Lead.</span></h1>
+    <h1 class="hero-h1"><span class="hw"><span class="hw-in" style="--i:0">Grow<span class="stop">.</span></span></span> <span class="hw"><span class="hw-in" style="--i:1">Build<span class="stop">.</span></span></span> <span class="hw"><span class="hw-in" style="--i:2">Lead<span class="stop">.</span></span></span></h1>
     <p class="hero-sub">Most companies don't have a growth problem.<br><strong>They have a structure problem.</strong></p>
     <div class="hero-actions">
       <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
       <a href="#services" class="btn-ghost">See What We Do</a>
     </div>
   </div>
-
 </section>
 
 <!-- MARQUEE -->
@@ -1486,7 +1492,7 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 <!-- EDITORIAL GLASS SECTION -->
 <section class="editorial" data-nav="dark">
   <div class="editorial-img-wrap">
-    <img id="editorial-img" src="/team-at-work.png" width="400" height="500" alt="Catalyst team at work">
+    <img id="editorial-img" src="/editorial-meeting.jpg" width="2400" height="1200" alt="" loading="lazy" decoding="async">
   </div>
   <div class="editorial-text">
     <h2>We accelerate<br>what's already possible.</h2>
@@ -1633,147 +1639,6 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 </footer>
 
 <script>
-/* ═══════════════════════════════════════════════
-   HERO — dual canvas: orb bg + orb-lit melt text
-═══════════════════════════════════════════════ */
-(function(){
-  const bgC=document.getElementById('hero-bg');
-  const txC=document.getElementById('hero-txt');
-  if(!bgC||!txC) return;
-  const bgX=bgC.getContext('2d');
-  const txX=txC.getContext('2d');
-  let W,H,t=0;
-  let mouse={x:0.5,y:0.5},tM={x:0.5,y:0.5};
-  let melt=0,mPhase='idle',mStart=null;
-  const MOUT=480,MIN=580;
-  const words=['GROW','BUILD','LEAD'];
-  let wi=0,curWord='GROW';
-
-  window.addEventListener('mousemove',e=>{tM.x=e.clientX/W;tM.y=e.clientY/H;});
-  function resize(){W=bgC.width=txC.width=window.innerWidth;H=bgC.height=txC.height=window.innerHeight;}
-
-  const orbs=[
-    {cx:0.28,cy:0.42,rx:0.16,ry:0.13,r:0.55,freq:{x:0.018,y:0.011},phase:{x:0,y:1.2},   r1:0,  g1:195,b1:255,peak:0.60,mx:0.08,my:0.06},
-    {cx:0.18,cy:0.60,rx:0.12,ry:0.14,r:0.38,freq:{x:0.013,y:0.019},phase:{x:2.1,y:0.5}, r1:0,  g1:100,b1:255,peak:0.48,mx:0.07,my:0.10},
-    {cx:0.12,cy:0.22,rx:0.08,ry:0.09,r:0.26,freq:{x:0.020,y:0.015},phase:{x:0.5,y:2.0}, r1:0,  g1:180,b1:255,peak:0.38,mx:0.08,my:0.07},
-    {cx:0.45,cy:0.50,rx:0.20,ry:0.15,r:0.68,freq:{x:0.007,y:0.006},phase:{x:3.0,y:0.3}, r1:0,  g1:195,b1:255,peak:0.18,mx:0.03,my:0.04},
-    {cx:0.22,cy:0.78,rx:0.10,ry:0.08,r:0.28,freq:{x:0.014,y:0.013},phase:{x:1.0,y:3.1}, r1:254,g1:167,b1:53, peak:0.38,mx:0.05,my:0.08},
-    {cx:0.68,cy:0.35,rx:0.12,ry:0.13,r:0.40,freq:{x:0.016,y:0.011},phase:{x:4.0,y:1.0}, r1:0,  g1:195,b1:255,peak:0.25,mx:0.04,my:0.05},
-    {cx:0.80,cy:0.65,rx:0.10,ry:0.11,r:0.32,freq:{x:0.012,y:0.016},phase:{x:1.8,y:2.5}, r1:0,  g1:150,b1:255,peak:0.20,mx:0.03,my:0.05},
-    {cx:0.75,cy:0.22,rx:0.09,ry:0.10,r:0.28,freq:{x:0.019,y:0.013},phase:{x:2.5,y:3.8}, r1:0,  g1:195,b1:255,peak:0.22,mx:0.04,my:0.06},
-    {cx:0.90,cy:0.48,rx:0.07,ry:0.09,r:0.24,freq:{x:0.022,y:0.014},phase:{x:0.8,y:1.5}, r1:0,  g1:180,b1:255,peak:0.18,mx:0.03,my:0.04},
-  ];
-
-  let orbPos=[];
-  function eio(t){return t<0.5?2*t*t:1-Math.pow(-2*t+2,2)/2;}
-  function lerp(a,b,t){return a+(b-a)*t;}
-
-  function updateMelt(now){
-    if(mPhase==='idle'){melt=0;return;}
-    if(mPhase==='out'){
-      const p=Math.min(1,(now-mStart)/MOUT);
-      melt=eio(p);
-      if(p>=1){
-        wi=(wi+1)%words.length;curWord=words[wi];
-        const g=document.getElementById('word-ghost');
-        if(g) g.textContent=curWord;
-        mPhase='in';mStart=performance.now();
-      }
-    } else {
-      const p=Math.min(1,(now-mStart)/MIN);
-      melt=1-eio(p);
-      if(p>=1){melt=0;mPhase='idle';}
-    }
-  }
-
-  let fontReady=false;
-  document.fonts.load('240px "Bebas Neue"').then(()=>{fontReady=true;});
-
-  function draw(now){
-    t++;
-    mouse.x+=(tM.x-mouse.x)*0.04;
-    mouse.y+=(tM.y-mouse.y)*0.04;
-    updateMelt(now);
-    const boost=melt*0.18;
-
-    bgX.clearRect(0,0,W,H);
-    orbPos=[];
-    orbs.forEach(o=>{
-      const bx=o.cx+Math.sin(t*o.freq.x+o.phase.x)*o.rx;
-      const by=o.cy+Math.cos(t*o.freq.y+o.phase.y)*o.ry;
-      const px=(bx+(mouse.x-0.5)*o.mx)*W;
-      const py=(by+(mouse.y-0.5)*o.my)*H;
-      const rad=(o.r+boost)*Math.max(W,H);
-      const pk=Math.min(0.92,o.peak+boost*0.5);
-      orbPos.push({px,py,rad,r:o.r1,g:o.g1,b:o.b1,pk});
-      const gr=bgX.createRadialGradient(px,py,0,px,py,rad);
-      gr.addColorStop(0,`rgba(${o.r1},${o.g1},${o.b1},${pk})`);
-      gr.addColorStop(0.4,`rgba(${o.r1},${o.g1},${o.b1},${pk*0.25})`);
-      gr.addColorStop(1,`rgba(${o.r1},${o.g1},${o.b1},0)`);
-      bgX.fillStyle=gr;bgX.beginPath();bgX.arc(px,py,rad,0,Math.PI*2);bgX.fill();
-    });
-
-    if(!fontReady){requestAnimationFrame(draw);return;}
-    txX.clearRect(0,0,W,H);
-    const ghost=document.getElementById('word-ghost');
-    if(!ghost){requestAnimationFrame(draw);return;}
-    const rect=ghost.getBoundingClientRect();
-    const cx=rect.left+rect.width/2;
-    const cy=rect.top+rect.height/2;
-
-    let totalLight=0,rA=0,gA=0,bA=0;
-    orbPos.forEach(op=>{
-      const dx=cx-op.px,dy=cy-op.py;
-      const dist=Math.sqrt(dx*dx+dy*dy);
-      const inf=Math.max(0,1-dist/(op.rad*0.85));
-      const w=inf*op.pk;
-      rA+=op.r*w;gA+=op.g*w;bA+=op.b*w;totalLight+=w;
-    });
-
-    const lit=Math.min(1,totalLight*1.4);
-    const r1=Math.round(lerp(0,  160,lit));
-    const g1=Math.round(lerp(119,228,lit));
-    const b1=Math.round(lerp(255,255,lit));
-    const r2=Math.round(lerp(0,  210,lit));
-    const g2=Math.round(lerp(195,245,lit));
-    const b2=Math.round(lerp(255,255,lit));
-
-    const blur=melt*36;
-    const scale=1+melt*0.08;
-    const alpha=1-melt*0.94;
-
-    txX.save();
-    txX.globalAlpha=alpha;
-    if(blur>0.5) txX.filter=`blur(${blur.toFixed(1)}px)`;
-    txX.translate(cx,cy);txX.scale(scale,scale);txX.translate(-cx,-cy);
-    const fs=Math.min(240,Math.max(100,W*0.16));
-    txX.font=`${fs}px "Bebas Neue"`;
-    txX.textBaseline='top';txX.textAlign='center';
-
-    if(lit>0.2){
-      txX.save();
-      txX.filter=`blur(${12+lit*18}px)`;
-      txX.globalAlpha=alpha*lit*0.5;
-      txX.fillStyle=`rgba(${r1},${g1},${b1},0.85)`;
-      txX.fillText(curWord,cx,rect.top);
-      txX.restore();
-    }
-
-    const tg=txX.createLinearGradient(rect.left,rect.top,rect.left,rect.top+rect.height);
-    tg.addColorStop(0,`rgb(${r1},${g1},${b1})`);
-    tg.addColorStop(1,`rgb(${r2},${g2},${b2})`);
-    txX.fillStyle=tg;
-    txX.fillText(curWord,cx,rect.top);
-    txX.restore();
-
-    if(!PRM) requestAnimationFrame(draw);
-  }
-
-  if(!PRM) setInterval(()=>{if(mPhase==='idle'){mPhase='out';mStart=performance.now();}},2800);
-  window.addEventListener('resize',()=>{resize();if(PRM) requestAnimationFrame(draw);});
-  resize();requestAnimationFrame(draw);
-})();
-
 /* STAT BARS + COUNTER
    The HTML already holds the final values (243%, bar widths come from data-width),
    so no-JS, crawlers, reduced-motion and a failed script all show the real number.
@@ -1857,50 +1722,7 @@ if (hamburgerBtn) {
 
 /* editorial canvas removed */
 
-/* ═══════════════════════════════════════
-   HERO PARALLAX
-   The hero-inner content (eyebrow, tagline,
-   buttons) moves up as you scroll down —
-   same physical feel as the big word canvas
-═══════════════════════════════════════ */
-(function() {
-  const heroInner = document.querySelector('.hero-inner');
-  const heroBg    = document.getElementById('hero-bg');
-  const heroTxt   = document.getElementById('hero-txt');
-  const heroGhost = document.getElementById('word-ghost');
-  if (!heroInner) return;
 
-  let ticking = false;
-
-  function applyHeroParallax() {
-    const scrollY = window.scrollY;
-    const heroH   = document.querySelector('.hero').offsetHeight;
-
-    // Only apply while hero is in view
-    if (scrollY > heroH) { ticking = false; return; }
-
-    // Hero inner content — moves up at 0.45x scroll speed
-    // (word canvas moves at ~1x since it's position:absolute)
-    // This makes text feel like it's drifting up with the word
-    const contentOffset = scrollY * 0.45;
-    heroInner.style.transform = `translateY(-${contentOffset.toFixed(2)}px)`;
-
-    // Fade out hero content as it scrolls — feels clean
-    const fadeProgress = Math.min(1, scrollY / (heroH * 0.55));
-    heroInner.style.opacity = (1 - fadeProgress * 1.4).toFixed(3);
-
-    ticking = false;
-  }
-
-  window.addEventListener('scroll', () => {
-    if (!ticking && !PRM) {
-      requestAnimationFrame(applyHeroParallax);
-      ticking = true;
-    }
-  }, { passive: true });
-
-  applyHeroParallax();
-})();
 
 </script>
 
