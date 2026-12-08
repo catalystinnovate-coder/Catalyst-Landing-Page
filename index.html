@@ -1242,6 +1242,116 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
 @keyframes hero-fade{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @media (max-width:768px){.hero-h1{flex-direction:column;align-items:center;font-size:clamp(84px,26vw,150px)}}
 </style>
+<style id="catalyst-panther">
+/* v3: simpler, lighter, Yellow Panther structure in Catalyst colours.
+   Light surfaces, one cobalt action colour, 30px cards and buttons, 12px images, hairline borders, no shadows, no gradients.
+   Pillar colours (Build cobalt, Lead coral, Grow amber) appear only as flat blocks. */
+:root{--r-card:30px;--r-img:12px;--hair:rgba(15,23,42,.12);--ink-soft:#475569;--pp-pad:clamp(24px,5vw,72px)}
+.pp-wrap{max-width:calc(var(--container-max) + 2*var(--pp-pad));margin-inline:auto;padding-inline:var(--pp-pad)}
+.pp-tag{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--cobalt);margin:0 0 20px}
+.pp-h2{font-family:var(--font-display);font-weight:400;font-size:clamp(52px,7vw,112px);line-height:.92;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);margin:0}
+.pp-h3{font-family:var(--font-display);font-weight:400;font-size:clamp(40px,4.6vw,72px);line-height:.95;letter-spacing:.01em;text-transform:uppercase;color:var(--ink);margin:0}
+.pp-lead{font-size:var(--text-lead);line-height:1.6;font-weight:400;color:var(--ink-soft);max-width:34em;margin:28px 0 0}
+
+/* buttons */
+.pp-btn,.hero .btn-primary,.hero .btn-ghost{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:55px;padding:0 30px;border-radius:var(--r-card);font-family:var(--font-condensed);font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease),transform .2s var(--ease)}
+.pp-btn svg,.pp-link svg{width:16px;height:16px;flex:none;transition:transform .3s var(--ease)}
+.pp-btn:hover svg,.pp-link:hover svg{transform:translateX(3px)}
+.pp-btn-solid,.hero .btn-primary{background:var(--cobalt);color:#fff;border:1px solid var(--cobalt)}
+.pp-btn-solid:hover,.hero .btn-primary:hover{background:var(--ink);border-color:var(--ink)}
+.pp-btn-line,.hero .btn-ghost{background:transparent;color:var(--ink);border:1px solid rgba(15,23,42,.28)}
+.pp-btn-line:hover,.hero .btn-ghost:hover{border-color:var(--ink);background:var(--ink);color:#fff}
+.pp-btn:active,.hero .btn-primary:active,.hero .btn-ghost:active{transform:scale(.97)}
+.pp-btn:focus-visible,.pp-link:focus-visible,.pp-case:focus-visible,.pp-arrow:focus-visible,.pp-rail:focus-visible{outline:2px solid var(--cobalt);outline-offset:3px}
+
+/* hero: shorter so the work strip peeks above the fold */
+.hero{min-height:0;justify-content:flex-start;padding:clamp(128px,17vh,176px) 0 clamp(40px,6vh,64px);background:var(--white)}
+.hero-h1{font-size:clamp(64px,10.5vw,168px)}
+.hero-sub{margin-top:28px;margin-bottom:32px}
+.hero-actions .btn-ghost svg{display:none}
+@media (max-width:768px){.hero{padding-top:112px}.hero .btn-primary,.hero .btn-ghost{width:100%;max-width:300px}.hero-h1{font-size:clamp(76px,22vw,128px)}}
+
+/* work strip */
+.pp-strip{background:var(--white);padding:0 0 var(--space-section)}
+.pp-rail{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:6px max(var(--pp-pad),calc((100% - var(--container-max))/2)) 6px;scroll-padding-inline:max(var(--pp-pad),calc((100% - var(--container-max))/2));overscroll-behavior-x:contain}
+.pp-rail::-webkit-scrollbar{display:none}
+.pp-case{position:relative;flex:0 0 min(84vw,420px);scroll-snap-align:start;display:flex;flex-direction:column;gap:0;padding:12px 12px 28px;background:var(--cream);border:1px solid var(--hair);border-radius:var(--r-card);text-decoration:none;color:var(--ink);transition:border-color .3s var(--ease),transform .4s var(--ease)}
+.pp-case-img{display:block;overflow:hidden;border-radius:var(--r-img);aspect-ratio:16/10;background:#e7e2db}
+.pp-case-img img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .8s var(--ease)}
+.pp-chips{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:20px 20px 0;padding:0}
+.pp-chip{display:inline-flex;align-items:center;gap:7px;font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);border:1px solid var(--hair);border-radius:100px;padding:5px 12px;background:var(--white)}
+.pp-chip::before{content:'';width:8px;height:8px;border-radius:50%;background:var(--cobalt)}
+.pp-chip[data-p=lead]::before{background:var(--coral)}
+.pp-chip[data-p=grow]::before{background:var(--amber)}
+.pp-case-client{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:18px 20px 0}
+.pp-case-title{font-family:var(--font-display);font-size:clamp(32px,2.6vw,40px);line-height:1;letter-spacing:.01em;text-transform:uppercase;margin:8px 64px 0 20px;max-width:14em}
+.pp-case-go{position:absolute;right:24px;bottom:26px;width:40px;height:40px;border-radius:50%;border:1px solid var(--hair);background:var(--white);display:grid;place-items:center;color:var(--ink);transition:background-color .3s var(--ease),color .3s var(--ease),border-color .3s var(--ease)}
+.pp-case-go svg{width:16px;height:16px}
+@media (hover:hover){.pp-case:hover{border-color:rgba(15,23,42,.32);transform:translateY(-4px)}.pp-case:hover .pp-case-img img{transform:scale(1.04)}.pp-case:hover .pp-case-go{background:var(--cobalt);border-color:var(--cobalt);color:#fff}}
+.pp-strip-foot{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:40px;padding-inline:var(--pp-pad)}
+.pp-arrow{appearance:none;width:55px;height:55px;border-radius:50%;border:1px solid rgba(15,23,42,.28);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:background-color .3s var(--ease),color .3s var(--ease),transform .2s var(--ease)}
+.pp-arrow svg{width:16px;height:16px}
+.pp-arrow:hover{background:var(--ink);color:#fff}.pp-arrow:active{transform:scale(.94)}
+@media (max-width:560px){.pp-arrow{display:none}}
+
+/* method */
+.pp-method{background:var(--cream);padding-block:var(--space-section)}
+.pp-head{margin-bottom:var(--space-head)}
+.pp-pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap-grid)}
+.pp-pillar{display:flex;flex-direction:column;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-card);padding:12px;transition:border-color .3s var(--ease),transform .4s var(--ease)}
+@media (hover:hover){.pp-pillar:hover{border-color:rgba(15,23,42,.32);transform:translateY(-4px)}}
+.pp-mark{position:relative;height:clamp(190px,17vw,240px);border-radius:var(--r-img);padding:20px 24px;display:flex;flex-direction:column;justify-content:space-between;background:var(--cobalt);color:#fff;overflow:hidden}
+.pp-pillar[data-p=lead] .pp-mark{background:var(--coral);color:var(--ink)}
+.pp-pillar[data-p=grow] .pp-mark{background:var(--amber);color:var(--ink)}
+.pp-mark-n{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:.2em}
+.pp-mark-w{font-family:var(--font-display);font-size:clamp(104px,10vw,148px);line-height:.8;letter-spacing:.01em;text-transform:uppercase;margin:0 0 -.04em -.03em;transition:transform .6s var(--ease)}
+@media (hover:hover){.pp-pillar:hover .pp-mark-w{transform:translateX(6px)}}
+.pp-pillar-body{display:flex;flex-direction:column;flex:1;padding:28px 16px 20px}
+.pp-pillar-label{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin:0 0 14px}
+.pp-pillar-body p{font-size:var(--text-small);line-height:1.65;color:var(--ink-soft);margin:0}
+.pp-list{list-style:none;margin:24px 0 28px;padding:0;border-top:1px solid var(--hair)}
+.pp-list li{padding:12px 0;border-bottom:1px solid var(--hair);font-size:15px;color:var(--ink)}
+.pp-link{margin-top:auto;display:inline-flex;align-items:center;gap:8px;font-family:var(--font-condensed);font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);text-decoration:none;width:fit-content;border-bottom:1px solid var(--ink);padding-bottom:4px}
+.pp-link:hover{color:var(--cobalt);border-color:var(--cobalt)}
+.pp-intensive{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;margin-top:var(--gap-grid);padding:32px 40px;background:var(--cobalt);border-radius:var(--r-card);color:#fff}
+.pp-intensive h3{font-family:var(--font-display);font-weight:400;font-size:clamp(32px,3.4vw,48px);line-height:1;letter-spacing:.01em;text-transform:uppercase;margin:0 0 8px}
+.pp-intensive p{margin:0;font-size:var(--text-small);line-height:1.5;color:#fff;max-width:36em}
+.pp-intensive .pp-btn-solid{background:#fff;color:var(--ink);border-color:#fff}
+.pp-intensive .pp-btn-solid:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:900px){.pp-pillars{grid-template-columns:1fr}.pp-mark{height:200px}}
+
+/* who we work with */
+.pp-who{background:var(--white);padding-block:calc(var(--space-section)*.7)}
+.pp-clients{list-style:none;margin:40px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:16px 48px;align-items:baseline;justify-content:space-between}
+.pp-client{font-family:var(--font-display);font-size:clamp(26px,2.5vw,38px);line-height:1;letter-spacing:.02em;text-transform:uppercase;color:rgba(15,23,42,.62);white-space:nowrap}
+
+/* introducing us */
+.pp-intro{background:var(--cream);padding-block:var(--space-section)}
+.pp-intro-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:center}
+.pp-intro-copy .pp-btn{margin-top:36px}
+.pp-people{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.pp-person{margin:0;background:var(--white);border:1px solid var(--hair);border-radius:var(--r-card);padding:12px 12px 20px}
+.pp-person:nth-child(2){margin-top:clamp(0px,4vw,56px)}
+.pp-portrait{position:relative;aspect-ratio:4/5;border-radius:var(--r-img);overflow:hidden;background:#e7e2db}
+.pp-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;transition:opacity .6s var(--ease),transform .8s var(--ease)}
+.pp-portrait .portrait-colour{opacity:0}
+@media (hover:hover){.pp-person:hover .portrait-colour{opacity:1}.pp-person:hover .pp-portrait img{transform:scale(1.03)}}
+.pp-person figcaption{display:flex;flex-direction:column;gap:4px;padding:18px 8px 0}
+.pp-person strong{font-family:var(--font-display);font-weight:400;font-size:28px;letter-spacing:.02em;text-transform:uppercase;color:var(--ink)}
+.pp-person span{font-family:var(--font-condensed);font-size:var(--text-label);font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft)}
+@media (max-width:900px){.pp-intro-grid{grid-template-columns:1fr}.pp-person:nth-child(2){margin-top:0}}
+@media (max-width:420px){.pp-people{grid-template-columns:1fr}}
+
+/* closing band picks up the same radius language */
+.cta-band{padding-inline:max(var(--pp-pad),calc((100% - var(--container-max))/2))}
+.cta-band .btn-white{border-radius:var(--r-card);height:55px;display:inline-flex;align-items:center;padding:0 30px}
+
+/* scroll rise, only when scripting works and motion is allowed */
+.pp-js .pp-rise:not(.in){opacity:0;transform:translateY(18px)}
+.pp-js .pp-rise.in{animation:pp-up .8s var(--ease) calc(var(--i,0)*90ms) backwards}
+@keyframes pp-up{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.pp-js .pp-rise:not(.in){opacity:1;transform:none}.pp-js .pp-rise.in{animation:none}.pp-case,.pp-pillar,.pp-case-img img,.pp-mark-w,.pp-portrait img{transition:none}.pp-case:hover,.pp-pillar:hover{transform:none}}
+</style>
 </head>
 <body>
 
@@ -1412,201 +1522,123 @@ footer.site-footer{background:var(--dark);padding:clamp(72px,10vw,128px) clamp(2
     <p class="hero-sub">Most companies don't have a growth problem.<br><strong>They have a structure problem.</strong></p>
     <div class="hero-actions">
       <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
-      <a href="#services" class="btn-ghost">See What We Do</a>
+      <a href="#services" class="btn-ghost pp-btn-line">See what we do</a>
     </div>
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee-wrap">
-  <div class="marquee-inner">
-    <span>Organisational Design</span><span class="dot">·</span><span>Growth Strategy</span><span class="dot">·</span><span>Leadership Development</span><span class="dot">·</span><span>Team Structure</span><span class="dot">·</span><span>Marketing Strategy</span><span class="dot">·</span><span>Culture Design</span><span class="dot">·</span><span>Brand Positioning</span><span class="dot">·</span><span>Operational Systems</span><span class="dot">·</span><span>Organisational Design</span><span class="dot">·</span><span>Growth Strategy</span><span class="dot">·</span><span>Leadership Development</span><span class="dot">·</span><span>Team Structure</span><span class="dot">·</span><span>Marketing Strategy</span><span class="dot">·</span><span>Culture Design</span><span class="dot">·</span><span>Brand Positioning</span><span class="dot">·</span><span>Operational Systems</span><span class="dot">·</span>
+<!-- WORK STRIP -->
+<section class="pp-strip" aria-label="Selected work">
+  <div class="pp-rail" id="pp-rail" tabindex="0" role="region" aria-label="Case studies, scroll sideways">
+      <a class="pp-case" href="/work/grow-church">
+        <span class="pp-case-img"><img src="/case-grow-church.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Grow Church</span>
+        <span class="pp-case-title">Vision Into Structure. Chaos Into Clarity.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/fvln">
+        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="eager" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
+        <span class="pp-case-title">Established 1954. Rebuilt.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/indigo-oak">
+        <span class="pp-case-img"><img src="/case-indigo-oak.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Indigo &amp; Oak</span>
+        <span class="pp-case-title">Building a Brand From Nothing.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+      <a class="pp-case" href="/work/new-life-church">
+        <span class="pp-case-img"><img src="/case-new-life-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
+        <span class="pp-case-client">New Life Church</span>
+        <span class="pp-case-title">12 People. 40+ Strong. Built to Last.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
   </div>
-</div>
-
-<!-- FEATURED CASE STUDY -->
-<section class="work s-cream">
-  <div class="work-header"><div class="section-tag">Featured Work</div><h2 class="work-title">A recent engagement.</h2></div>
-  <div style="max-width:600px;">
-    <div class="work-card"><div><div class="work-client">FVLN · Brand Strategy</div><div class="work-title-card">Rebranding an Audit Firm Established in 1954</div><p class="work-desc">Full rebrand for an audit and accounting firm: positioning, corporate identity, website and social presence.</p></div><span class="work-tag">GROW</span></div>
+  <div class="pp-strip-foot">
+    <button type="button" class="pp-arrow" data-dir="-1" aria-label="Previous case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3M7 4L3 8l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    <a class="pp-btn pp-btn-line" href="/work">View all case studies<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <button type="button" class="pp-arrow" data-dir="1" aria-label="Next case study"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
   </div>
 </section>
 
-<!-- STATEMENT -->
-<section class="statement s-white">
-  <div>
-    <div class="section-tag">What We Believe</div>
-    <h2 class="statement-headline">Structure doesn't limit people.<br><em>The absence of it does.</em></h2>
-  </div>
-  <div class="reveal">
-    <p class="statement-body">Catalyst partners with <strong>bold founders and growing companies</strong> to build the internal systems that make sustainable growth possible.</p>
-    <p class="statement-body">We sit inside the problem with you until the structure holds on its own.</p>
-    <div class="pill-row">
-      <span class="pill pill-blue">Org Design</span><span class="pill pill-sky">Leadership</span>
-      <span class="pill pill-coral">Growth Strategy</span><span class="pill pill-amber">Brand</span>
+<!-- METHOD: BUILD / LEAD / GROW -->
+<section class="pp-method" id="services">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">What we do</p>
+      <h2 class="pp-h2">Three ways we<br>help your company grow.</h2>
+      <p class="pp-lead">Structure doesn't limit people. The absence of it does. We start with the structure, build the people layer on top of it, then grow from there. Take one engagement or all three.</p>
     </div>
-    <a href="#services" class="btn-ghost">How we work</a>
-  </div>
-</section>
-
-<!-- SERVICES -->
-<section class="services s-ink" id="services" data-nav="dark" style="position:relative;overflow:hidden;">
-  <div class="services-header" style="position:relative;z-index:2;">
-    <h2 class="services-title">Three ways we<br>help your company grow.</h2>
-    <p class="services-sub">Take one engagement or all three. The deeper the relationship, the more we become part of the solution.</p>
-  </div>
-  <div class="services-grid" style="position:relative;z-index:2;">
-    <div class="service-card"><div class="service-num">01</div><div class="service-name">BUILD</div><div class="service-label">Organisational Design & Operations</div><p class="service-desc">The internal engine. We build the structure that makes sustainable growth possible, for founders drowning in chaos who need to run like a real company.</p><ul class="service-list"><li>Org structure and team design</li><li>Hiring frameworks and onboarding</li><li>SOPs and operational protocols</li><li>Scaling from founder-led to structured</li></ul></div>
-    <div class="service-card"><div class="service-num">02</div><div class="service-name">LEAD</div><div class="service-label">Leadership & Culture</div><p class="service-desc">The human layer. We build people systems and culture that make everything else work, for leaders who have the team but not the systems to lead them at scale.</p><ul class="service-list"><li>Management frameworks</li><li>Leadership development programs</li><li>Accountability and performance systems</li><li>Executive advisory</li></ul></div>
-    <div class="service-card"><div class="service-num">03</div><div class="service-name">GROW</div><div class="service-label">Marketing & Growth Strategy</div><p class="service-desc">The external engine. Once the foundation is solid, we build visibility, leads, and market presence, for companies ready to amplify what's working inside.</p><ul class="service-list"><li>Go-to-market strategy</li><li>Brand positioning and messaging</li><li>Content and distribution systems</li><li>Growth architecture</li></ul></div>
-  </div>
-  <!-- mobile swipe dots -->
-  <div class="swipe-hint" id="service-dots">
-    <div class="swipe-dot active"></div>
-    <div class="swipe-dot"></div>
-    <div class="swipe-dot"></div>
-  </div>
-</section>
-
-<!-- ACCENT STRIP -->
-<section class="accent-strip s-cobalt" id="intensive" data-nav="dark">
-  <div class="accent-strip-left"><h3>The Catalyst Intensive.</h3><p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p></div>
-  <a href="/#contact" onclick="openModal('form','intensive');return false;" class="btn-dark">Learn More</a>
-</section>
-
-<!-- STATS -->
-<section class="stats-banner s-white" style="position:relative;overflow:hidden;">
-  <div class="stats-inner" style="position:relative;z-index:2;">
-    <div>
-      <div class="stat-block"><div class="stat-num" data-target="243">243%</div><div class="stat-label">Engagement growth · Connection Therapy Clinic</div><div class="stat-bar"><div class="stat-bar-fill" data-width="88"></div></div></div>
-      <div class="stat-block"><div class="stat-num" style="font-size:80px;">6+</div><div class="stat-label">Industries served across 3 continents</div><div class="stat-bar"><div class="stat-bar-fill coral" data-width="60"></div></div></div>
+    <div class="pp-pillars">
+      <article class="pp-pillar" data-p="build">
+        <div class="pp-mark"><span class="pp-mark-n">01</span><span class="pp-mark-w">Build</span></div>
+        <div class="pp-pillar-body">
+          <h3 class="pp-pillar-label">Organisational Design &amp; Operations</h3>
+          <p>The internal engine. We build the structure that makes sustainable growth possible, for founders drowning in chaos who need to run like a real company.</p>
+          <ul class="pp-list"><li>Org structure and team design</li><li>Hiring frameworks and onboarding</li><li>SOPs and operational protocols</li><li>Scaling from founder-led to structured</li></ul>
+          <a class="pp-link" href="/build">Explore Build<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="pp-pillar" data-p="lead">
+        <div class="pp-mark"><span class="pp-mark-n">02</span><span class="pp-mark-w">Lead</span></div>
+        <div class="pp-pillar-body">
+          <h3 class="pp-pillar-label">Leadership &amp; Culture</h3>
+          <p>The human layer. We build people systems and culture that make everything else work, for leaders who have the team but not the systems to lead them at scale.</p>
+          <ul class="pp-list"><li>Management frameworks</li><li>Leadership development programs</li><li>Accountability and performance systems</li><li>Executive advisory</li></ul>
+          <a class="pp-link" href="/lead">Explore Lead<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
+      <article class="pp-pillar" data-p="grow">
+        <div class="pp-mark"><span class="pp-mark-n">03</span><span class="pp-mark-w">Grow</span></div>
+        <div class="pp-pillar-body">
+          <h3 class="pp-pillar-label">Marketing &amp; Growth Strategy</h3>
+          <p>The external engine. Once the foundation is solid, we build visibility, leads, and market presence, for companies ready to amplify what's working inside.</p>
+          <ul class="pp-list"><li>Go-to-market strategy</li><li>Brand positioning and messaging</li><li>Content and distribution systems</li><li>Growth architecture</li></ul>
+          <a class="pp-link" href="/grow">Explore Grow<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </article>
     </div>
-    <div class="stats-right">
-      <h2>We don't deliver reports.<br>We deliver results.</h2>
-      <p>Our engagements are embedded, not advisory. We stay until the structure holds and the growth is real.</p>
-      <a href="/work" class="btn-white">See Our Work</a>
-    </div>
-  </div>
-</section>
-
-<!-- EDITORIAL GLASS SECTION -->
-<section class="editorial" data-nav="dark">
-  <div class="editorial-img-wrap">
-    <img id="editorial-img" src="/editorial-meeting.jpg" width="2400" height="1200" alt="" loading="lazy" decoding="async">
-  </div>
-  <div class="editorial-text">
-    <h2>We accelerate<br>what's already possible.</h2>
-    <p>Catalyst Innovation Solutions</p>
-  </div>
-</section>
-
-<!-- PEOPLE -->
-<section class="people s-white" id="about">
-  <div class="people-content">
-    <div class="section-tag">The Partners</div>
-    <h2 class="people-headline">Built by founders.<br>For founders.</h2>
-    <p class="people-body">Carmen Naidoo and Maryke Fischer bring combined experience across executive leadership, organisational design, brand strategy, and operational systems. We've sat in the founder's seat. We know what it costs to build without structure.</p>
-    <a href="#about" onclick="event.preventDefault();scrollToSection('about')" class="btn-primary">Meet the Team</a>
-  </div>
-  <div class="people-imgs">
-    <div class="portrait-wrap" data-person="carmen">
-      <img loading="lazy" class="portrait-bw" src="/carmen-naidoo-portrait-bw.jpg" alt="Carmen Naidoo">
-      <img loading="lazy" class="portrait-colour" src="/carmen-naidoo-portrait.jpg" alt="Carmen Naidoo colour">
-      <div class="people-name-tag"><div class="people-name">Carmen Naidoo</div><div class="people-role">Co-Founder · Growth & Brand Strategy</div></div>
-    </div>
-    <div class="portrait-wrap" data-person="maryke">
-      <img loading="lazy" class="portrait-bw" src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer">
-      <img loading="lazy" class="portrait-colour" src="/maryke-fischer-portrait.jpg" alt="Maryke Fischer colour">
-      <div class="people-name-tag"><div class="people-name">Maryke Fischer</div><div class="people-role">Co-Founder · Organisational Design</div></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- WORK -->
-<section class="work s-cream">
-  <div class="work-header"><div class="section-tag">Selected Work</div><h2 class="work-title">What we've built.</h2></div>
-  <div class="work-grid">
-    <div class="work-card"><div><div class="work-client">Grow Church · Organisational Design</div><div class="work-title-card">Scaling a Church from Founder-Led to Fully Structured</div><p class="work-desc">Redesigned the org structure and leadership architecture for a growing multi-site church moving through rapid expansion.</p></div><span class="work-tag">BUILD · LEAD</span></div>
-    <div class="work-card"><div><div class="work-client">Connection Therapy Clinic · Growth</div><div class="work-title-card">243% Engagement Growth in 30 Days</div><p class="work-desc">Full brand repositioning, content strategy, and growth architecture for a therapy practice entering a new market.</p></div><span class="work-tag">BUILD · GROW</span></div>
-    <div class="work-card"><div><div class="work-client">New Life Church · Team Design</div><div class="work-title-card">12 People. 40+ Strong. Built to Last.</div><p class="work-desc">Scaling a worship and creative team from 12 to 40+ members while building every system, structure, and cultural framework required to sustain that growth.</p></div><span class="work-tag">BUILD · LEAD</span></div>
-  </div>
-</section>
-
-<!-- THINKING -->
-<section class="work s-white">
-  <div class="work-header"><div class="section-tag">Thinking</div><h2 class="work-title">Latest from the blog.</h2></div>
-  <div class="articles-grid" style="margin-top:0;">
-    <div class="article-card build" data-tags="build framework" onclick="window.location='/insights'">
-    <div class="article-img" style="background:linear-gradient(135deg,#1a0808,#2a1010);">
-      <div class="article-img-bg" style="color:#FE7235;">ORG</div>
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(254,114,53,0.25),rgba(254,167,53,0.1));"></div>
-    </div>
-    <div class="article-body">
-      <div class="article-meta">
-        <span class="meta-tag tag-build">BUILD</span>
-        <span class="meta-tag tag-framework">Framework</span>
-        <span class="meta-date">April 2026</span>
+    <div class="pp-intensive" id="intensive">
+      <div>
+        <h3>The Catalyst Intensive.</h3>
+        <p>A 90-day embedded engagement to fix structure, build systems, and unlock growth.</p>
       </div>
-      <div class="article-title">The 5-Layer Org Design Framework Every Growing Company Needs</div>
-      <p class="article-excerpt">Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth.</p>
-      <div class="article-footer">
-        <div class="article-author">Maryke Fischer</div>
-        <div class="article-read-more">4 min</div>
-      </div>
+      <a href="/#contact" onclick="openModal('form','intensive');return false;" class="pp-btn pp-btn-solid">Learn more</a>
     </div>
   </div>
-    <div class="article-card lead" data-tags="lead thought" onclick="window.location='/insights'">
-    <div class="article-img" style="background:linear-gradient(135deg,#0c0518,#180830);">
-      <div class="article-img-bg" style="color:#a855f7;">LEAD</div>
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(124,58,237,0.25),rgba(168,85,247,0.1));"></div>
-    </div>
-    <div class="article-body">
-      <div class="article-meta">
-        <span class="meta-tag tag-lead">LEAD</span>
-        <span class="meta-tag tag-thought">Thought Piece</span>
-        <span class="meta-date">April 2026</span>
-      </div>
-      <div class="article-title">Why "Culture Fit" Is the Wrong Thing to Hire For</div>
-      <p class="article-excerpt">Culture fit sounds like a good idea until you realise it's often a proxy for hiring people who think like you. What growing organisations actually need is culture contribution. The distinction matters more than most leaders realise.</p>
-      <div class="article-footer">
-        <div class="article-author">Maryke Fischer</div>
-        <div class="article-read-more">3 min</div>
-      </div>
-    </div>
-  </div>
-    <div class="article-card grow" data-tags="grow article" onclick="window.location='/insights'">
-    <div class="article-img" style="background:linear-gradient(135deg,#061520,#0a2030);">
-      <div class="article-img-bg" style="color:#00C3FF;">GROW</div>
-      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(0,119,255,0.25),rgba(0,195,255,0.1));"></div>
-    </div>
-    <div class="article-body">
-      <div class="article-meta">
-        <span class="meta-tag tag-grow">GROW</span>
-        <span class="meta-tag tag-article">Article</span>
-        <span class="meta-date">March 2026</span>
-      </div>
-      <div class="article-title">Most Growth Problems Are Positioning Problems.</div>
-      <p class="article-excerpt">Most businesses we work with think they need more leads. What they actually need is to be more specific about who they serve and why they're the right choice. Positioning is a growth strategy.</p>
-      <div class="article-footer">
-        <div class="article-author">Carmen Naidoo</div>
-        <div class="article-read-more">5 min</div>
-      </div>
-    </div>
-  </div>
-  </div>
-  <div style="text-align:center;margin-top:40px;"><a href="/insights" class="btn-ghost">Read all insights &#8594;</a></div>
 </section>
 
-<!-- NEWSLETTER -->
-<section class="newsletter s-cream">
-  <div class="newsletter-inner">
-    <div class="newsletter-tag">Stay Sharp</div>
-    <h2>Thinking delivered<br>to your <span>inbox.</span></h2>
-    <p>No noise. One piece of thinking per month: frameworks, perspectives, and hard-won lessons from the work we're doing.</p>
-    <div class="email-form">
-      <input type="email" class="email-input" placeholder="your@email.com" id="nl-email">
-      <button class="email-btn" onclick="subscribeNewsletter()">Subscribe</button>
+<!-- WHO WE WORK WITH -->
+<section class="pp-who" aria-label="Who we work with">
+  <div class="pp-wrap">
+    <h2 class="pp-h3">Who we work with</h2>
+    <ul class="pp-clients"><li class="pp-client">Grow Church</li><li class="pp-client">FVLN</li><li class="pp-client">Indigo &amp; Oak</li><li class="pp-client">New Life Church</li><li class="pp-client">Connection Therapy Clinic</li></ul>
+  </div>
+</section>
+
+<!-- INTRODUCING US -->
+<section class="pp-intro" id="about">
+  <div class="pp-wrap pp-intro-grid">
+    <div class="pp-intro-copy">
+      <p class="pp-tag">The partners</p>
+      <h2 class="pp-h2">Built by founders.<br>For founders.</h2>
+      <p class="pp-lead">Carmen Naidoo and Maryke Fischer bring combined experience across executive leadership, organisational design, brand strategy, and operational systems. We've sat in the founder's seat. We know what it costs to build without structure.</p>
+      <a class="pp-btn pp-btn-line" href="/about">Meet the team<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <div class="pp-people">
+      <figure class="pp-person">
+        <div class="pp-portrait"><img class="portrait-bw" src="/carmen-naidoo-portrait-bw.jpg" alt="Carmen Naidoo" loading="lazy" width="799" height="1000"><img class="portrait-colour" src="/carmen-naidoo-portrait.jpg" alt="" loading="lazy" width="799" height="1000"></div>
+        <figcaption><strong>Carmen Naidoo</strong><span>Co-Founder, Growth &amp; Brand Strategy</span></figcaption>
+      </figure>
+      <figure class="pp-person">
+        <div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer" loading="lazy" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-portrait.jpg" alt="" loading="lazy" width="800" height="1000"></div>
+        <figcaption><strong>Maryke Fischer</strong><span>Co-Founder, Organisational Design</span></figcaption>
+      </figure>
     </div>
   </div>
 </section>
@@ -2038,6 +2070,24 @@ if (hamburgerBtn) {
   document.documentElement.classList.add('hf-js');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){mark.classList.add('in');io.disconnect();}});},{threshold:0.35});
   io.observe(mark);
+})();
+</script>
+<script>
+/* v3: rail arrows + one-time scroll rise */
+(function(){
+  var rail=document.getElementById('pp-rail');
+  document.querySelectorAll('.pp-arrow').forEach(function(b){
+    b.addEventListener('click',function(){
+      var card=rail&&rail.querySelector('.pp-case'); if(!card) return;
+      rail.scrollBy({left:(+b.dataset.dir)*(card.getBoundingClientRect().width+20),behavior:PRM?'auto':'smooth'});
+    });
+  });
+  if(!('IntersectionObserver' in window)||PRM) return;
+  var els=document.querySelectorAll('.pp-case,.pp-head,.pp-pillar,.pp-intensive,.pp-client,.pp-intro-copy,.pp-person');
+  if(!els.length) return;
+  document.documentElement.classList.add('pp-js');
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{threshold:.15});
+  els.forEach(function(el,i){el.classList.add('pp-rise');el.style.setProperty('--i',i%4);io.observe(el);});
 })();
 </script>
 </body>
