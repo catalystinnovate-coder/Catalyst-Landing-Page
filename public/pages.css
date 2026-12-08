@@ -889,3 +889,6 @@ textarea.ct-input{height:auto;min-height:200px;padding:22px 26px;border-radius:3
 }
 @media (max-width:560px){.sv-steps,.sv-steps.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){.sv-tabs-wrap,.sv-tab,.sv-btn,.sv-btn svg{transition:none}}
+
+/* touch targets */
+@media (max-width:768px){.ct-mail{min-height:44px}}

@@ -183,3 +183,5 @@ html,body{background:#E4EEFC}
 @media (prefers-reduced-transparency:reduce){
   .bk-card{background:#fff;-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+
+.bk-link{padding:6px 4px}

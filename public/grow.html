@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>GROW — Brand Strategy and Growth Marketing Consulting | Catalyst Innovation Solutions</title>
+<title>Grow: Brand Strategy and Growth Marketing | Catalyst</title>
 <meta name="description" content="Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture for companies ready to amplify what's working inside.">
 <meta property="og:title" content="GROW — Brand Strategy and Growth Marketing Consulting | Catalyst Innovation Solutions">
 <meta property="og:description" content="Brand positioning, go-to-market strategy, content and distribution systems, and growth architecture for companies ready to amplify what's working inside.">
@@ -224,7 +224,7 @@ body{font-family:'Glacial Indifference',sans-serif;background:var(--bg);color:va
 .hero-inner{position:relative;z-index:2;max-width:860px}
 .hero-eyebrow{
   display:flex;align-items:center;gap:10px;
-  font-size:11px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;
+  font-size:12px;font-weight:700;letter-spacing:0.24em;text-transform:uppercase;
   color:rgba(255,255,255,0.45);margin-bottom:32px;
 }
 .dot-sm{display:inline-block;width:7px;height:7px;background:var(--cobalt);border-radius:50%;flex-shrink:0}
@@ -318,7 +318,7 @@ body{font-family:'Glacial Indifference',sans-serif;background:var(--bg);color:va
 }
 .signal-label{
   display:flex;align-items:center;gap:8px;
-  font-size:10px;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;
+  font-size:12px;font-weight:700;letter-spacing:0.26em;text-transform:uppercase;
   color:var(--cobalt);margin-bottom:20px;
 }
 .signal-title{
@@ -376,7 +376,7 @@ body{font-family:'Glacial Indifference',sans-serif;background:var(--bg);color:va
   color:var(--white);max-width:580px;line-height:1.3;
 }
 .btn-outline{
-  font-family:'Glacial Indifference',sans-serif;font-size:11px;font-weight:700;
+  font-family:'Glacial Indifference',sans-serif;font-size:12px;font-weight:700;
   letter-spacing:0.12em;text-transform:uppercase;
   color:var(--cobalt);border:1.5px solid var(--cobalt);
   padding:13px 28px;border-radius:100px;text-decoration:none;white-space:nowrap;
@@ -396,7 +396,7 @@ body{font-family:'Glacial Indifference',sans-serif;background:var(--bg);color:va
 }
 .related-card:hover{border-color:rgba(0,119,254,0.3);background:rgba(0,119,254,0.04);transform:translateY(-4px)}
 .related-service-tag{
-  font-size:10px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
+  font-size:12px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;
   color:rgba(255,255,255,0.3);margin-bottom:16px;
 }
 .related-service-name{
@@ -407,7 +407,7 @@ body{font-family:'Glacial Indifference',sans-serif;background:var(--bg);color:va
 .related-card.lead .related-service-name{color:var(--amber)}
 .related-service-desc{font-size:14px;line-height:1.72;color:rgba(255,255,255,0.45);margin-bottom:24px}
 .related-arrow{
-  font-size:11px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cobalt);
+  font-size:12px;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--cobalt);
 }
 
 /* ── CTA SECTION ── */
@@ -445,9 +445,9 @@ footer{
 .footer-logo{font-family:'Aburo',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:0.08em}
 .footer-logo span{color:var(--cobalt)}
 .footer-links{display:flex;gap:28px}
-.footer-links a{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s}
+.footer-links a{font-size:12px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s}
 .footer-links a:hover{color:rgba(255,255,255,0.65)}
-.footer-copy{font-size:11px;color:rgba(255,255,255,0.18)}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.18)}
 
 /* ── REVEAL ── */
 .reveal{opacity:0;transform:translateY(28px);will-change:transform;transition:opacity 0.8s cubic-bezier(0.22,1,0.36,1),transform 0.8s cubic-bezier(0.22,1,0.36,1)}
@@ -507,6 +507,7 @@ function openModal(tab, service) {
   modal.style.display = 'flex';
   switchTab(tab === 'form' ? 'form' : 'cal');
   // optional: pre-select the service area (e.g. openModal('form', 'intensive')); a later plain open clears our preset
+  window.__mfOpener = document.activeElement;
   const svc = modal.querySelector('select[name="service"]');
   if (svc) {
     if (service) { svc.value = service; svc.dataset.preset = '1'; }
@@ -521,6 +522,19 @@ function openModal(tab, service) {
   panel.style.transition = 'transform 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease';
   panel.style.transform = 'translateY(0)';
   panel.style.opacity = '1';
+  panel.setAttribute('tabindex', '-1');
+  setTimeout(function () { panel.focus({ preventScroll: true }); }, 60);
+  if (!modal.__trap) {
+    modal.__trap = 1;
+    modal.addEventListener('keydown', function (e) {
+      if (e.key !== 'Tab') return;
+      var f = [].filter.call(modal.querySelectorAll('button,[href],input,select,textarea,iframe'), function (el) { return el.type !== 'hidden' && el.tabIndex >= 0 && el.offsetParent !== null; });
+      if (!f.length) return;
+      var a = f[0], z = f[f.length - 1], cur = document.activeElement;
+      if (e.shiftKey && (cur === a || cur === panel)) { e.preventDefault(); z.focus(); }
+      else if (!e.shiftKey && cur === z) { e.preventDefault(); a.focus(); }
+    });
+  }
 }
 function closeModal() {
   const modal = document.getElementById('contact-modal');
@@ -529,6 +543,7 @@ function closeModal() {
   panel.style.transform = 'translateY(32px)';
   panel.style.opacity = '0';
   document.body.style.overflow = '';
+  if (window.__mfOpener && window.__mfOpener.focus) { try { window.__mfOpener.focus({ preventScroll: true }); } catch (e) {} }
   setTimeout(() => { modal.style.display = 'none'; }, 400);
 }
 function switchTab(tab) {
@@ -624,10 +639,12 @@ document.addEventListener('DOMContentLoaded', function() {
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/chrome.css">
 <link rel="stylesheet" href="/pages.css">
+<link rel="canonical" href="https://thecatalystinnovation.com/grow">
 </head>
 <body data-p="grow">
+<a class="skip-link" href="#main">Skip to content</a>
 
-<nav class="site-nav">
+<nav class="site-nav" aria-label="Main">
   <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
   <ul class="nav-links">
     <li class="nav-indicator" aria-hidden="true"></li>
@@ -666,6 +683,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </ul>
   <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
 </div>
+<main id="main">
 
 
 <!-- HERO -->
@@ -714,7 +732,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- APPROACH -->
 <section class="approach-section">
   <div class="section-tag reveal"><span class="dot-sm"></span> Our Approach</div>
-  <div class="section-h2 reveal">How GROW works.</div>
+  <div role="heading" aria-level="2" class="section-h2 reveal">How GROW works.</div>
   <div class="steps">
     <div class="step reveal">
       <div class="step-num">01</div>
@@ -758,7 +776,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- CAPABILITIES -->
 <section class="capabilities-section">
   <div class="section-tag"><span class="dot-sm"></span> Capabilities</div>
-  <div class="section-h2">What we deliver.</div>
+  <div role="heading" aria-level="2" class="section-h2">What we deliver.</div>
   <div class="cap-grid">
     <div class="cap-card reveal" id="brand-positioning">
       <div class="cap-num">01</div>
@@ -791,7 +809,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- WHO IT'S FOR -->
 <section class="who-section">
   <div class="section-tag"><span class="dot-sm"></span> Who It's For</div>
-  <div class="section-h2">Recognise any of these?</div>
+  <div role="heading" aria-level="2" class="section-h2">Recognise any of these?</div>
   <div class="signal-grid">
     <div class="signal-card reveal">
       <div class="signal-label"><span class="dot-sm"></span> Signal One</div>
@@ -836,7 +854,7 @@ document.addEventListener('DOMContentLoaded', function() {
 <!-- WHY CATALYST -->
 <section class="why-section">
   <div class="section-tag"><span class="dot-sm"></span> Why Catalyst</div>
-  <div class="section-h2">Growth consulting with operational depth.</div>
+  <div role="heading" aria-level="2" class="section-h2">Growth consulting with operational depth.</div>
   <div class="two-col">
     <div class="why-col-body reveal">
       <p>Most marketing consultancies start and end at the brand. Catalyst's GROW practice is built by people who have also built operations, managed financial risk, and led organisations through complex change. That background shapes how growth strategy gets designed.</p>
@@ -959,6 +977,7 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </section>
 
+</main>
 <footer class="site-footer" data-nav="dark">
   <div class="footer-top">
     <div class="footer-lead">
@@ -1016,7 +1035,7 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
 
 </script>
 <!-- CONTACT MODAL -->
-<div id="contact-modal" style="
+<div id="contact-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" style="
   display:none;
   position:fixed;inset:0;z-index:9999;
   align-items:center;justify-content:center;
@@ -1050,10 +1069,10 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
       border-bottom:1px solid #f0f0f0;
     ">
       <div>
-        <div style="font-family:'Barlow',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
-        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;">Start the Conversation</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;" id="modal-title">Start the Conversation</div>
       </div>
-      <button onclick="closeModal()" style="
+      <button type="button" aria-label="Close" onclick="closeModal()" style="
         width:40px;height:40px;border-radius:50%;
         background:#f4f6f9;border:none;cursor:pointer;
         display:flex;align-items:center;justify-content:center;
@@ -1090,8 +1109,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
         <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
           <div>
-            <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Name</label>
-            <input type="text" name="name" required placeholder="Your full name" style="
+            <label style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Name</label>
+            <input type="text" name="name" aria-label="Your name" autocomplete="name" required placeholder="Your full name" style="
               width:100%;padding:12px 16px;
               border:1.5px solid #e8eaf0;border-radius:10px;
               font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
@@ -1099,8 +1118,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
             " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'">
           </div>
           <div>
-            <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Email</label>
-            <input type="email" name="email" required placeholder="your@email.com" style="
+            <label style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Email</label>
+            <input type="email" name="email" aria-label="Email address" autocomplete="email" required placeholder="your@email.com" style="
               width:100%;padding:12px 16px;
               border:1.5px solid #e8eaf0;border-radius:10px;
               font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
@@ -1109,8 +1128,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           </div>
         </div>
         <div style="margin-bottom:16px;">
-          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Company</label>
-          <input type="text" name="company" placeholder="Your company name" style="
+          <label style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Company</label>
+          <input type="text" name="company" aria-label="Company" autocomplete="organization" placeholder="Your company name" style="
             width:100%;padding:12px 16px;
             border:1.5px solid #e8eaf0;border-radius:10px;
             font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;font-weight:300;
@@ -1118,8 +1137,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'">
         </div>
         <div style="margin-bottom:16px;">
-          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">What are you working on?</label>
-          <select name="service" style="
+          <label style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">What are you working on?</label>
+          <select name="service" aria-label="What do you need help with" style="
             width:100%;padding:12px 16px;
             border:1.5px solid #e8eaf0;border-radius:10px;
             font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
@@ -1134,8 +1153,8 @@ document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
           </select>
         </div>
         <div style="margin-bottom:24px;">
-          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Tell us where you are</label>
-          <textarea name="message" required rows="4" placeholder="What's the biggest challenge your business is facing right now?" style="
+          <label style="font-family:'Barlow',sans-serif;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Tell us where you are</label>
+          <textarea name="message" aria-label="Your message" required rows="4" placeholder="What's the biggest challenge your business is facing right now?" style="
             width:100%;padding:12px 16px;
             border:1.5px solid #e8eaf0;border-radius:10px;
             font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;

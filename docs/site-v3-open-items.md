@@ -111,6 +111,26 @@ Ordered by effect. Most are small and use content we already have.
 - The old wide Services tray, the Work case cards, and the Insights and About pop-ups are no longer in the header. Their content still lives on `/services`, `/work`, `/insights` and `/about`. The old dropdown CSS is still in the files, unused.
 - The dropdown also opens with the keyboard (Tab onto Services).
 
+## 5e. Quality pass (full audit, 2026-12-08)
+
+**What was checked:** all 21 pages at 1280, 768 and 390px (overflow, headings, alt text, link names, form labels, contrast, tap targets, tiny text), a crawl of every link, image and anchor, the anti-slop finish gate, the real `vite build` and `tsc --noEmit` (both clean), structured data, console errors, and keyboard use of the contact pop-up.
+
+**Fixed:**
+- Contact pop-up: now a proper dialog (role, name), focus moves into it on open, is trapped inside it, and returns to the button on close; every field has a label and autocomplete hint; the close button has a name.
+- Every page: skip-to-content link, `<main>` landmark, named main nav, heading order fixed on Build, Lead, Grow and the Five-layer article.
+- Canonical tags added to the 12 pages missing them; page titles trimmed to about 60 characters (the homepage title is now "Brand Strategy, Org Design and Leadership Consultants | Catalyst", revert if you want the longer one).
+- Text: nothing under 12px any more (case studies, homepage tags, footer labels, pop-up labels), still condensed uppercase.
+- Mobile tap targets: footer links, back-to-top, "Explore" links, contact email, booking "Change".
+- Added `robots.txt` and `sitemap.xml` (20 pages; `/intensive` left out until it has content).
+
+**Still open, need your call:**
+1. **526 MB of unused stock originals in `public/`** (51 images, some 27 MB each). They are already on `main` and get shipped with every deploy. No page uses them. Suggest moving them out of the repo; I have not deleted anything.
+2. **Case-study hero images are empty dark panels** (an image slot waiting for real visuals). Needs images from you.
+3. Stale files: `public/index.html` and the root `about.html`, `build.html`, `grow.html`, `lead.html`, `work.html`, `insights.html` are not what the site serves. Safe to delete once you agree.
+4. The contact pop-up code is copy-pasted into 20 files. Works, but any change needs 20 edits.
+5. **Not tested:** Safari, a real phone, a Lighthouse score, screen readers.
+6. The gate still warns "no empty state" (the pop-up's send form) and some off-scale radii (2 to 24px) in the older pages. Cosmetic.
+
 ## 6. Booking (`/book`)
 
 - **Availability is invented.** Mon to Fri, 09:00 to 16:00 SAST, 12 hours' notice. One config block at the top of `public/book.js`.
