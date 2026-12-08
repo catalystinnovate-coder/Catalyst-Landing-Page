@@ -1,0 +1,1048 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 5-Layer Org Design Framework Every Growing Company Needs | Catalyst Insights</title>
+<meta name="description" content="Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth.">
+<link rel="canonical" href="https://thecatalystinnovation.com/insights/five-layer-org-design-framework">
+<meta property="og:title" content="The 5-Layer Org Design Framework Every Growing Company Needs | Catalyst Insights">
+<meta property="og:description" content="Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth.">
+<meta property="og:image" content="/logo-black.svg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://thecatalystinnovation.com/insights/five-layer-org-design-framework">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="The 5-Layer Org Design Framework Every Growing Company Needs | Catalyst Insights">
+<meta name="twitter:description" content="Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth.">
+<meta name="twitter:image" content="/logo-black.svg">
+<style>
+@font-face{font-family:'Aburo';src:url('/fonts/Aburo/Aburo-Regular.ttf') format('truetype');font-weight:400;font-display:swap}
+@font-face{font-family:'Aburo';src:url('/fonts/Aburo/Aburo-Medium.ttf') format('truetype');font-weight:500;font-display:swap}
+@font-face{font-family:'Aburo';src:url('/fonts/Aburo/Aburo-Semibold.ttf') format('truetype');font-weight:600;font-display:swap}
+@font-face{font-family:'Aburo';src:url('/fonts/Aburo/Aburo-Bold.ttf') format('truetype');font-weight:700;font-display:swap}
+@font-face{font-family:'Glacial Indifference';src:url('/fonts/glacial-indifference/GlacialIndifference-Regular.otf') format('opentype');font-weight:400;font-display:swap}
+@font-face{font-family:'Glacial Indifference';src:url('/fonts/glacial-indifference/GlacialIndifference-Bold.otf') format('opentype');font-weight:700;font-display:swap}
+
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --cobalt:#0077FE;--sky:#08C3FF;--coral:#FE7234;--amber:#FEA835;
+  --bg:#0E0D0D;--bg2:#111010;--white:#fff;
+
+  --ease-smooth:cubic-bezier(0.4,0,0.2,1);
+  --ease-spring:cubic-bezier(0.34,1.56,0.64,1);
+  --space-xs:0.5rem;--space-sm:1rem;--space-md:2rem;--space-lg:4rem;--space-xl:8rem;
+}
+html{scroll-behavior:smooth;background:#0E0D0D}
+body{font-family:'Glacial Indifference',sans-serif;background:#0E0D0D;color:var(--white);overflow-x:hidden;line-height:1.6;padding-top:88px}
+
+/* ── NAV ── */
+.site-nav{
+  position:fixed;top:16px;left:50%;transform:translateX(-50%);
+  width:calc(100% - 48px);max-width:1200px;height:64px;
+  background:#fff;border-radius:50px;
+  box-shadow:0 4px 32px rgba(0,0,0,0.12);
+  z-index:1000;display:flex;align-items:center;padding:0 8px 0 20px;
+}
+.nav-logo{display:flex;align-items:center;text-decoration:none;flex-shrink:0;line-height:0}
+.nav-links{
+  display:flex;align-items:center;list-style:none;
+  margin:0 auto;padding:0;
+}
+.nav-links>li{list-style:none;position:relative}
+.nav-links .sep{color:rgba(14,13,13,0.25);font-size:10px;user-select:none;padding:0 2px;list-style:none}
+.nav-link{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.78rem;
+  text-transform:uppercase;letter-spacing:0.12em;
+  color:#0E0D0D;opacity:0.6;text-decoration:none;
+  display:inline-flex;align-items:center;gap:4px;
+  padding:22px 14px;white-space:nowrap;position:relative;transition:opacity 0.2s;
+}
+.nav-link:hover{opacity:1;color:#0E0D0D}
+.nav-link.active{color:#0077FE;opacity:1}
+.nav-chevron{width:10px;height:6px;flex-shrink:0;transition:transform 0.2s}
+.has-dropdown.open .nav-chevron{transform:rotate(180deg)}
+.nav-line{
+  position:absolute;top:0;left:50%;transform:translateX(-50%);
+  height:3px;border-radius:0 0 3px 3px;width:60%;
+  opacity:0;transition:opacity 0.2s;pointer-events:none;
+}
+.nav-link:hover .nav-line,.nav-link.active .nav-line{opacity:1}
+.lnk-services .nav-line{background:#0077FE;box-shadow:0 0 8px 2px rgba(0,119,254,0.4)}
+.lnk-work     .nav-line{background:#0077FE;box-shadow:0 0 8px 2px rgba(0,119,254,0.4)}
+.lnk-ins      .nav-line{background:#08C3FF;box-shadow:0 0 8px 2px rgba(8,195,255,0.4)}
+.lnk-about    .nav-line{background:#0077FE;box-shadow:0 0 8px 2px rgba(0,119,254,0.4)}
+/* ── DROPDOWN BASE (fixed) ── */
+.dropdown{
+  position:fixed;top:80px;left:50%;
+  transform:translateX(-50%) translateY(-12px);
+  width:860px;max-width:calc(100vw - 48px);
+  background:#fff;border-radius:20px;
+  box-shadow:0 20px 60px rgba(0,0,0,0.15);
+  padding:40px;
+  opacity:0;pointer-events:none;
+  transition:opacity 0.2s ease,transform 0.4s cubic-bezier(0.34,1.56,0.64,1);
+  z-index:1010;
+  font-family:'Glacial Indifference',sans-serif;
+}
+.has-dropdown.open .dropdown{
+  opacity:1;transform:translateX(-50%) translateY(0);pointer-events:auto;
+}
+/* ── SERVICES TRAY ── */
+.svc-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:40px}
+.svc-rule{height:3px;width:100%;margin-bottom:20px;border-radius:2px}
+.svc-build .svc-rule{background:#0077FE}
+.svc-lead  .svc-rule{background:#FE7234}
+.svc-grow  .svc-rule{background:#FEA835}
+.svc-label{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.2em;
+  margin-bottom:8px;display:block;
+}
+.svc-build .svc-label{color:#0077FE}
+.svc-lead  .svc-label{color:#FE7234}
+.svc-grow  .svc-label{color:#FEA835}
+.svc-subhead{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.75rem;color:#999;text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:14px;display:block;
+}
+.svc-desc{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.9rem;color:#444;line-height:1.7;margin-bottom:16px;
+}
+.svc-divider{height:1px;background:#eee;margin-bottom:14px}
+.svc-link{
+  display:block;font-family:'Glacial Indifference',sans-serif;
+  font-size:0.88rem;color:#666;text-decoration:none;
+  padding:5px 0;transition:color 0.15s;
+}
+.svc-build .svc-link:hover{color:#0077FE}
+.svc-lead  .svc-link:hover{color:#FE7234}
+.svc-grow  .svc-link:hover{color:#FEA835}
+.svc-footer{border-top:1px solid #eee;margin-top:28px;padding-top:18px;text-align:center}
+.svc-footer-link{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.85rem;color:#0077FE;text-decoration:none;letter-spacing:0.05em;
+}
+.svc-footer-link:hover{opacity:0.75}
+/* ── WORK / INSIGHTS TRAYS ── */
+.dropdown-cards{width:800px}
+.dc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:20px}
+.dc-card{
+  background:#fff;border:1px solid #eee;border-radius:12px;padding:24px;
+  text-decoration:none;display:block;
+  transition:box-shadow 0.2s,transform 0.2s;
+}
+.dc-card:hover{box-shadow:0 8px 24px rgba(0,0,0,0.1);transform:translateY(-4px)}
+.dc-label{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;
+  font-weight:700;margin-bottom:8px;display:block;
+}
+.dc-label-grow{color:#FEA835}
+.dc-label-build{color:#0077FE}
+.dc-label-lead{color:#FE7234}
+.dc-title{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:1rem;font-weight:600;color:#0E0D0D;
+  margin:8px 0;line-height:1.3;
+}
+.dc-desc{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.875rem;color:#666;line-height:1.6;
+}
+.dc-footer{border-top:1px solid #eee;padding-top:14px;text-align:left}
+.dc-footer-link{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.85rem;color:#0077FE;text-decoration:none;
+}
+.dc-footer-link:hover{opacity:0.75}
+/* ── ABOUT TRAY ── */
+.dropdown-about{width:320px;padding:8px}
+.about-nav-item{
+  display:block;text-decoration:none;
+  padding:16px;border-radius:10px;
+  transition:background 0.15s;
+}
+.about-nav-item:hover{background:rgba(0,119,254,0.05)}
+.about-nav-title{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.9rem;font-weight:700;color:#0E0D0D;
+  margin-bottom:4px;
+}
+.about-nav-sub{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.8rem;color:#888;
+}
+.nav-cta{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.78rem;
+  text-transform:uppercase;letter-spacing:0.1em;
+  color:#fff;background:#0077FE;
+  border-radius:50px;padding:10px 20px;
+  text-decoration:none;flex-shrink:0;white-space:nowrap;
+  transition:opacity 0.2s;margin-left:16px;
+}
+.nav-cta:hover{opacity:0.85}
+#nav-overlay{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,0.25);
+  backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
+  z-index:998;opacity:0;pointer-events:none;transition:opacity 0.2s ease;
+}
+#nav-overlay.active{opacity:1;pointer-events:auto}
+/* ── WORK TRAY (thumbnails) ── */
+.dropdown-work{width:920px}
+.dropdown-work .dc-card{padding:0;overflow:hidden}
+.dropdown-work .dc-grid{margin-bottom:20px}
+.dc-thumb-wrap{overflow:hidden;height:160px;display:block;border-radius:10px 10px 0 0}
+.dc-thumb{width:100%;height:160px;object-fit:cover;display:block;border-radius:10px 10px 0 0;will-change:transform;transition:transform 0.4s ease}
+.dc-card:hover .dc-thumb{transform:scale(1.08)}
+.dc-card-body{padding:14px 20px 20px}
+/* ── INSIGHTS TRAY (horizontal editorial) ── */
+.dropdown-ins{width:920px}
+.di-list{margin-bottom:20px}
+.di-card{display:flex;gap:20px;align-items:flex-start;padding:20px 0;border-bottom:1px solid #f0f0f0;text-decoration:none}
+.di-card:last-child{border-bottom:none}
+.di-thumb-wrap{width:120px;min-width:120px;height:100px;overflow:hidden;border-radius:8px;flex-shrink:0}
+.di-thumb{width:100%;height:100%;object-fit:cover;display:block;will-change:transform;transition:filter 0.2s}
+.di-card:hover .di-thumb{filter:brightness(1.1)}
+.di-content{flex:1;padding-top:2px}
+.di-label{font-family:'Glacial Indifference',sans-serif;font-size:0.7rem;text-transform:uppercase;letter-spacing:0.2em;font-weight:700;margin-bottom:6px;display:block}
+.di-title{font-family:'Glacial Indifference',sans-serif;font-size:0.95rem;font-weight:600;color:#0E0D0D;margin:0 0 8px;line-height:1.3;transition:color 0.15s}
+.di-card:hover .di-title{color:#0077FE}
+.di-desc{font-family:'Glacial Indifference',sans-serif;font-size:0.82rem;color:#888;line-height:1.55;margin:0}
+
+/* ── HERO ── */
+.about-hero{
+  padding:100px 80px 80px;
+  background:#0E0D0D;
+  position:relative;overflow:hidden;
+}
+.about-hero::before{
+  content:'';position:absolute;top:-100px;right:-80px;
+  width:700px;height:700px;border-radius:50%;
+  background:radial-gradient(circle,rgba(0,119,254,0.07) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-eyebrow{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.72rem;text-transform:uppercase;letter-spacing:0.22em;
+  color:var(--cobalt);margin-bottom:28px;display:flex;align-items:center;gap:10px;
+}
+.dot-sm{width:5px;height:5px;border-radius:50%;background:var(--cobalt);display:inline-block;flex-shrink:0}
+.about-hero h1{
+  font-family:'Aburo',sans-serif;font-size:clamp(2.8rem,6vw,5rem);
+  font-weight:700;line-height:1.05;letter-spacing:-0.02em;
+  color:var(--white);max-width:800px;margin-bottom:28px;
+}
+.about-hero h1 em{font-style:italic;color:rgba(255,255,255,0.4)}
+.hero-sub{
+  font-family:'Glacial Indifference',sans-serif;font-size:1.05rem;
+  color:rgba(255,255,255,0.5);max-width:560px;line-height:1.7;
+}
+.hero-stripe{
+  height:3px;
+  background:linear-gradient(90deg,var(--cobalt),var(--sky),var(--amber),var(--coral));
+}
+
+/* ── SHARED ── */
+.section-tag{
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.68rem;text-transform:uppercase;letter-spacing:0.22em;
+  color:rgba(255,255,255,0.3);display:flex;align-items:center;gap:8px;
+  margin-bottom:20px;
+}
+.section-h2{
+  font-family:'Aburo',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:700;line-height:1.1;letter-spacing:-0.01em;
+  color:var(--white);margin-bottom:16px;
+}
+.section-sub{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.95rem;
+  color:rgba(255,255,255,0.45);line-height:1.7;max-width:560px;
+}
+
+/* ── ORIGIN ── */
+.origin-section{padding:120px 0;background:#0E0D0D}
+.origin-inner{
+  max-width:1200px;margin:0 auto;padding:0 80px;
+  display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:start;
+}
+.origin-quote{
+  font-family:'Aburo',sans-serif;font-size:clamp(1.4rem,2.2vw,1.9rem);
+  font-weight:700;line-height:1.35;color:var(--white);
+  padding-left:24px;border-left:3px solid var(--cobalt);
+}
+.origin-copy p{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.95rem;
+  color:rgba(255,255,255,0.5);line-height:1.8;margin-bottom:20px;
+}
+.origin-copy p:last-child{margin-bottom:0}
+
+/* ── FRAMEWORK ── */
+.framework-section{
+  padding:120px 0;background:#111010;
+  border-top:1px solid rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.framework-inner{max-width:1200px;margin:0 auto;padding:0 80px}
+.pillar-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.pillar-card{
+  background:#fff;color:#0E0D0D;
+  border-radius:16px;padding:36px 32px;
+  position:relative;overflow:hidden;
+  box-shadow:0 4px 24px rgba(0,0,0,0.08);
+  transition:box-shadow 0.3s,transform 0.3s;
+}
+.pillar-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.14);transform:translateY(-4px)}
+.pillar-top-bar{
+  position:absolute;top:0;left:0;right:0;height:3px;
+}
+.pillar-label{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.72rem;
+  text-transform:uppercase;letter-spacing:0.2em;font-weight:700;
+  margin-bottom:14px;margin-top:10px;
+}
+.pillar-card h3{
+  font-family:'Aburo',sans-serif;font-size:1.15rem;font-weight:700;
+  color:#0E0D0D;margin-bottom:12px;letter-spacing:-0.01em;line-height:1.2;
+}
+.pillar-card p{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.88rem;
+  color:#666;line-height:1.7;margin-bottom:28px;
+}
+.pillar-link{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.78rem;
+  text-transform:uppercase;letter-spacing:0.12em;text-decoration:none;
+  display:inline-flex;align-items:center;gap:6px;transition:gap 0.2s;
+}
+.pillar-link:hover{gap:10px}
+
+/* ── TEAM ── */
+.team-section{padding:120px 0;background:#0E0D0D}
+.team-inner{max-width:1200px;margin:0 auto;padding:0 80px}
+.founder-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.founder-card{
+  background:#fff;color:#0E0D0D;
+  border-radius:20px;padding:48px 40px;
+  box-shadow:0 4px 32px rgba(0,0,0,0.08);
+  text-align:center;
+  transition:box-shadow 0.3s,transform 0.3s;
+}
+.founder-card:hover{box-shadow:0 12px 48px rgba(0,0,0,0.13);transform:translateY(-4px)}
+.founder-avatar{
+  width:100px;height:100px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Aburo',sans-serif;font-size:1.4rem;font-weight:700;
+  color:#fff;margin:0 auto 24px;
+  overflow:hidden;
+}
+.founder-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.cn-avatar{background:linear-gradient(135deg,#0077FE 0%,#08C3FF 100%)}
+.mf-avatar{background:linear-gradient(135deg,#FE7234 0%,#FEA835 100%)}
+.founder-name{
+  font-family:'Aburo',sans-serif;font-size:1.35rem;font-weight:700;
+  color:#0E0D0D;letter-spacing:-0.01em;margin-bottom:6px;
+}
+.founder-role{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.72rem;
+  text-transform:uppercase;letter-spacing:0.18em;
+  color:#aaa;margin-bottom:20px;
+}
+.founder-divider{width:40px;height:2px;background:#eee;margin:0 auto 20px}
+/* ── FOUNDER BIO REVEAL ON HOVER ── */
+.founder-bio{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.9rem;
+  color:#666;line-height:1.75;text-align:left;
+  max-height:0;overflow:hidden;
+  transition:max-height 0.55s cubic-bezier(0.4,0,0.2,1),opacity 0.4s ease;
+  opacity:0;
+}
+.founder-card:hover .founder-bio{max-height:22em;opacity:1;}
+
+/* ── VALUES ── */
+.values-section{
+  padding:120px 0;background:#111010;
+  border-top:1px solid rgba(255,255,255,0.04);
+  border-bottom:1px solid rgba(255,255,255,0.04);
+}
+.values-inner{max-width:1200px;margin:0 auto;padding:0 80px}
+.values-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:56px}
+.value-card{
+  background:#fff;color:#0E0D0D;
+  border-radius:16px;padding:44px 40px;
+  box-shadow:0 4px 24px rgba(0,0,0,0.06);
+  transition:box-shadow 0.3s,transform 0.3s;
+}
+.value-card:hover{box-shadow:0 12px 40px rgba(0,0,0,0.1);transform:translateY(-4px)}
+.value-number{
+  font-family:'Aburo',sans-serif;font-size:1rem;font-weight:700;
+  color:#0077FE;letter-spacing:0.1em;margin-bottom:20px;
+}
+.value-title{
+  font-family:'Aburo',sans-serif;font-size:1.3rem;font-weight:700;
+  color:#0E0D0D;margin-bottom:12px;letter-spacing:-0.01em;
+}
+.value-desc{
+  font-family:'Glacial Indifference',sans-serif;font-size:0.88rem;
+  color:#666;line-height:1.7;
+}
+
+/* ── CTA ── */
+.cta-section{
+  padding:140px 0;background:#0E0D0D;
+  background:radial-gradient(ellipse 80% 60% at 50% 0%,rgba(0,119,254,0.07) 0%,transparent 70%);
+}
+.cta-inner{max-width:680px;margin:0 auto;text-align:center;padding:0 40px}
+.cta-section h2{
+  font-family:'Aburo',sans-serif;font-size:clamp(2rem,3.5vw,2.8rem);
+  font-weight:700;color:var(--white);margin-bottom:20px;
+  letter-spacing:-0.01em;line-height:1.1;
+}
+.cta-section p{
+  font-family:'Glacial Indifference',sans-serif;font-size:1rem;
+  color:rgba(255,255,255,0.4);margin-bottom:44px;line-height:1.65;
+}
+.btn-cta{
+  display:inline-flex;align-items:center;gap:8px;
+  font-family:'Glacial Indifference',sans-serif;
+  font-size:0.85rem;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;
+  color:#fff;background:var(--cobalt);
+  padding:16px 40px;border-radius:100px;text-decoration:none;
+  transition:opacity 0.2s,transform 0.2s;
+}
+.btn-cta:hover{opacity:0.88;transform:translateY(-2px)}
+
+/* ── FOOTER ── */
+footer{
+  padding:36px 80px;background:rgba(0,0,0,0.4);
+  border-top:1px solid rgba(255,255,255,0.04);
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px;
+}
+.footer-logo{font-family:'Aburo',sans-serif;font-size:15px;font-weight:700;color:var(--white);text-decoration:none;letter-spacing:0.08em}
+.footer-logo span{color:var(--cobalt)}
+.footer-links{display:flex;gap:28px}
+.footer-links a{font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:rgba(255,255,255,0.65)}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.18)}
+
+/* ── REVEAL ── */
+.reveal{opacity:0;transform:translateY(40px);transition:opacity 0.6s ease,transform 0.6s ease}
+.reveal.vis{opacity:1;transform:translateY(0)}
+.reveal-d1{transition-delay:0.1s}
+.reveal-d2{transition-delay:0.2s}
+.reveal-d3{transition-delay:0.3s}
+.reveal-d4{transition-delay:0.4s}
+
+/* ── MOBILE ── */
+@media(max-width:900px){
+  .site-nav{width:calc(100% - 24px);top:12px;padding:0 8px 0 14px}
+  .nav-links{display:none}
+  .about-hero{padding:72px 28px 64px}
+  .about-hero::before{display:none}
+  .origin-section,.team-section,.cta-section{padding:80px 0}
+  .framework-section,.values-section{padding:80px 0}
+  .origin-inner{padding:0 28px;grid-template-columns:1fr;gap:40px}
+  .framework-inner,.team-inner,.values-inner{padding:0 28px}
+  .pillar-grid{grid-template-columns:1fr}
+  .founder-grid{grid-template-columns:1fr}
+  .founder-card{padding:36px 28px}
+  .values-grid{grid-template-columns:1fr}
+  .cta-inner{padding:0 28px}
+  footer{padding:32px 28px;flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+}
+
+/* ── SPECTRUM BAR SHIMMER ── */
+.spectrum-bar{position:relative;overflow:hidden}
+.spectrum-bar::after{
+  content:'';position:absolute;inset:0;
+  background:linear-gradient(90deg,transparent 0%,rgba(255,255,255,0.55) 50%,transparent 100%);
+  transform:translateX(-100%);
+  animation:spectrumShimmer 4s ease-in-out infinite;
+}
+@keyframes spectrumShimmer{0%,100%{transform:translateX(-100%)}60%{transform:translateX(100%)}}
+
+/* ── TICKER ── */
+.ticker-wrap{background:#0E0D0D;padding:20px 0;overflow:hidden;white-space:nowrap;
+  border-top:1px solid rgba(255,255,255,0.04);border-bottom:1px solid rgba(255,255,255,0.04);}
+.ticker-inner{display:inline-block;animation:ticker 35s linear infinite;}
+.ticker-inner:hover{animation-play-state:paused}
+.ticker-item{font-family:'Glacial Indifference',sans-serif;font-size:11px;font-weight:700;
+  letter-spacing:0.28em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0 40px;}
+.ticker-dot{color:var(--cobalt);padding:0 8px}
+@keyframes ticker{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
+</style>
+<script>
+/* Modal functions — defined early */
+function openModal(tab, service) {
+  const modal = document.getElementById('contact-modal');
+  const panel = document.getElementById('modal-panel');
+  if (!modal || !panel) return;
+  modal.style.display = 'flex';
+  switchTab(tab === 'form' ? 'form' : 'cal');
+  // optional: pre-select the service area (e.g. openModal('form', 'intensive')); a later plain open clears our preset
+  const svc = modal.querySelector('select[name="service"]');
+  if (svc) {
+    if (service) { svc.value = service; svc.dataset.preset = '1'; }
+    else if (svc.dataset.preset) { svc.value = ''; delete svc.dataset.preset; }
+  }
+  document.body.style.overflow = 'hidden';
+  // force reflow then animate
+  panel.style.transition = 'none';
+  panel.style.transform = 'translateY(32px)';
+  panel.style.opacity = '0';
+  panel.offsetHeight; // force reflow
+  panel.style.transition = 'transform 0.45s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease';
+  panel.style.transform = 'translateY(0)';
+  panel.style.opacity = '1';
+}
+function closeModal() {
+  const modal = document.getElementById('contact-modal');
+  const panel = document.getElementById('modal-panel');
+  if (!modal || !panel) return;
+  panel.style.transform = 'translateY(32px)';
+  panel.style.opacity = '0';
+  document.body.style.overflow = '';
+  setTimeout(() => { modal.style.display = 'none'; }, 400);
+}
+function switchTab(tab) {
+  const formPane = document.getElementById('pane-form');
+  const calPane  = document.getElementById('pane-cal');
+  const tabForm  = document.getElementById('tab-form');
+  const tabCal   = document.getElementById('tab-cal');
+  if (!formPane) return;
+  if (tab === 'form') {
+    formPane.style.display = 'block'; calPane.style.display = 'none';
+    tabForm.style.color = '#0077FF'; tabForm.style.borderBottomColor = '#0077FF';
+    tabCal.style.color  = '#6b7280'; tabCal.style.borderBottomColor  = 'transparent';
+  } else {
+    formPane.style.display = 'none'; calPane.style.display = 'block';
+    tabForm.style.color = '#6b7280'; tabForm.style.borderBottomColor = 'transparent';
+    tabCal.style.color  = '#0077FF'; tabCal.style.borderBottomColor  = '#0077FF';
+    if (!window._calLoaded) {
+      window._calLoaded = true;
+      const link = document.createElement('link');
+      link.rel = 'stylesheet';
+      link.href = 'https://assets.calendly.com/assets/external/widget.css';
+      document.head.appendChild(link);
+      const script = document.createElement('script');
+      script.src = 'https://assets.calendly.com/assets/external/widget.js';
+      script.onload = () => {
+        const ph = document.getElementById('cal-placeholder');
+        if (ph) ph.style.display = 'none';
+        Calendly.initInlineWidget({
+          url: 'https://calendly.com/catalystinnovate/30min',
+          parentElement: document.getElementById('pane-cal'),
+          prefill: {}, utm: {}
+        });
+      };
+      script.onerror = calFallback;
+      setTimeout(function() {
+        const pane = document.getElementById('pane-cal');
+        if (pane && !pane.querySelector('iframe')) calFallback();
+      }, 10000);
+      document.head.appendChild(script);
+    }
+  }
+}
+function calFallback() {
+  const ph = document.getElementById('cal-placeholder');
+  if (!ph) return;
+  ph.style.display = 'flex';
+  ph.innerHTML = '<div style="font-size:15px;text-align:center;">The calendar did not load.</div>' +
+    '<a href="https://calendly.com/catalystinnovate/30min" target="_blank" rel="noopener" style="font-size:15px;font-weight:600;color:#0077FF;text-decoration:none;">Book directly on Calendly</a>';
+}
+async function submitForm(e) {
+  e.preventDefault();
+  const form = e.target;
+  const btn = document.getElementById('submit-btn');
+  const success = document.getElementById('form-success');
+  let err = document.getElementById('form-error');
+  if (!err) {
+    err = document.createElement('div');
+    err.id = 'form-error';
+    err.style.cssText = "display:none;text-align:center;margin-top:14px;font-family:'Barlow',sans-serif;font-size:14px;color:#6b7280;";
+    btn.insertAdjacentElement('afterend', err);
+  }
+  err.style.display = 'none';
+  const label = btn.textContent;
+  btn.disabled = true;
+  btn.textContent = 'Sending...';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      body: new FormData(form),
+      headers: { 'Accept': 'application/json' }
+    });
+    if (!res.ok) throw new Error('Formspree ' + res.status);
+    Array.from(form.children).forEach(function(c) { if (c !== success) c.style.display = 'none'; });
+    success.style.display = 'block';
+    form.reset();
+  } catch (ex) {
+    err.textContent = 'Something went wrong sending your message. Please email info@thecatalystinnovation.com directly.';
+    err.style.display = 'block';
+    btn.disabled = false;
+    btn.textContent = label;
+  }
+}
+function scrollToSection(id) {
+  const el = document.getElementById(id);
+  if (el) el.scrollIntoView({ behavior: 'smooth' });
+}
+document.addEventListener('DOMContentLoaded', function() {
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') closeModal();
+  });
+});
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/chrome.css">
+<link rel="stylesheet" href="/pages.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "The 5-Layer Org Design Framework Every Growing Company Needs", "author": {"@type": "Person", "name": "Maryke Fischer"}, "datePublished": "2026-04", "publisher": {"@type": "Organization", "name": "Catalyst Innovation Solutions"}, "mainEntityOfPage": "https://thecatalystinnovation.com/insights/five-layer-org-design-framework", "description": "Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth."}</script>
+</head>
+<body>
+
+<nav class="site-nav">
+  <a href="/index.html" class="nav-logo"><img class="logo-on-light" src="/logo-black.svg" alt="Catalyst" style="height:48px;width:auto;"><img class="logo-on-dark" src="/logo-white.svg" alt="" aria-hidden="true" style="height:48px;width:auto;"></a>
+  <ul class="nav-links">
+    <li class="nav-indicator" aria-hidden="true"></li>
+    <li class="has-dropdown lnk-services">
+      <a href="/#services" class="nav-link">Services <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-line"></span></a>
+      <div class="dropdown">
+        <div class="svc-cols">
+          <div class="svc-col svc-build">
+            <div class="svc-rule"></div>
+            <span class="svc-label">BUILD</span>
+            <span class="svc-subhead">Organisational Design &amp; Operations</span>
+            <p class="svc-desc">The internal engine. Structure, systems, and operational infrastructure for founder-led businesses ready to scale.</p>
+            <div class="svc-divider"></div>
+            <a href="/build#org-structure" class="svc-link">Org Structure &amp; Team Design</a>
+            <a href="/build#operational-systems" class="svc-link">Operational Systems &amp; SOPs</a>
+            <a href="/build#financial-controls" class="svc-link">Financial Controls</a>
+            <a href="/build#hiring-frameworks" class="svc-link">Hiring Frameworks</a>
+            <a href="/build#fractional-coo" class="svc-link">Fractional COO</a>
+          </div>
+          <div class="svc-col svc-lead">
+            <div class="svc-rule"></div>
+            <span class="svc-label">LEAD</span>
+            <span class="svc-subhead">Leadership &amp; Culture</span>
+            <p class="svc-desc">The human layer. Management frameworks, leadership development, and culture architecture for growing teams.</p>
+            <div class="svc-divider"></div>
+            <a href="/lead#management-frameworks" class="svc-link">Management Frameworks</a>
+            <a href="/lead#leadership-development" class="svc-link">Leadership Development</a>
+            <a href="/lead#culture-design" class="svc-link">Culture Design</a>
+            <a href="/lead#accountability-systems" class="svc-link">Accountability Systems</a>
+            <a href="/lead#executive-advisory" class="svc-link">Executive Advisory</a>
+          </div>
+          <div class="svc-col svc-grow">
+            <div class="svc-rule"></div>
+            <span class="svc-label">GROW</span>
+            <span class="svc-subhead">Marketing &amp; Growth Strategy</span>
+            <p class="svc-desc">The external engine. Brand positioning, go-to-market strategy, and growth systems for ambitious founders.</p>
+            <div class="svc-divider"></div>
+            <a href="/grow#brand-positioning" class="svc-link">Brand Positioning</a>
+            <a href="/grow#go-to-market" class="svc-link">Go-To-Market Strategy</a>
+            <a href="/grow#content-distribution" class="svc-link">Content &amp; Distribution</a>
+            <a href="/grow#growth-architecture" class="svc-link">Growth Architecture</a>
+            <a href="/grow#market-expansion" class="svc-link">Market Expansion</a>
+          </div>
+        </div>
+        <div class="svc-footer">
+          <a href="/#services" class="svc-footer-link">Go to services &#8594;</a>
+        </div>
+      </div>
+    </li>
+    <li class="sep" aria-hidden="true">·</li>
+    <li class="has-dropdown lnk-work">
+      <a href="/work" class="nav-link">Work <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-line"></span></a>
+            <div class="dropdown dropdown-work">
+        <div class="dc-grid">
+          <a href="/work/grow-church" class="dc-card">
+            <div class="dc-thumb-wrap"><img loading="lazy" decoding="async" src="/crowd-at-music-concert-in-purple-light-2026-01-09-10-14-00-utc-th.jpg" class="dc-thumb" alt="Grow Church"></div>
+            <div class="dc-card-body">
+              <span class="dc-label dc-label-grow">GROW</span>
+              <div class="dc-title">Grow Church</div>
+              <p class="dc-desc">Brand identity and growth strategy for a fast-scaling faith community</p>
+            </div>
+          </a>
+          <a href="/work/fvln" class="dc-card">
+            <div class="dc-thumb-wrap"><img loading="lazy" decoding="async" src="/business-meeting-and-financial-analysis-in-office-2026-01-07-00-49-57-utc-th.jpg" class="dc-thumb" alt="FVLN, an audit and accounting firm established in 1954."></div>
+            <div class="dc-card-body">
+              <span class="dc-label dc-label-grow">GROW</span>
+              <div class="dc-title">FVLN</div>
+              <p class="dc-desc">Full rebrand and new corporate identity for an audit and accounting firm established in 1954.</p>
+            </div>
+          </a>
+          <a href="/work/new-life-church" class="dc-card">
+            <div class="dc-thumb-wrap"><img loading="lazy" decoding="async" src="/crowds-the-audience-at-a-concert-of-an-oratorium-2026-01-06-08-59-53-utc-th.jpg" class="dc-thumb" alt="New Life Church"></div>
+            <div class="dc-card-body">
+              <span class="dc-label dc-label-build">BUILD</span>
+              <div class="dc-title">New Life Church</div>
+              <p class="dc-desc">Organisational design and communications overhaul</p>
+            </div>
+          </a>
+        </div>
+        <div class="dc-footer">
+          <a href="/work" class="dc-footer-link">See all work &#8594;</a>
+        </div>
+      </div>
+    </li>
+    <li class="sep" aria-hidden="true">·</li>
+    <li class="has-dropdown lnk-ins">
+      <a href="/insights" class="nav-link active">Insights <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-line"></span></a>
+            <div class="dropdown dropdown-ins">
+        <div class="di-list">
+          <a href="/insights" class="di-card">
+            <div class="di-thumb-wrap"><img loading="lazy" decoding="async" src="/kind-leader-executive-manager-share-and-discuss-bu-2026-01-05-23-25-07-utc-th.jpg" class="di-thumb" alt=""></div>
+            <div class="di-content">
+              <span class="di-label" style="color:#FE7234">LEAD</span>
+              <div class="di-title">Why most founder-led businesses stall at the same point</div>
+              <p class="di-desc">The pattern shows up at the same revenue mark, in the same way, for the same reason.</p>
+            </div>
+          </a>
+          <a href="/insights" class="di-card">
+            <div class="di-thumb-wrap"><img loading="lazy" decoding="async" src="/top-view-of-table-with-financial-papers-and-calcul-2026-01-08-22-39-45-utc-th.jpg" class="di-thumb" alt=""></div>
+            <div class="di-content">
+              <span class="di-label" style="color:#0077FE">BUILD</span>
+              <div class="di-title">The structure problem hiding behind every growth plateau</div>
+              <p class="di-desc">Growth doesn&#8217;t stall because the market disappears. It stalls because the business can&#8217;t hold the weight.</p>
+            </div>
+          </a>
+          <a href="/insights" class="di-card">
+            <div class="di-thumb-wrap"><img loading="lazy" decoding="async" src="/business-people-meeting-using-laptop-computer-calc-2026-01-07-00-50-24-utc-th.jpg" class="di-thumb" alt=""></div>
+            <div class="di-content">
+              <span class="di-label" style="color:#FEA835">GROW</span>
+              <div class="di-title">Why positioning work fails without operational depth behind it</div>
+              <p class="di-desc">You can&#8217;t market your way out of an internal problem.</p>
+            </div>
+          </a>
+        </div>
+        <div class="dc-footer">
+          <a href="/insights" class="dc-footer-link">Read all insights &#8594;</a>
+        </div>
+      </div>
+    </li>
+    <li class="sep" aria-hidden="true">·</li>
+    <li class="has-dropdown lnk-about">
+      <a href="/about" class="nav-link">About <svg class="nav-chevron" aria-hidden="true" viewBox="0 0 10 6" fill="none"><path d="M1 1l4 4 4-4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="nav-line"></span></a>
+      <div class="dropdown dropdown-about">
+        <a href="/about" class="about-nav-item">
+          <div class="about-nav-title">Who we are</div>
+          <div class="about-nav-sub">The Catalyst story and the people behind it</div>
+        </a>
+        <a href="/about#team" class="about-nav-item">
+          <div class="about-nav-title">The Team</div>
+          <div class="about-nav-sub">Carmen Naidoo and Maryke Fischer</div>
+        </a>
+      </div>
+    </li>
+    <li class="sep" aria-hidden="true">·</li>
+    <li>
+      <a href="/#contact" onclick="if(window.openModal){openModal();return false;}" class="nav-link">Contact</a>
+    </li>
+  </ul>
+  <a href="/#contact" onclick="openModal();return false;" class="nav-cta"><span>Book an intro call</span><svg class="nav-cta-arrow" aria-hidden="true" viewBox="0 0 14 10" fill="none"><path d="M1 5h11M8 1l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span><span></span></button>
+  <span class="nav-progress" aria-hidden="true"></span>
+</nav>
+<!-- fullscreen mobile overlay -->
+<div class="mobile-nav-overlay" id="mobile-nav">
+  <div class="mobile-nav-tag">Catalyst Innovation Solutions</div>
+  <ul class="mobile-nav-links">
+    <li><a href="/build" onclick="closeMobileNav()">Build</a></li>
+    <li><a href="/lead" onclick="closeMobileNav()">Lead</a></li>
+    <li><a href="/grow" onclick="closeMobileNav()">Grow</a></li>
+    <li><a href="/work" onclick="closeMobileNav()">Work</a></li>
+    <li><a href="/insights" onclick="closeMobileNav()">Insights</a></li>
+    <li><a href="/about" onclick="closeMobileNav()">About</a></li>
+    <li><a href="/#contact" onclick="closeMobileNav();openModal();return false;">Contact</a></li>
+  </ul>
+  <a href="/#contact" onclick="closeMobileNav();openModal();return false;" class="mobile-nav-cta">Book an intro call</a>
+</div>
+
+
+<!-- ARTICLE -->
+<section class="ar-hero">
+  <div class="pp-wrap">
+    <a class="ar-back" href="/insights"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg> All insights</a>
+    <div class="ix-meta"><span class="pp-chip" data-p="build">Build</span><span>Framework</span><span>April 2026</span><span>4 min read</span></div>
+    <h1 class="ar-title">The 5-Layer Org Design Framework Every Growing Company Needs</h1>
+    <p class="ar-dek">Most organisational design advice is either too theoretical or too generic. This is the actual framework we use with clients: five layers, in order, that determine whether your structure holds or collapses under growth.</p>
+    <div class="ar-by"><img src="/maryke-fischer-portrait-bw.jpg" alt="" width="104" height="104"><div><strong>Maryke Fischer</strong><span>Co-Founder, Organisational Design</span></div></div>
+  </div>
+</section>
+<div class="ar-art-wrap"><div class="pp-wrap"><div class="ix-art ar-art" data-p="build" aria-hidden="true"><span>ORG</span></div></div></div>
+<section class="ar-main">
+  <article class="ar-body">
+
+      <p>Most organisations don't fail because of bad people. They fail because the structure doesn't tell people what to do, who to work with, or how to make decisions. The result is confusion, duplication, and a leadership team that spends all its time managing friction instead of creating value.</p>
+      <p>This framework gives you the five layers, in order, that every growing organisation needs to get right.</p>
+      <div class="key-points">
+        <h3>The 5 Layers</h3>
+        <ul>
+          <li><strong>Layer 1: Purpose & Direction.</strong> What does this organisation exist to do, and where is it going?</li>
+          <li><strong>Layer 2: Structure & Roles.</strong> Who owns what? What are the boundaries of each role?</li>
+          <li><strong>Layer 3: Decision Rights.</strong> Who can decide what, without asking anyone?</li>
+          <li><strong>Layer 4: Processes & Protocols.</strong> How does work actually get done, and by whom?</li>
+          <li><strong>Layer 5: Culture & Standards.</strong> What do we expect from each other, and how do we behave when no one is watching?</li>
+        </ul>
+      </div>
+      <h2>Why Order Matters</h2>
+      <p>Most organisations try to fix Layer 5 (culture) when their problem is actually at Layer 2 (unclear roles) or Layer 3 (no decision rights). Culture interventions don't work when the structure underneath them is broken.</p>
+      <blockquote><p>"You can't culture your way out of a structural problem. Get the layers right, in order, and the culture will follow."</p></blockquote>
+      <h2>Where to Start</h2>
+      <p>Audit each layer from the top down. The first layer where something is unclear or undefined is where your work begins. Everything above it is probably fine. Everything below it is probably suffering as a result.</p>
+    
+  </article>
+  <div class="ar-author"><div class="ar-author-card">
+    <img src="/maryke-fischer-portrait-bw.jpg" alt="" width="144" height="144" loading="lazy" decoding="async">
+    <div><small>Written by</small><strong>Maryke Fischer</strong><span>Co-Founder, Organisational Design</span></div>
+    <a href="/#contact" onclick="openModal('form','build');return false;" class="btn-primary">Book an intro call</a>
+  </div></div>
+</section>
+<section class="ar-more">
+  <div class="pp-wrap">
+    <div class="pp-head"><p class="pp-tag">Keep reading</p><h2 class="pp-h2">More thinking.</h2></div>
+    <div class="ar-more-grid">
+<a class="ix-card" href="/insights/why-founders-cant-let-go" data-tags="build article"><div class="ix-art" data-p="build" aria-hidden="true"><span>STRUCTURE</span></div><div class="ix-body"><div class="ix-meta"><span class="pp-chip" data-p="build">Build</span><span>Article</span><span>May 2026</span><span>6 min read</span></div><h2 class="ix-title">Why Most Founders Can&#x27;t Let Go, and What to Do About It</h2><p class="ix-excerpt">Every founder reaches a point where the business can't grow any further without them stepping back. The problem is structure. Here's the framework we use to help founders build a company that doesn't need them in every room.</p><div class="ix-foot"><span class="ix-author"><img src="/carmen-naidoo-portrait-bw.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">Carmen Naidoo</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
+<a class="ix-card" href="/insights/culture-fit-is-the-wrong-thing-to-hire-for" data-tags="lead thought"><div class="ix-art" data-p="lead" aria-hidden="true"><span>LEAD</span></div><div class="ix-body"><div class="ix-meta"><span class="pp-chip" data-p="lead">Lead</span><span>Thought Piece</span><span>April 2026</span><span>3 min read</span></div><h2 class="ix-title">Why &#x27;Culture Fit&#x27; Is the Wrong Thing to Hire For</h2><p class="ix-excerpt">Culture fit sounds like a good idea until you realise it's often a proxy for hiring people who think like you. What growing organisations actually need is culture contribution. The distinction matters more than most leaders realise.</p><div class="ix-foot"><span class="ix-author"><img src="/maryke-fischer-portrait-bw.jpg" alt="" width="64" height="64" loading="lazy" decoding="async">Maryke Fischer</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" data-nav="dark" id="contact">
+  <div class="cta-inner">
+    <div class="reveal">
+      <h2>Ready to build something that lasts?</h2>
+      <p>We work with founder-led companies. If you think we might be the right fit, let&#8217;s find out.</p>
+      <a href="/#contact" onclick="openModal();return false;" class="btn-cta">Book an intro call &#8594;</a>
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer" data-nav="dark">
+  <div class="footer-top">
+    <div class="footer-lead">
+      <p class="footer-statement"><span>Fix the structure.</span> <span>Lead better.</span> <span class="accent">Grow with intention.</span></p>
+      <p class="footer-tagline">Working globally.</p>
+      <a href="/#contact" onclick="openModal();return false;" class="btn-primary footer-cta">Book an intro call</a>
+    </div>
+    <div><div class="footer-col-title">Services</div><ul class="footer-links"><li><a href="/build">Build · Org Design</a></li><li><a href="/lead">Lead · Culture</a></li><li><a href="/grow">Grow · Marketing</a></li><li><a href="/#intensive">The Catalyst Intensive</a></li></ul></div>
+    <div><div class="footer-col-title">Company</div><ul class="footer-links"><li><a href="/about">About</a></li><li><a href="/work">Work</a></li><li><a href="/insights">Insights</a></li><li><a href="/#contact" onclick="openModal();return false;">Contact</a></li></ul></div>
+  </div>
+  <div class="footer-mark" role="img" aria-label="Catalyst"><span class="fm" style="--i:0">C</span><span class="fm" style="--i:1">A</span><span class="fm" style="--i:2">T</span><span class="fm" style="--i:3">A</span><span class="fm" style="--i:4">L</span><span class="fm" style="--i:5">Y</span><span class="fm" style="--i:6">S</span><span class="fm" style="--i:7">T</span><span class="fm fm-dot" style="--i:8">.</span></div>
+  <div class="footer-bottom"><span class="footer-copy">© 2026 Catalyst Innovation Solutions. All rights reserved.</span><button type="button" class="footer-up" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top <svg aria-hidden="true" viewBox="0 0 10 14" fill="none"><path d="M5 13V2M1 6l4-4 4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+</footer>
+
+<script>
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+}, { threshold: 0.15, rootMargin: '0px 0px -60px 0px' });
+document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+<div id="nav-overlay"></div>
+<script>
+(function(){
+  var items=document.querySelectorAll('.has-dropdown');
+  var ov=document.getElementById('nav-overlay');
+  var active=null,timer=null;
+  function open(item){
+    if(timer){clearTimeout(timer);timer=null;}
+    if(active&&active!==item)active.classList.remove('open');
+    item.classList.add('open');
+    active=item;
+    if(ov)ov.classList.add('active');
+  }
+  function close(){
+    timer=setTimeout(function(){
+      if(active){active.classList.remove('open');active=null;}
+      if(ov)ov.classList.remove('active');
+    },80);
+  }
+  items.forEach(function(item){
+    var dd=item.querySelector('.dropdown');
+    item.addEventListener('mouseenter',function(){open(item);});
+    item.addEventListener('mouseleave',close);
+    if(dd){
+      dd.addEventListener('mouseenter',function(){if(timer){clearTimeout(timer);timer=null;}});
+      dd.addEventListener('mouseleave',close);
+    }
+  });
+  if(ov)ov.addEventListener('click',function(){
+    if(active){active.classList.remove('open');active=null;}
+    ov.classList.remove('active');
+  });
+})();
+</script>
+<!-- CONTACT MODAL -->
+<div id="contact-modal" style="
+  display:none;
+  position:fixed;inset:0;z-index:9999;
+  align-items:center;justify-content:center;
+  padding:20px;
+  box-sizing:border-box;
+">
+  <!-- backdrop -->
+  <div id="modal-backdrop" onclick="closeModal()" style="
+    position:absolute;inset:0;
+    background:rgba(10,10,20,0.85);
+    backdrop-filter:blur(8px);
+    -webkit-backdrop-filter:blur(8px);
+  "></div>
+
+  <!-- modal panel -->
+  <div id="modal-panel" style="
+    position:relative;z-index:2;
+    background:#fff;
+    border-radius:20px;
+    width:100%;max-width:780px;
+    max-height:90vh;
+    overflow:hidden;
+    display:flex;flex-direction:column;
+    box-shadow:0 40px 120px rgba(0,0,0,0.4);
+    transform:translateY(32px);opacity:0;
+  ">
+    <!-- top bar -->
+    <div style="
+      display:flex;align-items:center;justify-content:space-between;
+      padding:28px 32px 20px;
+      border-bottom:1px solid #f0f0f0;
+    ">
+      <div>
+        <div style="font-family:'Barlow',sans-serif;font-size:10px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:#0077FF;margin-bottom:6px;">Let's Talk</div>
+        <div style="font-family:'Barlow',sans-serif;font-size:22px;font-weight:600;color:#0d0d14;line-height:1.2;letter-spacing:-0.01em;">Start the Conversation</div>
+      </div>
+      <button onclick="closeModal()" style="
+        width:40px;height:40px;border-radius:50%;
+        background:#f4f6f9;border:none;cursor:pointer;
+        display:flex;align-items:center;justify-content:center;
+        font-size:18px;color:#6b7280;
+        transition:background 0.2s;
+      " onmouseover="this.style.background='#e8eaf0'" onmouseout="this.style.background='#f4f6f9'">✕</button>
+    </div>
+
+    <!-- tabs -->
+    <div style="display:flex;border-bottom:1px solid #f0f0f0;">
+      <button id="tab-form" onclick="switchTab('form')" style="
+        flex:1;padding:14px;
+        font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
+        letter-spacing:0.12em;text-transform:uppercase;
+        border:none;cursor:pointer;
+        background:#fff;color:#0077FF;
+        border-bottom:2px solid #0077FF;
+        transition:all 0.2s;
+      ">Send a Message</button>
+      <button id="tab-cal" onclick="switchTab('cal')" style="
+        flex:1;padding:14px;
+        font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:600;
+        letter-spacing:0.12em;text-transform:uppercase;
+        border:none;cursor:pointer;
+        background:#fff;color:#6b7280;
+        border-bottom:2px solid transparent;
+        transition:all 0.2s;
+      ">Book a Call</button>
+    </div>
+
+    <!-- form tab -->
+    <div id="pane-form" style="padding:32px;overflow-y:auto;">
+      <form id="contact-form" action="https://formspree.io/f/mzedajbl" method="POST" onsubmit="submitForm(event)">
+        <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none" aria-hidden="true">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div>
+            <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Name</label>
+            <input type="text" name="name" required placeholder="Your full name" style="
+              width:100%;padding:12px 16px;
+              border:1.5px solid #e8eaf0;border-radius:10px;
+              font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
+              outline:none;transition:border-color 0.2s;background:#fff;
+            " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'">
+          </div>
+          <div>
+            <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Email</label>
+            <input type="email" name="email" required placeholder="your@email.com" style="
+              width:100%;padding:12px 16px;
+              border:1.5px solid #e8eaf0;border-radius:10px;
+              font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
+              outline:none;transition:border-color 0.2s;background:#fff;
+            " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'">
+          </div>
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Company</label>
+          <input type="text" name="company" placeholder="Your company name" style="
+            width:100%;padding:12px 16px;
+            border:1.5px solid #e8eaf0;border-radius:10px;
+            font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;font-weight:300;
+            outline:none;transition:border-color 0.2s;background:#fff;
+          " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'">
+        </div>
+        <div style="margin-bottom:16px;">
+          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">What are you working on?</label>
+          <select name="service" style="
+            width:100%;padding:12px 16px;
+            border:1.5px solid #e8eaf0;border-radius:10px;
+            font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
+            outline:none;background:#fff;cursor:pointer;
+          ">
+            <option value="">Select a service area</option>
+            <option value="build">BUILD: Organisational Design & Operations</option>
+            <option value="lead">LEAD: Leadership & Culture</option>
+            <option value="grow">GROW: Marketing & Growth Strategy</option>
+            <option value="intensive">The Catalyst Intensive (all three)</option>
+            <option value="unsure">Not sure yet. Let's talk.</option>
+          </select>
+        </div>
+        <div style="margin-bottom:24px;">
+          <label style="font-family:'Barlow',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;display:block;margin-bottom:6px;">Tell us where you are</label>
+          <textarea name="message" required rows="4" placeholder="What's the biggest challenge your business is facing right now?" style="
+            width:100%;padding:12px 16px;
+            border:1.5px solid #e8eaf0;border-radius:10px;
+            font-family:'Barlow',sans-serif;font-size:15px;color:#0d0d14;
+            outline:none;resize:vertical;transition:border-color 0.2s;background:#fff;
+          " onfocus="this.style.borderColor='#0077FF'" onblur="this.style.borderColor='#e8eaf0'"></textarea>
+        </div>
+        <button type="submit" id="submit-btn" style="
+          width:100%;padding:16px;
+          background:linear-gradient(135deg,#0077FF,#00C3FF);
+          color:#fff;border:none;border-radius:100px;cursor:pointer;
+          font-family:'Barlow',sans-serif;font-size:14px;font-weight:600;
+          letter-spacing:0.04em;
+          transition:opacity 0.2s,transform 0.2s;
+        " onmouseover="this.style.opacity='0.88'" onmouseout="this.style.opacity='1'">
+          Send Message
+        </button>
+        <div style="text-align:center;margin-top:14px;">
+          <a href="mailto:info@thecatalystinnovation.com" style="font-family:'Barlow',sans-serif;font-size:13px;color:#9ca3af;text-decoration:none;">
+            Or email us directly at info@thecatalystinnovation.com
+          </a>
+        </div>
+        <div id="form-success" style="display:none;text-align:center;padding:20px 0;">
+          <div style="font-family:'Bebas Neue',cursive;font-size:32px;color:#0077FF;margin-bottom:8px;">Message Sent.</div>
+          <div style="font-family:'Barlow',sans-serif;font-size:15px;color:#6b7280;">We'll be in touch within 24 hours.</div>
+        </div>
+      </form>
+    </div>
+
+    <!-- calendly tab -->
+    <div id="pane-cal" style="display:none;height:650px;">
+      <div id="cal-placeholder" style="
+        display:flex;align-items:center;justify-content:center;
+        height:100%;flex-direction:column;gap:16px;
+        font-family:'Barlow',sans-serif;color:#6b7280;
+      ">
+        <div style="width:32px;height:32px;border:2px solid #0077FF;border-top-color:transparent;border-radius:50%;animation:spin 0.8s linear infinite;"></div>
+        <div style="font-size:14px;">Loading calendar...</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+@keyframes spin { to { transform:rotate(360deg); } }
+#contact-modal.open { display:flex; }
+</style>
+<script src="/pages.js"></script>
+<script src="/chrome.js"></script>
+</body>
+</html>

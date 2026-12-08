@@ -38,6 +38,7 @@ Still open:
 - **SofPulse:** "funding secured" is the PDF's wording. This is an investment context, so confirm the client is comfortable with it being public and that it's accurate to say.
 - **Light Bearers:** a faith-based ministry, "2026 to present". Results in the PDF are qualitative only. Confirm they're OK being named, and whether you want an AI-integration case on the site (it is a distinct selling point).
 - **Not used:** Connection Therapy Clinic. You asked for it to be removed earlier and the PDFs arrived anyway. Tell me if it should come back.
+- **About now carries a Track record strip** with four figures (40+ campaigns, 3x team size, 4+ hires in under three months, 1,000+ followers in 90 days), each credited to its client, and a "What the work has taught us" section using three "key insight" lines from your PDFs (spelling anglicised to "organisational"). The strip says "We work with founder-led companies in South Africa and the United States". That is what your client list shows (SA: Grow Church, FVLN, New Life; US: Travel with Autism, Wisdom Warehouse, SofPulse). Confirm you're happy with that wording.
 - **Not yet built:** Light Bearers, Travel with Autism and the four marketing overviews could each get their own case page like `/work/fvln`. I'd do that once you've approved the facts above.
 
 ## 3. Photos
@@ -92,8 +93,11 @@ Ordered by effect. Most are small and use content we already have.
 
 ## 8. Insights
 
-- Confirm the six articles are real and approved: dates, read times, authors, and the full text in each pop-up.
-- Articles open in a pop-up, so none has its own URL. For search and sharing, each should be its own page once there are more.
+- **Each article now has its own page** (`/insights/<slug>`), with its own title, description, share link and Article structured data. The pop-up is gone. The text is exactly what was in the pop-ups.
+- Confirm the six articles are real and approved: dates, read times, authors, and the full text.
+- Author roles on the articles ("Co-Founder, Growth & Brand Strategy" and "Co-Founder, Organisational Design") differ from About and the homepage. Pick one wording and I'll apply it everywhere.
+- Article pages show no photo or illustration, just a pillar-coloured block with a keyword. Real images per article would help once you have them.
+- New articles: send the text, author, date and pillar. Adding one is a quick job, and the index, filters and "Keep reading" pick it up.
 
 ## 9. Site-wide gaps
 
