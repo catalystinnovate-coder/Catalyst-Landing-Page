@@ -761,21 +761,32 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- HERO -->
-<section class="about-hero">
-  <div class="hero-eyebrow"><span class="dot-sm"></span> About Catalyst</div>
-  <h1>Built by founders.<br><em>For founders.</em></h1>
-  <p class="hero-sub">Catalyst Innovation Solutions is a management consultancy working with founder-led businesses at the point of scale, where growth stops being about hustle and starts being about structure.</p>
-</section>
-<div class="hero-stripe"></div>
-
-<!-- ORIGIN STORY -->
-<section class="origin-section">
-  <div class="origin-inner">
-    <div class="reveal">
-      <div class="section-tag"><span class="dot-sm"></span> Origin Story</div>
-      <blockquote class="origin-quote">&#8220;We sat in the seat before we built the practice.&#8221;</blockquote>
+<section class="pg-hero">
+  <div class="pp-wrap pg-hero-grid">
+    <div>
+      <p class="pp-tag">About Catalyst</p>
+      <h1>Built by founders. <em>For founders.</em></h1>
+      <p class="pp-lead">Catalyst Innovation Solutions is a management consultancy working with founder-led businesses at the point of scale, where growth stops being about hustle and starts being about structure.</p>
+      <div class="pg-hero-actions">
+        <a href="/#contact" onclick="openModal();return false;" class="btn-primary">Book an intro call</a>
+        <a href="#team" class="pp-btn pp-btn-line">Meet the team<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
     </div>
-    <div class="origin-copy reveal reveal-d1">
+    <div class="ab-faces">
+      <figure class="ab-face"><div class="pp-portrait"><img class="portrait-bw" src="/carmen-naidoo-portrait-bw.jpg" alt="Carmen Naidoo" loading="eager" width="799" height="1000"><img class="portrait-colour" src="/carmen-naidoo-portrait.jpg" alt="" loading="eager" width="799" height="1000"></div></figure>
+      <figure class="ab-face"><div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer" loading="eager" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-portrait.jpg" alt="" loading="eager" width="800" height="1000"></div></figure>
+    </div>
+  </div>
+</section>
+
+<!-- ORIGIN -->
+<section class="ab-origin" data-nav="dark">
+  <div class="pp-wrap ab-origin-grid">
+    <div>
+      <p class="pp-tag">Origin story</p>
+      <h2 class="ab-quote">&#8220;We sat in the seat before we built the practice.&#8221;</h2>
+    </div>
+    <div class="ab-origin-copy">
       <p>Carmen Naidoo and Maryke Fischer didn&#8217;t come from consulting. They built businesses. They hired teams, hit walls, made payroll by the skin of their teeth, and navigated the particular chaos that only founders know. Catalyst was built on that lived experience.</p>
       <p>They founded Catalyst because they kept seeing the same pattern: brilliant founders with real momentum, stuck in the gap between where they were and where they needed to be. The gap came from missing structure, systems, and leadership clarity.</p>
       <p>Catalyst exists to close that gap with specific, integrated work that meets a business where it is.</p>
@@ -783,116 +794,61 @@ document.addEventListener('DOMContentLoaded', function() {
   </div>
 </section>
 
-<!-- FRAMEWORK -->
-<section class="framework-section">
-  <div class="framework-inner">
-    <div class="reveal">
-      <div class="section-tag"><span class="dot-sm"></span> How We Work</div>
-      <h2 class="section-h2">One methodology. Three pillars.</h2>
-      <p class="section-sub">Everything we do fits within the BUILD &#183; LEAD &#183; GROW framework: three integrated service pillars that address every dimension of a scaling business.</p>
+<!-- HOW WE WORK -->
+<section class="ab-method" id="how-we-work">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">How we work</p>
+      <h2 class="pp-h2">One methodology.<br>Three pillars.</h2>
+      <p class="pp-lead">Everything we do fits within the Build, Lead, Grow framework: three integrated service pillars that address every dimension of a scaling business.</p>
     </div>
-    <div class="pillar-grid">
-      <div class="pillar-card reveal reveal-d1">
-        <div class="pillar-top-bar" style="background:#0077FE"></div>
-        <div class="pillar-label" style="color:#0077FE">BUILD</div>
-        <h3>Organisational Design &amp; Operations</h3>
-        <p>The internal engine. Structure, systems, financial controls, and the operational infrastructure that lets a business scale without breaking.</p>
-        <a href="/build" class="pillar-link" style="color:#0077FE">Explore BUILD &#8594;</a>
-      </div>
-      <div class="pillar-card reveal reveal-d2">
-        <div class="pillar-top-bar" style="background:#FE7234"></div>
-        <div class="pillar-label" style="color:#FE7234">LEAD</div>
-        <h3>Leadership &amp; Culture</h3>
-        <p>The human layer. Management frameworks, culture design, and leadership development that turns a team of individuals into a high-performing organisation.</p>
-        <a href="/lead" class="pillar-link" style="color:#FE7234">Explore LEAD &#8594;</a>
-      </div>
-      <div class="pillar-card reveal reveal-d3">
-        <div class="pillar-top-bar" style="background:#FEA835"></div>
-        <div class="pillar-label" style="color:#FEA835">GROW</div>
-        <h3>Marketing &amp; Growth Strategy</h3>
-        <p>The external engine. Brand positioning, go-to-market strategy, and growth systems that build market presence and drive sustainable revenue.</p>
-        <a href="/grow" class="pillar-link" style="color:#FEA835">Explore GROW &#8594;</a>
-      </div>
+    <div class="pp-pillars">
+      <article class="pp-pillar" data-p="build"><div class="pp-mark"><span class="pp-mark-n">01</span><span class="pp-mark-w">Build</span></div><div class="pp-pillar-body"><h3 class="pp-pillar-label">Organisational Design &amp; Operations</h3><p>The internal engine. Structure, systems, financial controls, and the operational infrastructure that lets a business scale without breaking.</p><a class="pp-link" href="/build">Explore Build<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
+      <article class="pp-pillar" data-p="lead"><div class="pp-mark"><span class="pp-mark-n">02</span><span class="pp-mark-w">Lead</span></div><div class="pp-pillar-body"><h3 class="pp-pillar-label">Leadership &amp; Culture</h3><p>The human layer. Management frameworks, culture design, and leadership development that turns a team of individuals into a high-performing organisation.</p><a class="pp-link" href="/lead">Explore Lead<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
+      <article class="pp-pillar" data-p="grow"><div class="pp-mark"><span class="pp-mark-n">03</span><span class="pp-mark-w">Grow</span></div><div class="pp-pillar-body"><h3 class="pp-pillar-label">Marketing &amp; Growth Strategy</h3><p>The external engine. Brand positioning, go-to-market strategy, and growth systems that build market presence and drive sustainable revenue.</p><a class="pp-link" href="/grow">Explore Grow<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div></article>
     </div>
   </div>
 </section>
 
-<!-- FOUNDER CARDS -->
-
-<!-- TICKER -->
-<div class="ticker-wrap">
-  <div class="ticker-inner">
-    <span class="ticker-item">Build</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Lead</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Grow</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Fix the Structure</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Lead Better</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Grow with Intention</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Catalyst Innovation Solutions</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Build</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Lead</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Grow</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Fix the Structure</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Lead Better</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Grow with Intention</span><span class="ticker-dot">·</span>
-    <span class="ticker-item">Catalyst Innovation Solutions</span><span class="ticker-dot">·</span>
-  </div>
-</div>
-
-<section class="team-section" id="team">
-  <div class="team-inner">
-    <div class="reveal">
-      <div class="section-tag"><span class="dot-sm"></span> The Team</div>
-      <h2 class="section-h2">The people behind the practice.</h2>
-      <p class="section-sub">Two founders. Complementary expertise. One shared belief that founder-led businesses deserve better than generic advice.</p>
+<!-- TEAM -->
+<section class="ab-team" id="team">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">The team</p>
+      <h2 class="pp-h2">The people behind<br>the practice.</h2>
+      <p class="pp-lead">Two founders. Complementary expertise. One shared belief that founder-led businesses deserve better than generic advice.</p>
     </div>
-    <div class="founder-grid">
-      <div class="founder-card reveal reveal-d1">
-        <div class="founder-avatar cn-avatar"><img src="/carmen-naidoo-portrait-bw.jpg" alt="Carmen Naidoo"></div>
-        <div class="founder-name">Carmen Naidoo</div>
-        <div class="founder-role">Brand Strategy &amp; Growth</div>
-        <div class="founder-divider"></div>
-        <p class="founder-bio">Carmen leads Catalyst&#8217;s GROW work: brand positioning, go-to-market strategy, and growth architecture. She built her first brand from scratch, scaled it through multiple markets, and learned firsthand that growth without a clear brand thesis is just noise. Her approach is strategic by design and diagnostic by instinct: she helps founders find the signal in the chaos and build a market position that lasts.</p>
-      </div>
-      <div class="founder-card reveal reveal-d2">
-        <div class="founder-avatar mf-avatar"><img src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer"></div>
-        <div class="founder-name">Maryke Fischer</div>
-        <div class="founder-role">Operations &amp; Leadership</div>
-        <div class="founder-divider"></div>
-        <p class="founder-bio">Maryke leads Catalyst&#8217;s BUILD and LEAD work: operational design, leadership frameworks, and culture architecture. She spent years inside fast-scaling businesses, building the internal systems that keep growth sustainable. Her work is precise and grounded: she designs the structures that allow founders to step back from the day-to-day without losing control of what matters.</p>
-      </div>
+    <div class="ab-team-grid">
+      <article class="ab-person"><div class="pp-portrait"><img class="portrait-bw" src="/carmen-naidoo-portrait-bw.jpg" alt="Carmen Naidoo" loading="lazy" width="799" height="1000"><img class="portrait-colour" src="/carmen-naidoo-portrait.jpg" alt="" loading="lazy" width="799" height="1000"></div>
+        <div class="ab-person-copy">
+          <h3>Carmen Naidoo</h3><p class="ab-role">Co-Founder, Brand Strategy &amp; Growth</p>
+          <p class="ab-bio">Carmen leads Catalyst&#8217;s Grow work: brand positioning, go-to-market strategy, and growth architecture. She built her first brand from scratch, scaled it through multiple markets, and learned firsthand that growth without a clear brand thesis is just noise. Her approach is strategic by design and diagnostic by instinct: she helps founders find the signal in the chaos and build a market position that lasts.</p>
+          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        </div>
+      </article>
+      <article class="ab-person"><div class="pp-portrait"><img class="portrait-bw" src="/maryke-fischer-portrait-bw.jpg" alt="Maryke Fischer" loading="lazy" width="800" height="1000"><img class="portrait-colour" src="/maryke-fischer-portrait.jpg" alt="" loading="lazy" width="800" height="1000"></div>
+        <div class="ab-person-copy">
+          <h3>Maryke Fischer</h3><p class="ab-role">Co-Founder, Operations &amp; Leadership</p>
+          <p class="ab-bio">Maryke leads Catalyst&#8217;s Build and Lead work: operational design, leadership frameworks, and culture architecture. She spent years inside fast-scaling businesses, building the internal systems that keep growth sustainable. Her work is precise and grounded: she designs the structures that allow founders to step back from the day-to-day without losing control of what matters.</p>
+          <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
-<!-- VALUES -->
-<section class="values-section">
-  <div class="values-inner">
-    <div class="reveal">
-      <div class="section-tag"><span class="dot-sm"></span> How We Operate</div>
-      <h2 class="section-h2">The principles that guide every engagement.</h2>
+<!-- PRINCIPLES -->
+<section class="ab-principles">
+  <div class="pp-wrap">
+    <div class="pp-head">
+      <p class="pp-tag">How we operate</p>
+      <h2 class="pp-h2">The principles behind<br>every engagement.</h2>
     </div>
-    <div class="values-grid">
-      <div class="value-card reveal reveal-d1">
-        <div class="value-number">01</div>
-        <div class="value-title">Structure before scale</div>
-        <p class="value-desc">We never skip the foundation. Growth without structure is organised chaos, and chaos is expensive. Every engagement starts by identifying what needs to be built before we can grow.</p>
-      </div>
-      <div class="value-card reveal reveal-d2">
-        <div class="value-number">02</div>
-        <div class="value-title">No work without contracts</div>
-        <p class="value-desc">Every engagement starts with clear terms, deliverables, and accountability on both sides. Clarity protects the relationship and the result.</p>
-      </div>
-      <div class="value-card reveal reveal-d3">
-        <div class="value-number">03</div>
-        <div class="value-title">Results over narrative</div>
-        <p class="value-desc">Every recommendation comes with an execution plan, defined success metrics, and a clear owner. Good ideas that don&#8217;t move are just expensive documents.</p>
-      </div>
-      <div class="value-card reveal reveal-d4">
-        <div class="value-number">04</div>
-        <div class="value-title">Integrated by design</div>
-        <p class="value-desc">BUILD, LEAD, and GROW work together, and so do we. The most effective engagements address multiple pillars simultaneously, because that&#8217;s how businesses actually function.</p>
-      </div>
+    <div class="ab-principles-grid">
+      <div class="ab-principle"><span class="ab-n">01</span><div><h3>Structure before scale</h3><p>We never skip the foundation. Growth without structure is organised chaos, and chaos is expensive. Every engagement starts by identifying what needs to be built before we can grow.</p></div></div>
+      <div class="ab-principle"><span class="ab-n">02</span><div><h3>No work without contracts</h3><p>Every engagement starts with clear terms, deliverables, and accountability on both sides. Clarity protects the relationship and the result.</p></div></div>
+      <div class="ab-principle"><span class="ab-n">03</span><div><h3>Results over narrative</h3><p>Every recommendation comes with an execution plan, defined success metrics, and a clear owner. Good ideas that don&#8217;t move are just expensive documents.</p></div></div>
+      <div class="ab-principle"><span class="ab-n">04</span><div><h3>Integrated by design</h3><p>Build, Lead, and Grow work together, and so do we. The most effective engagements address multiple pillars simultaneously, because that&#8217;s how businesses actually function.</p></div></div>
     </div>
   </div>
 </section>
@@ -904,6 +860,36 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="width:130px" loading="lazy" decoding="async"></li></ul></div></div>
   <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="width:160px" loading="lazy" decoding="async"></li></ul></div></div>
 </section>
+<section class="pg-cases" id="selected-work">
+  <div class="pp-wrap">
+    <div class="pp-head"><p class="pp-tag">Case studies</p><h2 class="pp-h2">Selected work.</h2></div>
+    <div class="pg-cases-grid">
+<a class="pp-case" href="/work/grow-church">
+        <span class="pp-case-img"><img src="/case-grow-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Grow Church</span>
+        <span class="pp-case-title">Vision Into Structure. Chaos Into Clarity.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+<a class="pp-case" href="/work/fvln">
+        <span class="pp-case-img"><img src="/case-fvln.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul>
+        <span class="pp-case-client">Ferreira Venter Laws &amp; Nel</span>
+        <span class="pp-case-title">Established 1954. Rebuilt.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+<a class="pp-case" href="/work/new-life-church">
+        <span class="pp-case-img"><img src="/case-new-life-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></span>
+        <ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul>
+        <span class="pp-case-client">New Life Church</span>
+        <span class="pp-case-title">12 People. 40+ Strong. Built to Last.</span>
+        <span class="pp-case-go" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      </a>
+    </div>
+    <div class="pg-cases-foot"><a class="pp-btn pp-btn-line" href="/work">View all case studies<svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a></div>
+  </div>
+</section>
+
 <section class="cta-section" data-nav="dark" id="contact">
   <div class="cta-inner">
     <div class="reveal">

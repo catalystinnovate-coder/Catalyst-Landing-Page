@@ -249,7 +249,6 @@ body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--text);o
 .filter-btn:hover{border-color:var(--cobalt);color:var(--cobalt);}
 .filter-btn.active{background:#0077FE;color:#fff;border-color:transparent;}
 .filter-btn.active.coral{background:linear-gradient(135deg,var(--coral),var(--amber));}
-.filter-btn.active.lead{background:linear-gradient(135deg,#7c3aed,#a855f7);}
 .article-count{font-family:'Barlow Condensed',sans-serif;font-size:11px;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:rgba(255,255,255,0.4);}
 
 /* ── FEATURED ARTICLE ── */
@@ -331,7 +330,6 @@ body{font-family:'Barlow',sans-serif;background:var(--cream);color:var(--text);o
 }
 .article-card.grow::before{background:linear-gradient(90deg,var(--cobalt),var(--sky));}
 .article-card.build::before{background:linear-gradient(90deg,var(--coral),var(--amber));}
-.article-card.lead::before{background:linear-gradient(90deg,#7c3aed,#a855f7);}
 .article-card:hover::before{transform:scaleX(1);}
 
 .article-img{
@@ -814,42 +812,31 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- HERO -->
-<section class="insights-hero">
-  <div class="hero-blob blob-1"></div>
-  <div class="hero-blob blob-2"></div>
-  <div class="hero-blob blob-3"></div>
-  <div class="hero-blob blob-4"></div>
-  <div class="hero-blob blob-5"></div>
-  <div class="hero-orb orb-1"></div>
-  <div class="hero-orb orb-2"></div>
-  <div class="hero-orb orb-3"></div>
-  <div class="hero-inner">
-    <div class="hero-eyebrow">Insights</div>
-    <h1>Thinking<br>Out <em>Loud.</em></h1>
-    <p class="hero-sub">Frameworks, perspectives, and hard-won lessons on <strong>growth, structure, and leadership</strong>, from the people doing the work.</p>
+<section class="pg-hero pg-hero--solo">
+  <div class="pp-wrap pg-hero-grid">
+    <div>
+      <p class="pp-tag">Insights</p>
+      <h1>Thinking <em>out loud.</em></h1>
+      <p class="pp-lead">Frameworks, perspectives, and hard-won lessons on <strong>growth, structure, and leadership</strong>, from the people doing the work.</p>
+      <div class="pg-filters" role="group" aria-label="Filter articles">
+        <div class="pg-filter-group">
+          <span class="pg-filter-label">Pillar</span>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="true" onclick="filterArticles('all',this)">All</button>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('build',this)">Build</button>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('lead',this)">Lead</button>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('grow',this)">Grow</button>
+        </div>
+        <div class="pg-filter-group">
+          <span class="pg-filter-label">Format</span>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('article',this)">Article</button>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('thought',this)">Thought piece</button>
+          <button type="button" class="pg-pill filter-btn" aria-pressed="false" onclick="filterArticles('framework',this)">Framework</button>
+        </div>
+        <span class="pg-count" id="article-count" role="status" aria-live="polite">6 Articles</span>
+      </div>
+    </div>
   </div>
 </section>
-<div class="hero-stripe"></div>
-
-<!-- FILTER BAR -->
-<div class="filter-bar">
-  <div style="display:flex;gap:24px;flex-wrap:wrap;">
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span class="filter-label">Service</span>
-      <button class="filter-btn active" onclick="filterArticles('all',this)">All</button>
-      <button class="filter-btn" onclick="filterArticles('build',this)">BUILD</button>
-      <button class="filter-btn" onclick="filterArticles('lead',this)">LEAD</button>
-      <button class="filter-btn" onclick="filterArticles('grow',this)">GROW</button>
-    </div>
-    <div style="display:flex;align-items:center;gap:8px;">
-      <span class="filter-label">Format</span>
-      <button class="filter-btn" onclick="filterArticles('article',this)">Article</button>
-      <button class="filter-btn" onclick="filterArticles('thought',this)">Thought Piece</button>
-      <button class="filter-btn" onclick="filterArticles('framework',this)">Framework</button>
-    </div>
-  </div>
-  <span class="article-count" id="article-count">6 Articles</span>
-</div>
 
 <!-- FEATURED -->
 <div class="featured-wrap">
@@ -1029,6 +1016,7 @@ document.addEventListener('DOMContentLoaded', function() {
       <input type="email" class="email-input" placeholder="your@email.com" id="nl-email">
       <button class="email-btn" onclick="subscribeNewsletter()">Subscribe</button>
     </div>
+    <p class="nl-status" id="nl-status" role="status" aria-live="polite"></p>
   </div>
 </section>
 
@@ -1271,19 +1259,15 @@ document.addEventListener('keydown', e => { if (e.key === 'Escape') closeArticle
 let activeFilter = 'all';
 function filterArticles(tag, btn) {
   activeFilter = tag;
-  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-
-  const cards = document.querySelectorAll('.article-card, .featured-card');
-  let visible = 0;
-  cards.forEach(card => {
-    const tags = card.dataset.tags || '';
-    const show = tag === 'all' || tags.includes(tag);
-    card.style.opacity = show ? '1' : '0.15';
-    card.style.pointerEvents = show ? '' : 'none';
-    card.style.transition = 'opacity 0.4s';
+  document.querySelectorAll('.pg-pill').forEach(function(b){ b.setAttribute('aria-pressed', String(b === btn)); });
+  var visible = 0;
+  document.querySelectorAll('.article-card, .featured-card').forEach(function(card){
+    var tags = card.dataset.tags || '';
+    var show = tag === 'all' || tags.indexOf(tag) > -1;
+    card.hidden = !show;
     if (show) visible++;
   });
+  var fw = document.querySelector('.featured-wrap'); if (fw) fw.hidden = !document.querySelector('.featured-card:not([hidden])');
   document.getElementById('article-count').textContent = visible + ' Article' + (visible !== 1 ? 's' : '');
 }
 
@@ -1300,9 +1284,18 @@ document.querySelectorAll('.article-card, .featured-card').forEach((el, i) => {
 
 /* ── NEWSLETTER ── */
 function subscribeNewsletter() {
-  const email = document.getElementById('nl-email').value;
-  if (!email || !email.includes('@')) { alert('Please enter a valid email address.'); return; }
-  window.location.href = `mailto:info@thecatalystinnovation.com?subject=Newsletter Subscription&body=Please add me to the Catalyst Insights newsletter.%0A%0AEmail: ${email}`;
+  var input = document.getElementById('nl-email');
+  var status = document.getElementById('nl-status');
+  var btn = document.querySelector('.email-btn');
+  var email = (input.value || '').trim();
+  status.className = 'nl-status';
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { status.textContent = 'Please enter a valid email address.'; status.classList.add('err'); input.focus(); return; }
+  var fd = new FormData(); fd.append('email', email); fd.append('source', 'newsletter'); fd.append('_subject', 'Newsletter signup');
+  btn.disabled = true; var label = btn.textContent; btn.textContent = 'Sending';
+  fetch('https://formspree.io/f/mzedajbl', { method: 'POST', body: fd, headers: { Accept: 'application/json' } })
+    .then(function(r){ if (!r.ok) throw new Error('status ' + r.status); status.textContent = 'Thank you. You are on the list.'; input.value = ''; })
+    .catch(function(){ status.textContent = 'That did not send. Please email info@thecatalystinnovation.com and we will add you.'; status.classList.add('err'); })
+    .then(function(){ btn.disabled = false; btn.textContent = label; });
 }
 </script>
 <div id="nav-overlay"></div>

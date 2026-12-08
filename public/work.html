@@ -845,124 +845,38 @@ document.addEventListener('DOMContentLoaded', function() {
 
 
 <!-- HERO -->
-<section class="work-hero">
-  <div class="work-hero-left" style="position:relative;z-index:2;">
-    <div class="work-hero-eyebrow">Selected Work</div>
-    <h1>What<br>We've<br><span>Built.</span></h1>
-  </div>
-  <div class="work-hero-right" style="position:relative;z-index:2;">
-    <p class="work-hero-sub">
-      Four engagements. Four different problems.<br>
-      <strong>One approach</strong>: fix the structure, then grow.
-    </p>
-    <div class="work-count-row">
-      <span class="count-pill blue">4 Case Studies</span>
-      <span class="count-pill sky">3 Continents</span>
-      <span class="count-pill coral">6+ Industries</span>
+<section class="pg-hero pg-hero--solo">
+  <div class="pp-wrap pg-hero-grid">
+    <div>
+      <p class="pp-tag">Selected work</p>
+      <h1>What we&#8217;ve <em>built.</em></h1>
+      <p class="pp-lead">Four engagements. Four different problems. <strong>One approach: fix the structure, then grow.</strong></p>
     </div>
   </div>
 </section>
-<div class="hero-stripe"></div>
-
-<!-- FILTER -->
-<div class="filter-bar">
-  <button class="filter-btn active" onclick="filterWork('all',this)">All Work</button>
-  <button class="filter-btn" onclick="filterWork('build',this)">BUILD</button>
-  <button class="filter-btn" onclick="filterWork('lead',this)">LEAD</button>
-  <button class="filter-btn" onclick="filterWork('grow',this)">GROW</button>
-</div>
 
 <!-- CASES -->
-<div class="cases-list" id="cases-list">
-
-
-  <!-- 01 — grow-church -->
-  <a href="/work/grow-church" class="case-row right-card" data-tags="build lead grow" style="margin-top:3px">
-    <div class="case-img-wrap">
-      <img loading="lazy" class="case-img case-img-bw" src="/case-grow-church.jpg" alt="" style="object-position:center 40%">
-      <img loading="lazy" class="case-img case-img-colour" src="/case-grow-church.jpg" alt="" style="object-position:center 40%">
-    </div>
-    <div class="case-overlay"></div>
-    <div class="case-content">
-      <div class="case-num">01 / 2023–2024</div>
-      <div class="case-tag" style="color:#39ff14">Creative Direction · Org Design · Team Systems</div>
-      <div class="case-title">Vision Into Structure. Chaos Into Clarity.</div>
-      <div class="case-desc">End-to-end church transformation, from creative direction and communications strategy to organisational design and team scaling across multiple campuses.</div>
-      <div class="case-stats-row">
-        <div><div class="cs-num" style="color:#39ff14">40+</div><div class="cs-lbl">Campaigns Led</div></div>
-        <div><div class="cs-num" style="color:#fff">4+</div><div class="cs-lbl">Staff Hired</div></div>
-        <div><div class="cs-num" style="color:#fff">Multi</div><div class="cs-lbl">Campus Model</div></div>
+<section class="wk" id="cases">
+  <div class="pp-wrap">
+    <div class="pg-filters" role="group" aria-label="Filter case studies by pillar">
+      <div class="pg-filter-group">
+        <span class="pg-filter-label">Pillar</span>
+        <button type="button" class="pg-pill" aria-pressed="true" onclick="filterWork('all',this)">All work</button>
+        <button type="button" class="pg-pill" aria-pressed="false" onclick="filterWork('build',this)">Build</button>
+        <button type="button" class="pg-pill" aria-pressed="false" onclick="filterWork('lead',this)">Lead</button>
+        <button type="button" class="pg-pill" aria-pressed="false" onclick="filterWork('grow',this)">Grow</button>
       </div>
-      <div class="case-cta">View Case Study</div>
+      <span class="pg-count" id="work-count" role="status" aria-live="polite">4 case studies</span>
     </div>
-  </a>
-
-  <!-- 02 — fvln -->
-  <a href="/work/fvln" class="case-row left-card" data-tags="grow" style="margin-top:3px">
-    <div class="case-img-wrap">
-      <img loading="lazy" class="case-img case-img-bw" src="/case-fvln.jpg" alt="" style="object-position:center 35%">
-      <img loading="lazy" class="case-img case-img-colour" src="/case-fvln.jpg" alt="" style="object-position:center 35%">
+    <div class="wk-grid" id="cases-list" style="margin-top:clamp(24px,3vw,40px)">
+<a class="wk-card" href="/work/grow-church" data-tags="build lead grow"><div class="wk-img"><img src="/case-grow-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></div><div class="wk-body"><div class="wk-meta"><span class="wk-num">01 / 2023–2024</span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li><li class="pp-chip" data-p="grow">Grow</li></ul></div><p class="wk-client">Grow Church</p><h2 class="wk-title">Vision Into Structure. Chaos Into Clarity.</h2><p class="wk-desc">End-to-end church transformation, from creative direction and communications strategy to organisational design and team scaling across multiple campuses.</p><div class="wk-stats"><div class="wk-stat"><b>40+</b><span>Campaigns Led</span></div><div class="wk-stat"><b>4+</b><span>Staff Hired</span></div><div class="wk-stat"><b>Multi</b><span>Campus Model</span></div></div><div class="wk-foot"><span>View case study</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
+<a class="wk-card" href="/work/fvln" data-tags="grow"><div class="wk-img"><img src="/case-fvln.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></div><div class="wk-body"><div class="wk-meta"><span class="wk-num">02 / 2026</span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><p class="wk-client">Ferreira Venter Laws &amp; Nel</p><h2 class="wk-title">Established 1954. Rebuilt.</h2><p class="wk-desc">A full rebrand for Ferreira Venter Laws &amp; Nel, an audit and accounting firm in Limpopo: positioning, corporate identity, website and social presence.</p><div class="wk-stats"><div class="wk-stat"><b>1954</b><span>Firm Established</span></div><div class="wk-stat"><b>Full</b><span>Rebrand and Identity</span></div><div class="wk-stat"><b>Web + Social</b><span>Presence Rebuilt</span></div></div><div class="wk-foot"><span>View case study</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
+<a class="wk-card" href="/work/indigo-oak" data-tags="grow"><div class="wk-img"><img src="/case-indigo-oak.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></div><div class="wk-body"><div class="wk-meta"><span class="wk-num">03 / 2025</span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="grow">Grow</li></ul></div><p class="wk-client">Indigo &amp; Oak</p><h2 class="wk-title">Building a Brand From Nothing.</h2><p class="wk-desc">A full brand identity, from positioning strategy and voice architecture to visual system and packaging design, for a luxury personalised gifting company entering a $47B market.</p><div class="wk-stats"><div class="wk-stat"><b>$47B</b><span>Market Entered</span></div><div class="wk-stat"><b>0 to 1</b><span>Built From Scratch</span></div><div class="wk-stat"><b>Full</b><span>Brand System</span></div></div><div class="wk-foot"><span>View case study</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
+<a class="wk-card" href="/work/new-life-church" data-tags="build lead"><div class="wk-img"><img src="/case-new-life-church.jpg" alt="" loading="lazy" decoding="async" width="1400" height="868"></div><div class="wk-body"><div class="wk-meta"><span class="wk-num">04 / 2024</span><ul class="pp-chips" aria-label="Pillars"><li class="pp-chip" data-p="build">Build</li><li class="pp-chip" data-p="lead">Lead</li></ul></div><p class="wk-client">New Life Church</p><h2 class="wk-title">12 People. 40+ Strong. Built to Last.</h2><p class="wk-desc">Scaling a worship and creative team from 12 to 40+ members while building every system, structure, and cultural framework required to sustain that growth.</p><div class="wk-stats"><div class="wk-stat"><b>3×</b><span>Team Growth</span></div><div class="wk-stat"><b>40+</b><span>Stable Members</span></div><div class="wk-stat"><b>1</b><span>Culture Handbook</span></div></div><div class="wk-foot"><span>View case study</span><span class="wk-go" aria-hidden="true"><svg aria-hidden="true" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div></a>
     </div>
-    <div class="case-overlay"></div>
-    <div class="case-content">
-      <div class="case-num">02 / 2026</div>
-      <div class="case-tag" style="color:#2ecc8f">Brand Strategy · Corporate Identity · Website · Social</div>
-      <div class="case-title">Established 1954. Rebuilt.</div>
-      <div class="case-desc">A full rebrand for Ferreira Venter Laws &amp; Nel, an audit and accounting firm in Limpopo: positioning, corporate identity, website and social presence.</div>
-      <div class="case-stats-row">
-        <div><div class="cs-num" style="color:#2ecc8f">Est. 1954</div><div class="cs-lbl">Firm Established</div></div>
-        <div><div class="cs-num" style="color:#fff">Full</div><div class="cs-lbl">Rebrand and Corporate Identity</div></div>
-        <div><div class="cs-num" style="color:#fff">Web + Social</div><div class="cs-lbl">Presence Rebuilt</div></div>
-      
-      </div>
-      <div class="case-cta">View Case Study</div>
-    </div>
-  </a>
-
-  <!-- 03 — indigo-oak -->
-  <a href="/work/indigo-oak" class="case-row right-card" data-tags="grow" style="margin-top:3px">
-    <div class="case-img-wrap">
-      <img loading="lazy" class="case-img case-img-bw" src="/case-indigo-oak.jpg" alt="" style="object-position:center 40%">
-      <img loading="lazy" class="case-img case-img-colour" src="/case-indigo-oak.jpg" alt="" style="object-position:center 40%">
-    </div>
-    <div class="case-overlay"></div>
-    <div class="case-content">
-      <div class="case-num">03 / 2025</div>
-      <div class="case-tag" style="color:#c9a84c">Brand Strategy · Identity Design</div>
-      <div class="case-title">Building a Brand From Nothing.</div>
-      <div class="case-desc">A full brand identity, from positioning strategy and voice architecture to visual system and packaging design, for a luxury personalised gifting company entering a $47B market.</div>
-      <div class="case-stats-row">
-        <div><div class="cs-num" style="color:#c9a84c">$47B</div><div class="cs-lbl">Market Entered</div></div>
-        <div><div class="cs-num" style="color:#fff">0→1</div><div class="cs-lbl">Built From Scratch</div></div>
-        <div><div class="cs-num" style="color:#fff">Full</div><div class="cs-lbl">Brand System</div></div>
-      </div>
-      <div class="case-cta">View Case Study</div>
-    </div>
-  </a>
-
-  <!-- 04 — new-life-church -->
-  <a href="/work/new-life-church" class="case-row left-card" data-tags="build lead" style="margin-top:3px">
-    <div class="case-img-wrap">
-      <img loading="lazy" class="case-img case-img-bw" src="/case-new-life-church.jpg" alt="" style="object-position:center 40%">
-      <img loading="lazy" class="case-img case-img-colour" src="/case-new-life-church.jpg" alt="" style="object-position:center 40%">
-    </div>
-    <div class="case-overlay"></div>
-    <div class="case-content">
-      <div class="case-num">04 / 2024</div>
-      <div class="case-tag" style="color:#a855f7">Team Design · Operational Scale</div>
-      <div class="case-title">12 People. 40+ Strong. Built to Last.</div>
-      <div class="case-desc">Scaling a worship and creative team from 12 to 40+ members while building every system, structure, and cultural framework required to sustain that growth.</div>
-      <div class="case-stats-row">
-        <div><div class="cs-num" style="color:#a855f7">3×</div><div class="cs-lbl">Team Growth</div></div>
-        <div><div class="cs-num" style="color:#fff">40+</div><div class="cs-lbl">Stable Members</div></div>
-        <div><div class="cs-num" style="color:#fff">1</div><div class="cs-lbl">Culture Handbook</div></div>
-      </div>
-      <div class="case-cta">View Case Study</div>
-    </div>
-  </a>
-
-
-</div>
+    <p class="wk-empty" id="work-empty" hidden>No case studies under this pillar yet.</p>
+  </div>
+</section>
 
 <!-- FOOTER -->
 <!-- pg:who -->
@@ -971,6 +885,32 @@ document.addEventListener('DOMContentLoaded', function() {
   <div class="pp-marquee"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="Brave to Love" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="Burgin Welch" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="Diamante" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="naild" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="SofPulse" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="Ferreira Venter Laws &amp; Nel" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="Ink &amp; Frame Studios" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="Travel with Autism" style="width:130px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/brave-to-love.png" alt="" style="width:72px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/burgin-welch.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/diamante.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/naild.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/sofpulse.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/fvln.png" alt="" style="width:190px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/ink-and-frame.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/travel-with-autism.png" alt="" style="width:130px" loading="lazy" decoding="async"></li></ul></div></div>
   <div class="pp-marquee rev"><div class="pp-track"><ul class="pp-group"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="12K Padel" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="WellNest" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="Elevate" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="HopeBridge" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="Saffron &amp; Smoke" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="Indigo &amp; Oak" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="Wisdom Warehouse" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="Bloom Spring Water" style="width:160px" loading="lazy" decoding="async"></li></ul><ul class="pp-group" aria-hidden="true"><li class="pp-logo"><img src="/logos/12k-padel.png" alt="" style="width:110px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wellnest.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/elevate.png" alt="" style="width:160px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/hopebridge.png" alt="" style="width:120px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/saffron-and-smoke.png" alt="" style="width:170px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/indigo-oak.png" alt="" style="width:140px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/wisdom-warehouse.png" alt="" style="width:84px" loading="lazy" decoding="async"></li><li class="pp-logo"><img src="/logos/bloom-spring-water.png" alt="" style="width:160px" loading="lazy" decoding="async"></li></ul></div></div>
 </section>
+<section class="pg-three">
+  <div class="pp-wrap">
+    <div class="pp-head"><p class="pp-tag">The three ways</p><h2 class="pp-h2">Where to start.</h2></div>
+    <div class="related-grid pg-three-grid">
+      <a href="/build" class="related-card build">
+        <div class="related-service-tag">Internal Engine</div>
+        <div class="related-service-name">BUILD</div>
+        <p class="related-service-desc">Structure, systems, financial controls, and the operational infrastructure that lets a business scale without breaking.</p>
+        <div class="related-arrow">Explore BUILD &#8594;</div>
+      </a>
+      <a href="/lead" class="related-card lead">
+        <div class="related-service-tag">Human Layer</div>
+        <div class="related-service-name">LEAD</div>
+        <p class="related-service-desc">Management frameworks, leadership development, culture architecture, and accountability systems for the people running your structure.</p>
+        <div class="related-arrow">Explore LEAD &#8594;</div>
+      </a>
+      <a href="/grow" class="related-card grow">
+        <div class="related-service-tag">External Engine</div>
+        <div class="related-service-name">GROW</div>
+        <p class="related-service-desc">Brand positioning, go-to-market strategy, and growth architecture for businesses ready to move with intention.</p>
+        <div class="related-arrow">Explore GROW &#8594;</div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <div class="work-footer" data-nav="dark" id="contact">
   <h2>Ready to be our<br>next <span>success story?</span></h2>
   <p>Tell us where you are. We'll tell you what we'd do first.</p>
@@ -980,19 +920,14 @@ document.addEventListener('DOMContentLoaded', function() {
 <script>
 
 function filterWork(tag,btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.case-row').forEach(row=>{
-    const show=tag==='all'||row.dataset.tags.includes(tag);
-    row.style.opacity=show?'1':'0.15';
-    row.style.pointerEvents=show?'':'none';
-    row.style.transition='opacity 0.4s';
+  document.querySelectorAll('.pg-pill').forEach(function(b){b.setAttribute('aria-pressed',String(b===btn));});
+  var n=0;
+  document.querySelectorAll('.wk-card').forEach(function(c){
+    var show=tag==='all'||c.dataset.tags.split(' ').indexOf(tag)>-1;
+    c.hidden=!show; if(show)n++;
   });
-  setTimeout(()=>{
-    document.querySelectorAll('.case-row').forEach(row=>{
-      if(tag==='all'||row.dataset.tags.includes(tag)) row.style.pointerEvents='';
-    });
-  },400);
+  document.getElementById('work-count').textContent=n+' case stud'+(n===1?'y':'ies');
+  document.getElementById('work-empty').hidden=n>0;
 }
 
 /* ── WORK PAGE HERO CANVAS ── */
