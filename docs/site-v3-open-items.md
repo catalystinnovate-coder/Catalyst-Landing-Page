@@ -62,6 +62,11 @@ Still open:
 10. **Legal basics:** privacy policy and terms (POPIA, GDPR for UK/EU visitors).
 11. **Decision on mailing list tool** for the newsletter.
 12. **A proper share image** (1200x630) to replace the black logo SVG.
+13. **One wording for each founder's role.** Articles say "Co-Founder, Growth & Brand Strategy" and "Co-Founder, Organisational Design"; About and the homepage say something different. Pick one and I'll apply it everywhere.
+14. **Confirm "South Africa and the United States"** as how we describe where we work (About, Track record), or give me the wording you prefer.
+15. **Images for the articles** (one per article, or a style you'd like). They currently show a pillar-coloured block with a keyword.
+16. **Approval of the six articles' final text**, including author, date and read time on each. They now have their own public URLs.
+17. **New articles, as you write them:** text, author, date, pillar (Build, Lead or Grow) and format (Article, Thought piece or Framework).
 
 ## 5. Landing to booking: what I'd add
 
