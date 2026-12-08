@@ -8,6 +8,7 @@
     { "source": "/work", "destination": "/work.html" },
     { "source": "/insights", "destination": "/insights.html" },
     { "source": "/about", "destination": "/about.html" },
+    { "source": "/services", "destination": "/services.html" },
     { "source": "/book", "destination": "/book.html" },
     { "source": "/contact", "destination": "/contact.html" },
     { "source": "/intensive", "destination": "/intensive.html" },

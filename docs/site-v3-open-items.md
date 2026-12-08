@@ -95,6 +95,15 @@ Ordered by effect. Most are small and use content we already have.
 - The quotes row reuses the five quotes from Work, so the same permission and naming questions apply.
 - No privacy policy link next to the form, because there is no policy yet (section 9). Add one before launch.
 
+## 5c. Services page (`/services`)
+
+- One page for all three legs, modelled on Yellow Panther's services page: a sticky tab pill (Build, Lead, Grow, Together), a full-colour panel per leg, and a "how the three work together" section, then the Intensive and the booking prompt.
+- Each panel keeps the significant content from its pillar page: what we deliver (6), who it's for (the 4 signals, titles only), and how it works (the 5 to 6 steps, titles only). All text is pulled from the pillar pages, none rewritten.
+- "How the three work together" uses your own lines: "Fix the structure. Lead better. Grow with intention." and the three "BUILD is the foundation / LEAD activates / GROW is most powerful when it follows" sentences.
+- The header's Services link, every "Go to services" link and every "See the Full Framework" button now go here (that button used to point at the homepage).
+- **The three pillar pages are unchanged**, still 12 sections each. They now act as deep dives behind "Explore Build / Lead / Grow". Suggested trims, awaiting your yes: drop Industries and the Why Catalyst essay into one short block, remove the repeated case cards, logo wall and Intensive band (all of which are now on Services, Work and About), and replace the "Related services" cards with a link back to Services.
+- Step descriptions, signal descriptions and the Why Catalyst copy live only on the pillar pages. If you cut them there, that copy is lost, so tell me before I do.
+
 ## 6. Booking (`/book`)
 
 - **Availability is invented.** Mon to Fri, 09:00 to 16:00 SAST, 12 hours' notice. One config block at the top of `public/book.js`.
