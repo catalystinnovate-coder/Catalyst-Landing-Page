@@ -40,7 +40,7 @@ One file controls everything still waiting on you. **Change a value, commit, pus
 | `quote-grow-church`, `quote-12k-padel`, `quote-burgin-welch`, `quote-travel-with-autism`, `quote-wisdom-warehouse` | each client quote on Work and Contact; the whole quotes section shows once any one is on | all off (items 2 and 3) |
 | `origin-story` | the "We sat in the seat" text on About (the photo banner stays) | off (item 9) |
 | `newsletter-cadence` | the "one piece of thinking per month" promise | off (item 20) |
-| `intensive` | the `/intensive` page. Off: every Intensive link goes to `/book?service=intensive` | off (item 31) |
+| `intensive` | the `/intensive` page. Off: every Intensive link opens the Calendly pop-up instead | off (item 31) |
 | `analytics` | Vercel Web Analytics on the production build | on |
 | value `calendly_url` | the Calendly link every booking button opens (blank: the old site's link) | blank |
 | values `formspree_contact`, `formspree_newsletter` | the two form endpoints (blank: both use the current form) | blank |
